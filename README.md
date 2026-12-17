@@ -4,8 +4,9 @@ LGED upazila maps of Bangladesh, digitised from the official GeoPDFs into ArcGIS
 (vector lines, polygons and points, **WGS 84 / EPSG:4326**) - 474 upazilas, 8 divisions, no tracing by hand.
 Built so a web map-maker can turn layers on/off and export clean maps.
 
-**Live viewer:** https://zarifoeishik22.github.io/mapping-bangladesh/ - pick a district and upazila,
-toggle layers, export the view as SVG (layered, Illustrator-ready) or PNG.
+**Live map:** https://zarifoeishik22.github.io/mapping-bangladesh/ - one seamless map of Bangladesh built from all
+LGED upazila maps (first draft). Toggle layers, search any upazila, highlight it, export PNG.
+What is missing: [`docs/MISSING.md`](docs/MISSING.md).
 
 ## Get the data
 
@@ -65,21 +66,21 @@ Needs `pymupdf shapely pyproj geopandas pyogrio numpy pandas`.
 Source maps are (c) Local Government Engineering Department, Bangladesh. Confirm redistribution terms with LGED
 before making the data public. The open reference used for validation is not included.
 
-## Web viewer
+## Web map
 
-- Source: `web/index.html` (no build step, no external libraries, no basemap).
-- Data: `scripts/export_web.py` turns `data/shp/` into one compact JSON per district
-  (coordinates in 1e-5 deg, delta-encoded; lines simplified to ~5 m, settlements to ~25 m and >= 6,000 m2).
-  The shapefiles remain the full-resolution product.
-- Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site.
+How the seamless map is built (`scripts/build_site.sh` runs all of it):
 
-Rebuild and redeploy:
+1. `build_outlines.py` - one outline per upazila map: join its upazila-level boundary lines, close gaps,
+   keep the shape that contains the map's upazila HQ (421 of 474 maps).
+2. `build_partition.py` - make the outlines tile the country with no overlaps. Maps whose outline will not
+   close (coast, hill tracts; 52) use the geoBoundaries ADM3 outline (CC BY 4.0) matched by name.
+   Areas no map covers become "no data".
+3. `build_national.py` - cut every layer of every map to its own outline (removes the neighbour-area
+   duplicates), write tile-ready GeoJSON with a zoom level per class.
+4. tippecanoe >= 2.82 (Debian's 2.49 drops features that carry a per-feature minzoom) builds vector tiles z0-13.
+5. `web/index.html` - MapLibre GL viewer, self-hosted with its fonts; no outside servers.
 
-```bash
-python3 scripts/export_web.py data/shp /tmp/site      # ~5 min, writes index.json + d/*.json
-cp web/index.html /tmp/site/ && touch /tmp/site/.nojekyll
-cd /tmp/site && git init -b gh-pages && git add -A && git commit -m "Rebuild site" \
-  && git push -f https://github.com/zarifoeishik22/mapping-bangladesh gh-pages
-```
+Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site (~190 MB).
+Source PDFs: the `lged-pdfs` branch (1,091 files, 615 MB).
 
-Coverage: 63 of 64 districts. Rajshahi district has no folder on the LGED server.
+Coverage: 473 of 474 upazila maps; 16 rural upazilas and 46 city thanas have no LGED map (see `docs/MISSING.md`).
