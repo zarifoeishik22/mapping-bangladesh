@@ -1,0 +1,302 @@
+{
+ "title": [
+  "UPAZILA MAP",
+  "UPAZILA DHAMRAI",
+  "DISTRICT DHAKA"
+ ],
+ "source": "dhamrai.pdf",
+ "page": [
+  1190.2393798828125,
+  841.492919921875
+ ],
+ "frame": [
+  41.04511,
+  72.96751992187501,
+  979.32199,
+  774.320069921875
+ ],
+ "scale": "1:100,000",
+ "m_per_pt": 35.28274783201336,
+ "crs": "+proj=lcc +lat_1=23.1769444444 +lat_2=28.8227777778 +lat_0=26.0000000000 +lon_0=90.0000000000 +k_0=1.0000000000 +x_0=2743185.6990 +y_0=914395.2330 +a=6377276.3450 +rf=300.801700 +units=m +no_defs",
+ "datum": "D_Everest_Bangladesh",
+ "layers": [
+  {
+   "id": "L_OC2",
+   "arcmap": "Set36101",
+   "name": "Settlements",
+   "group": "Natural & land",
+   "order": 10,
+   "kb": 910
+  },
+  {
+   "id": "L_OC13",
+   "arcmap": "Asp36101.shp",
+   "name": "Ashrayan / Abashan",
+   "group": "Socio-economic",
+   "order": 12,
+   "kb": 0
+  },
+  {
+   "id": "L_OC3",
+   "arcmap": "Riv36101",
+   "name": "Rivers & khals",
+   "group": "Natural & land",
+   "order": 20.03,
+   "kb": 151
+  },
+  {
+   "id": "L_OC4",
+   "arcmap": "Riv36101",
+   "name": "Rivers & khals",
+   "group": "Natural & land",
+   "order": 20.04,
+   "kb": 11
+  },
+  {
+   "id": "L_OC6",
+   "arcmap": "rdl36101_Surface",
+   "name": "Roads: upazila, union & village",
+   "group": "Physical infrastructure",
+   "order": 30,
+   "kb": 722
+  },
+  {
+   "id": "L_OC7",
+   "arcmap": "rdl36101",
+   "name": "Roads: national, regional & zila",
+   "group": "Physical infrastructure",
+   "order": 31,
+   "kb": 31
+  },
+  {
+   "id": "L_OC5",
+   "arcmap": "Adb36101",
+   "name": "Administrative boundaries",
+   "group": "Administrative",
+   "order": 40,
+   "kb": 501
+  },
+  {
+   "id": "L_OC16",
+   "arcmap": "Graticule1",
+   "name": "Graticule (lat/long frame)",
+   "group": "Map furniture",
+   "order": 45,
+   "kb": 16
+  },
+  {
+   "id": "L_OC8",
+   "arcmap": "Pof36101",
+   "name": "Police, post office, college",
+   "group": "Socio-economic",
+   "order": 50,
+   "kb": 1
+  },
+  {
+   "id": "L_OC9",
+   "arcmap": "Dpe36101",
+   "name": "Schools & madrasas",
+   "group": "Socio-economic",
+   "order": 51,
+   "kb": 50
+  },
+  {
+   "id": "L_OC10",
+   "arcmap": "Rdm_cc.shp",
+   "name": "Community clinics",
+   "group": "Socio-economic",
+   "order": 52,
+   "kb": 5
+  },
+  {
+   "id": "L_OC11",
+   "arcmap": "Sb_ws.shp",
+   "name": "Rural markets",
+   "group": "Socio-economic",
+   "order": 53,
+   "kb": 7
+  },
+  {
+   "id": "L_OC12",
+   "arcmap": "Gc_ws.shp",
+   "name": "Growth centres",
+   "group": "Socio-economic",
+   "order": 54,
+   "kb": 1
+  },
+  {
+   "id": "L_OC14",
+   "arcmap": "Hq_ws.shp",
+   "name": "Administrative headquarters",
+   "group": "Administrative",
+   "order": 60,
+   "kb": 4
+  },
+  {
+   "id": "L_OC15",
+   "arcmap": "<Default>",
+   "name": "Labels (place & union names)",
+   "group": "Labels",
+   "order": 70,
+   "kb": 97
+  },
+  {
+   "id": "L_OC0",
+   "arcmap": "Other",
+   "name": "North arrow & scale",
+   "group": "Map furniture",
+   "order": 80.0,
+   "kb": 3
+  },
+  {
+   "id": "L_OC17",
+   "arcmap": "Other 2",
+   "name": "Title, legend & frame",
+   "group": "Map furniture",
+   "order": 80.17,
+   "kb": 428
+  }
+ ],
+ "georef": {
+  "fwd_lon": [
+   89.95149915750437,
+   0.0003471689181198875,
+   1.2730728857835047e-07,
+   -8.644115986261946e-13,
+   -9.204687709374029e-10,
+   8.641799667396278e-13
+  ],
+  "fwd_lat": [
+   24.07102271929984,
+   1.1734498392467702e-07,
+   -0.00031876496239253575,
+   -4.230174677547727e-10,
+   8.046580803578627e-13,
+   2.5066506779766426e-11
+  ],
+  "inv_x": [
+   -311219.03992741293,
+   3460.6248857142555,
+   2161.1616029401557,
+   -0.011882410058391519,
+   -24.014009020581216,
+   0.0019676528219391685
+  ],
+  "inv_y": [
+   -13373.725994840677,
+   1985.8616944030928,
+   -3176.7034735227544,
+   -11.036030421644886,
+   0.025867883744630716,
+   0.7740694283201962
+  ],
+  "fit_err_m": 0.011205305173015727
+ },
+ "counts": {
+  "settlements": 1100,
+  "rivers_wide": 8,
+  "rivers": 6,
+  "roads": 565,
+  "boundaries": 387,
+  "points": 319,
+  "labels": 81
+ },
+ "unions": [
+  {
+   "name": "Amta",
+   "area_km2": 11.23,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Baisakanda",
+   "area_km2": 19.45,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Balia",
+   "area_km2": 15.92,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Bhararia",
+   "area_km2": 16.66,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Chauhat",
+   "area_km2": 20.64,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Dhamrai",
+   "area_km2": 11.55,
+   "union_hq_inside": 1,
+   "upazila_hq": true
+  },
+  {
+   "name": "Gangutia",
+   "area_km2": 14.68,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Jadabpur",
+   "area_km2": 20.05,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Kulla",
+   "area_km2": 34.19,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Kushura",
+   "area_km2": 24.2,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Nannar",
+   "area_km2": 16.49,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Rowail",
+   "area_km2": 21.84,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Sanora",
+   "area_km2": 17.56,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Sombhag",
+   "area_km2": 22.16,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Suapur",
+   "area_km2": 14.71,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  },
+  {
+   "name": "Suti Para",
+   "area_km2": 22.98,
+   "union_hq_inside": 1,
+   "upazila_hq": false
+  }
+ ]
+}
