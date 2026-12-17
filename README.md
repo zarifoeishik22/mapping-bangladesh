@@ -47,6 +47,7 @@ legend swap.
 ## Rebuild
 
 ```
+python scripts/lged_crawl.py inventory.json && python scripts/lged_download.py inventory.json <pdf_root>   # ~1 GB of PDFs, ~25 min
 python scripts/survey_pdfs.py  <pdf_root> survey.json
 python scripts/batch_extract.py <pdf_root> <work>/outall        # ~3 min on 4 cores
 python scripts/assemble_dataset.py <work>/outall <pdf_root> data/shp
