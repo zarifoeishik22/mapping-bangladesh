@@ -4,6 +4,9 @@ LGED upazila maps of Bangladesh, digitised from the official GeoPDFs into ArcGIS
 (vector lines, polygons and points, **WGS 84 / EPSG:4326**) - 474 upazilas, 8 divisions, no tracing by hand.
 Built so a web map-maker can turn layers on/off and export clean maps.
 
+**Live viewer:** https://zarifoeishik22.github.io/mapping-bangladesh/ - pick a district and upazila,
+toggle layers, export the view as SVG (layered, Illustrator-ready) or PNG.
+
 ## Get the data
 
 `data/shapefiles/<DIVISION>.zip` - one zip per division, 11 layers each. Unzip and add to ArcGIS / QGIS.
@@ -61,3 +64,22 @@ Needs `pymupdf shapely pyproj geopandas pyogrio numpy pandas`.
 
 Source maps are (c) Local Government Engineering Department, Bangladesh. Confirm redistribution terms with LGED
 before making the data public. The open reference used for validation is not included.
+
+## Web viewer
+
+- Source: `web/index.html` (no build step, no external libraries, no basemap).
+- Data: `scripts/export_web.py` turns `data/shp/` into one compact JSON per district
+  (coordinates in 1e-5 deg, delta-encoded; lines simplified to ~5 m, settlements to ~25 m and >= 6,000 m2).
+  The shapefiles remain the full-resolution product.
+- Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site.
+
+Rebuild and redeploy:
+
+```bash
+python3 scripts/export_web.py data/shp /tmp/site      # ~5 min, writes index.json + d/*.json
+cp web/index.html /tmp/site/ && touch /tmp/site/.nojekyll
+cd /tmp/site && git init -b gh-pages && git add -A && git commit -m "Rebuild site" \
+  && git push -f https://github.com/zarifoeishik22/mapping-bangladesh gh-pages
+```
+
+Coverage: 63 of 64 districts. Rajshahi district has no folder on the LGED server.
