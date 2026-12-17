@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mapping Bangladesh: LGED map viewer</title>
+<meta name="description" content="Seamless map of Bangladesh digitised from LGED upazila GeoPDFs: roads, boundaries, rivers, settlements, schools, clinics and more. Toggle layers, find any upazila, export PNG.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2330}
+#app{display:flex;height:100vh}
+aside{width:300px;flex:none;background:#fff;border-right:1px solid #d9d6cb;overflow-y:auto;padding:14px 14px 28px;z-index:2}
+h1{font-size:16px;margin:0 0 2px}
+.sub{color:#6a7080;font-size:12px;margin-bottom:10px}
+label.f{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6a7080;margin:12px 0 4px}
+input[type=search],select{width:100%;padding:7px 9px;border:1px solid #c9c6ba;border-radius:6px;background:#fff;font:inherit}
+.layer{border-top:1px solid #ece9df;padding:6px 0}
+.layer>summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none}
+.layer summary::-webkit-details-marker{display:none}
+.layer summary .car{margin-left:auto;color:#8a8f9c;font-size:11px}
+.cls{display:flex;align-items:center;gap:7px;padding:2px 0 2px 24px;font-size:13px;cursor:pointer}
+.sw{display:inline-block;width:18px;height:0;border-top:3px solid;flex:none}
+.sw.dot{width:10px;height:10px;border-radius:50%;border:0}
+.sw.box{width:14px;height:10px;border:0}
+#map{flex:1;position:relative;min-width:0}
+.btn{padding:7px 11px;border:1px solid #1d2330;background:#1d2330;color:#fff;border-radius:6px;font:inherit;cursor:pointer}
+.btn.alt{background:#fff;color:#1d2330;border-color:#c9c6ba}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:11.5px;color:#6a7080;margin-top:16px;line-height:1.45}
+.note a{color:#1f6fb5}
+#sel{font-size:12.5px;margin-top:6px;color:#4a5060;min-height:1em}
+.chk{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px}
+.maplibregl-popup-content{font-size:12.5px;padding:8px 11px}
+.maplibregl-popup-content b{display:block;margin-bottom:2px}
+#busy{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:5px 12px;border-radius:14px;font-size:12px;display:none;z-index:3}
+@media(max-width:760px){#app{flex-direction:column-reverse}aside{width:100%;height:44vh;border-right:0;border-top:1px solid #d9d6cb}#map{height:56vh;flex:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+  <h1>Mapping Bangladesh</h1>
+  <div class="sub">One seamless map digitised from 474 LGED upazila GeoPDFs. First draft.</div>
+  <label class="f" for="q">Find a division, district or upazila</label>
+  <input type="search" id="q" list="places" placeholder="e.g. Monohardi, Sylhet, Khulna" autocomplete="off">
+  <datalist id="places"></datalist>
+  <div id="sel"></div>
+  <div class="chk"><input type="checkbox" id="fade" checked><label for="fade">Fade everything outside the selected area</label></div>
+  <div class="btns">
+    <button class="btn" id="bPng">Export PNG</button>
+    <button class="btn alt" id="bClear">Clear selection</button>
+    <button class="btn alt" id="bHome">Whole country</button>
+  </div>
+  <div id="layers" style="margin-top:14px"></div>
+  <div class="note">
+    Hatched areas: no LGED vector data (see <a href="https://github.com/zarifoeishik22/mapping-bangladesh/blob/main/docs/MISSING.md">what is missing</a>).<br>
+    Upazila outlines come from each map's own boundary lines; about 1 in 8 (coast, hill tracts) use a reference outline (geoBoundaries, CC BY 4.0) as a fallback.<br><br>
+    Source: LGED upazila maps (ArcMap GeoPDFs) converted to WGS 84. Typically within ~150 m of independent boundaries, worse in hill and coastal areas. Not an official boundary reference.
+    <a href="https://github.com/zarifoeishik22/mapping-bangladesh">Code, shapefiles and method</a>.
+  </div>
+</aside>
+<div id="map"><div id="busy">Loading…</div></div>
+</div>
+<script src="lib/maplibre-gl.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const BASE = location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
+
+/* ---------- classes & colours ---------- */
+const ROAD = [
+  ['national','National highway','#111111',2.4],['regional','Regional highway','#2b2b2b',2.0],['zila','Zila road','#4a4a4a',1.7],
+  ['upazila_pucca','Upazila road, pucca','#d62728',1.4],['upazila_katcha','Upazila road, katcha','#f28e2b',1.2],
+  ['union_pucca','Union road, pucca','#1f6fb5',1.1],['union_katcha','Union road, katcha','#3a9d4a',1.0],
+  ['village_a_pucca','Village road A, pucca','#8e5bb5',0.8,[3,2]],['village_a_katcha','Village road A, katcha','#c8689a',0.8,[3,2]],
+  ['village_b_pucca','Village road B, pucca','#2c4a8a',0.7,[2,2]],['village_b_katcha','Village road B, katcha','#5b8a3c',0.7,[2,2]]
+];
+const PT = [
+  ['district_hq','District HQ','#ffd400','#000',6],['upazila_hq','Upazila HQ','#ff7a00','#000',5],['union_hq','Union HQ','#ffffff','#222',3.5],
+  ['police_station','Police station','#4a7fd4','#0a3a8a',3.5],['upazila_health_complex','Upazila health complex','#ffb3b3','#a00',4],
+  ['community_clinic','Community clinic','#e03131','#a00',3],['family_welfare_centre','Family welfare centre','#c79ae0','#7a3a8a',3],
+  ['growth_centre','Growth centre','#d9a35a','#6b4f2a',3.5],['rural_market','Rural market','#e8c48a','#6b4f2a',2.8],
+  ['college','College','#2fb37a','#064',3.5],['high_school','High school','#5cc796','#064',3],['madrasa','Madrasa','#41a8b8','#046',2.8],
+  ['primary_school','Primary school','#8fd0a8','#264',2.4],['mosque','Mosque','#bdbdbd','#444',2.4],['post_office','Post office','#ff8a8a','#800',2.8],
+  ['ashrayan_or_other','Ashrayan / other','#d0c0ff','#555',2.6],['education_unspecified','Education (unspecified)','#9ad8b4','#264',2.4],['unknown_symbol','Unclassified symbol','#dddddd','#777',2.4]
+];
+const PT_OFF = ['primary_school','mosque','madrasa','ashrayan_or_other','education_unspecified','unknown_symbol'];
+const BND = [['division','Division','#3b2a6b'],['district','District','#7a1fa2'],['upazila','Upazila','#c0392b'],['union','Union','#6d6d6d'],['municipal','Municipality','#d98a00'],['international','International','#000']];
+const W = (w) => ['interpolate',['exponential',1.6],['zoom'],6,w*0.35,10,w,14,w*2.6,17,w*5];
+
+/* ---------- style ---------- */
+const src = 'lged';
+const NONE = ['==',['get','name'],'\u0000none'];
+const layers = [
+  {id:'bg', type:'background', paint:{'background-color':'#dde7ec'}},
+  {id:'land', type:'fill', source:src, 'source-layer':'division', paint:{'fill-color':'#fbfaf5'}},
+  {id:'nodata', type:'fill', source:src, 'source-layer':'nodata', paint:{'fill-pattern':'hatch','fill-opacity':0.9}},
+  {id:'settlements', type:'fill', source:src, 'source-layer':'settlements', paint:{'fill-color':'#f1d9c4'}},
+  {id:'water-fill', type:'fill', source:src, 'source-layer':'water', paint:{'fill-color':['match',['get','c'],'chars','#ece3bd','#a9cfe8']}},
+  {id:'rivers', type:'line', source:src, 'source-layer':'rivers', paint:{'line-color':'#4a90c8','line-width':W(0.9)}},
+  {id:'embankments', type:'line', source:src, 'source-layer':'embankments', paint:{'line-color':'#7a5a30','line-width':W(1.0),'line-dasharray':[4,2]}},
+  {id:'railways', type:'line', source:src, 'source-layer':'railways', paint:{'line-color':'#333','line-width':W(1.6),'line-dasharray':[5,2]}},
+];
+for (const [c,, col, w, dash] of ROAD.slice().reverse())
+  layers.push({id:'road-'+c, type:'line', source:src, 'source-layer':'roads', filter:['==',['get','c'],c],
+    layout:{'line-join':'round','line-cap':dash?'butt':'round'}, paint:{'line-color':col,'line-width':W(w), ...(dash?{'line-dasharray':dash}:{})}});
+layers.push(
+  {id:'bnd-union', type:'line', source:src, 'source-layer':'boundaries', filter:['==',['get','c'],'union'], paint:{'line-color':'#6d6d6d','line-width':W(0.7),'line-dasharray':[3,2]}},
+  {id:'bnd-municipal', type:'line', source:src, 'source-layer':'boundaries', filter:['==',['get','c'],'municipal'], paint:{'line-color':'#d98a00','line-width':W(0.9),'line-dasharray':[4,2]}},
+  {id:'bnd-upazila', type:'line', source:src, 'source-layer':'upazila', paint:{'line-color':'#c0392b','line-width':W(1.1),'line-dasharray':[5,2],'line-opacity':0.85}},
+  {id:'bnd-district', type:'line', source:src, 'source-layer':'district', paint:{'line-color':'#7a1fa2','line-width':W(1.8)}},
+  {id:'bnd-division', type:'line', source:src, 'source-layer':'division', paint:{'line-color':'#3b2a6b','line-width':W(2.6)}},
+  {id:'bnd-international', type:'line', source:src, 'source-layer':'boundaries', filter:['==',['get','c'],'international'], paint:{'line-color':'#000','line-width':W(2.0),'line-dasharray':[2,1.5]}},
+  {id:'fade-up', type:'fill', source:src, 'source-layer':'upazila', filter:NONE, paint:{'fill-color':'#ffffff','fill-opacity':0.72}},
+  {id:'fade-dist', type:'fill', source:src, 'source-layer':'district', filter:NONE, paint:{'fill-color':'#ffffff','fill-opacity':0.72}},
+  {id:'fade-div', type:'fill', source:src, 'source-layer':'division', filter:NONE, paint:{'fill-color':'#ffffff','fill-opacity':0.72}},
+  {id:'hl-up', type:'line', source:src, 'source-layer':'upazila', filter:NONE, paint:{'line-color':'#e11d48','line-width':3}},
+  {id:'hl-dist', type:'line', source:src, 'source-layer':'district', filter:NONE, paint:{'line-color':'#e11d48','line-width':3}},
+  {id:'hl-div', type:'line', source:src, 'source-layer':'division', filter:NONE, paint:{'line-color':'#e11d48','line-width':3}},
+  {id:'points', type:'circle', source:src, 'source-layer':'points', paint:{
+    'circle-color':['match',['get','c'],...PT.flatMap(p=>[p[0],p[2]]),'#ddd'],
+    'circle-stroke-color':['match',['get','c'],...PT.flatMap(p=>[p[0],p[3]]),'#777'],
+    'circle-stroke-width':1,
+    'circle-radius':['interpolate',['linear'],['zoom'],7,['*',['match',['get','c'],...PT.flatMap(p=>[p[0],p[4]]),2.4],0.7],12,['*',['match',['get','c'],...PT.flatMap(p=>[p[0],p[4]]),2.4],1],16,['*',['match',['get','c'],...PT.flatMap(p=>[p[0],p[4]]),2.4],1.6]]}},
+  {id:'lbl-road', type:'symbol', source:src, 'source-layer':'labels', filter:['==',['get','c'],'road_id'], minzoom:14,
+    layout:{'text-field':['get','t'],'text-font':['Noto Sans Regular'],'text-size':10}, paint:{'text-color':'#7a2a2a','text-halo-color':'#fff','text-halo-width':1.5}},
+  {id:'lbl-place', type:'symbol', source:src, 'source-layer':'labels', filter:['==',['get','c'],'place'], minzoom:12,
+    layout:{'text-field':['get','t'],'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],12,10.5,16,13]}, paint:{'text-color':'#1d2330','text-halo-color':'rgba(255,255,255,.9)','text-halo-width':1.6}},
+  {id:'lbl-upazila', type:'symbol', source:src, 'source-layer':'admin_labels', filter:['==',['get','k'],'upazila'], minzoom:8.5,
+    layout:{'text-field':['get','name'],'text-font':['Noto Sans Medium'],'text-size':['interpolate',['linear'],['zoom'],8.5,11,12,14],'text-transform':'uppercase','text-letter-spacing':0.06}, paint:{'text-color':'#8a2a1f','text-halo-color':'#fff','text-halo-width':1.8}},
+  {id:'lbl-district', type:'symbol', source:src, 'source-layer':'admin_labels', filter:['==',['get','k'],'district'], minzoom:6, maxzoom:8.5,
+    layout:{'text-field':['get','name'],'text-font':['Noto Sans Medium'],'text-size':12}, paint:{'text-color':'#5a1780','text-halo-color':'#fff','text-halo-width':1.8}}
+);
+
+const map = new maplibregl.Map({
+  container:'map', hash:true, maxBounds:[[85,19],[96,28]], canvasContextAttributes:{preserveDrawingBuffer:true}, preserveDrawingBuffer:true,
+  bounds:[[88.0,20.6],[92.7,26.65]], fitBoundsOptions:{padding:20}, attributionControl:{compact:true,customAttribution:'LGED maps, digitised · fallback outlines: geoBoundaries'},
+  style:{version:8, glyphs: BASE + 'fonts/{fontstack}/{range}.pbf',
+    sources:{lged:{type:'vector', tiles:[BASE + 'tiles/{z}/{x}/{y}.pbf'], minzoom:0, maxzoom:13}}, layers}
+});
+window.map = map;
+map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
+map.addControl(new maplibregl.ScaleControl({unit:'metric'}), 'bottom-right');
+map.on('styleimagemissing', e => {
+  if (e.id !== 'hatch') return;
+  const c = document.createElement('canvas'); c.width = c.height = 12; const x = c.getContext('2d');
+  x.fillStyle = 'rgba(240,236,228,1)'; x.fillRect(0,0,12,12); x.strokeStyle = '#b9b3a6'; x.lineWidth = 1.4;
+  x.beginPath(); x.moveTo(0,12); x.lineTo(12,0); x.moveTo(-3,3); x.lineTo(3,-3); x.moveTo(9,15); x.lineTo(15,9); x.stroke();
+  map.addImage('hatch', x.getImageData(0,0,12,12));
+});
+map.on('dataloading', () => $('busy').style.display = 'block');
+map.on('idle', () => $('busy').style.display = 'none');
+
+/* ---------- layer panel ---------- */
+const GROUPS = [
+  {name:'Roads', ids:ROAD.map(r=>'road-'+r[0]), items:ROAD.map(r=>({id:'road-'+r[0], label:r[1], sw:`<span class="sw" style="border-color:${r[2]};${r[4]?'border-top-style:dashed':''}"></span>`})), open:true},
+  {name:'Facilities & HQs', ids:['points'], items:PT.map(p=>({cls:p[0], label:p[1], sw:`<span class="sw dot" style="background:${p[2]};box-shadow:0 0 0 1.5px ${p[3]}"></span>`, on:!PT_OFF.includes(p[0])}))},
+  {name:'Boundaries', items:[['bnd-division','Division','#3b2a6b'],['bnd-district','District','#7a1fa2'],['bnd-upazila','Upazila','#c0392b',1],['bnd-union','Union','#6d6d6d',1],['bnd-municipal','Municipality','#d98a00',1],['bnd-international','International','#000',1]].map(b=>({id:b[0],label:b[1],sw:`<span class="sw" style="border-color:${b[2]};${b[3]?'border-top-style:dashed':''}"></span>`}))},
+  {name:'Water', items:[{id:'water-fill',label:'Wide rivers, water bodies, chars',sw:'<span class="sw box" style="background:#a9cfe8"></span>'},{id:'rivers',label:'Rivers & canals',sw:'<span class="sw" style="border-color:#4a90c8"></span>'}]},
+  {name:'Other', items:[{id:'settlements',label:'Settlements',sw:'<span class="sw box" style="background:#f1d9c4"></span>'},{id:'railways',label:'Railways',sw:'<span class="sw" style="border-color:#333;border-top-style:dashed"></span>'},{id:'embankments',label:'Embankments',sw:'<span class="sw" style="border-color:#7a5a30;border-top-style:dashed"></span>'},{id:'nodata',label:'No LGED data (hatched)',sw:'<span class="sw box" style="background:repeating-linear-gradient(135deg,#f0ece4 0 3px,#b9b3a6 3px 4px)"></span>'}]},
+  {name:'Labels', items:[{id:'lbl-place',label:'Place names'},{id:'lbl-road',label:'Road numbers'},{id:'lbl-upazila',label:'Upazila names'},{id:'lbl-district',label:'District names'}].map(i=>({...i,sw:'<span class="sw" style="border-color:#1d2330;border-top-width:2px"></span>'}))}
+];
+const ptOn = new Set(PT.filter(p=>!PT_OFF.includes(p[0])).map(p=>p[0]));
+function applyPoints() { map.setFilter('points', ['in',['get','c'],['literal',[...ptOn]]]); }
+function buildPanel() {
+  const root = $('layers');
+  GROUPS.forEach((g, gi) => {
+    const d = document.createElement('details'); d.className = 'layer'; d.open = !!g.open;
+    d.innerHTML = `<summary><input type="checkbox" checked data-g="${gi}"> <span>${g.name}</span><span class="car">${g.items.length}</span></summary>` +
+      g.items.map((it, ii) => `<label class="cls"><input type="checkbox" data-g="${gi}" data-i="${ii}" ${it.on===false?'':'checked'}> ${it.sw||''} ${it.label}</label>`).join('');
+    root.appendChild(d);
+  });
+  root.addEventListener('click', e => { if (e.target.tagName === 'INPUT') e.stopPropagation(); });
+  root.addEventListener('change', e => {
+    const t = e.target, g = GROUPS[+t.dataset.g];
+    if (t.dataset.i === undefined) {
+      t.closest('details').querySelectorAll('input[data-i]').forEach(cb => { cb.checked = t.checked; setItem(g, g.items[+cb.dataset.i], t.checked); });
+    } else setItem(g, g.items[+t.dataset.i], t.checked);
+    applyPoints();
+  });
+}
+function setItem(g, it, on) {
+  if (it.cls) { on ? ptOn.add(it.cls) : ptOn.delete(it.cls); return; }
+  map.setLayoutProperty(it.id, 'visibility', on ? 'visible' : 'none');
+}
+
+/* ---------- search & highlight ---------- */
+let PLACES = [];
+async function loadPlaces() {
+  try { PLACES = await (await fetch('places.json')).json(); } catch (e) { PLACES = []; }
+  $('places').innerHTML = PLACES.map(p => `<option value="${p.label}">`).join('');
+}
+function highlight(p) {
+  for (const k of ['up','dist','div']) { map.setFilter('hl-'+k, NONE); map.setFilter('fade-'+k, NONE); }
+  if (!p) { $('sel').textContent = ''; return; }
+  const key = {upazila:'up', district:'dist', division:'div'}[p.kind];
+  const f = p.kind === 'upazila' ? ['all',['==',['get','name'],p.name],['==',['get','d'],p.d]] : ['==',['get','name'],p.name];
+  map.setFilter('hl-'+key, f);
+  if ($('fade').checked) {
+    const lay = {up:'fade-up', dist:'fade-dist', div:'fade-div'}[key];
+    map.setFilter(lay, ['!', f]);
+    // fading by upazila polygons covers the country; for districts/divisions fade by their own layers
+  }
+  $('sel').textContent = p.label;
+  map.fitBounds(p.bbox, {padding:40, duration:900});
+}
+let current = null;
+$('q').addEventListener('change', () => { const p = PLACES.find(x => x.label.toLowerCase() === $('q').value.trim().toLowerCase()); if (p) { current = p; highlight(p); } });
+$('fade').onchange = () => highlight(current);
+$('bClear').onclick = () => { current = null; $('q').value = ''; highlight(null); };
+$('bHome').onclick = () => map.fitBounds([[88.0,20.6],[92.7,26.65]], {padding:20});
+
+/* ---------- popups ---------- */
+const NAMES = Object.fromEntries([...ROAD.map(r=>[r[0],r[1]]), ...PT.map(p=>[p[0],p[1]])]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+map.on('click', e => {
+  const fs = map.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]], {layers:['points',...ROAD.map(r=>'road-'+r[0]),'rivers','railways']});
+  let html;
+  if (fs.length) {
+    const f = fs[0], p = f.properties;
+    html = `<b>${esc(p.name || NAMES[p.c] || f.layer.id)}</b>${p.name ? esc(NAMES[p.c]||'')+'<br>' : ''}${esc(p.u||'')}${p.d ? ', '+esc(p.d) : ''}`;
+  } else {
+    const a = map.queryRenderedFeatures(e.point, {layers:['bnd-upazila','land']});
+    const up = map.querySourceFeatures('lged', {sourceLayer:'upazila'}).find(f => pointIn(e.lngLat, f));
+    if (!up) return;
+    html = `<b>${esc(up.properties.name)} upazila</b>${esc(up.properties.d)} district, ${esc(up.properties.v)} division${up.properties.m !== 'own boundary' ? '<br><i>outline: reference fallback</i>' : ''}`;
+  }
+  new maplibregl.Popup({closeButton:false, maxWidth:'260px'}).setLngLat(e.lngLat).setHTML(html).addTo(map);
+});
+function pointIn(ll, f) {
+  const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+  return polys.some(rings => { let inside = false; for (const r of rings) for (let i = 0, j = r.length-1; i < r.length; j = i++) {
+    const [xi, yi] = r[i], [xj, yj] = r[j];
+    if ((yi > ll.lat) !== (yj > ll.lat) && ll.lng < (xj-xi)*(ll.lat-yi)/(yj-yi)+xi) inside = !inside; } return inside; });
+}
+map.on('mousemove', e => { const f = map.queryRenderedFeatures([[e.point.x-4,e.point.y-4],[e.point.x+4,e.point.y+4]], {layers:['points']}); map.getCanvas().style.cursor = f.length ? 'pointer' : ''; });
+
+/* ---------- export ---------- */
+$('bPng').onclick = () => {
+  const ratio = window.devicePixelRatio || 1;
+  $('busy').textContent = 'Rendering PNG…'; $('busy').style.display = 'block';
+  map.setPixelRatio(Math.max(2, ratio * 2));
+  map.once('idle', () => {
+    map.getCanvas().toBlob(b => {
+      map.setPixelRatio(ratio); $('busy').textContent = 'Loading…';
+      if (!b) return;
+      const name = (current ? current.name.toLowerCase().replace(/[^a-z0-9]+/g,'_') : 'bangladesh') + '.png';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, 'image/png');
+  });
+  map.triggerRepaint();
+};
+
+map.on('load', () => { buildPanel(); applyPoints(); loadPlaces(); });
+</script>
+</body>
+</html>
