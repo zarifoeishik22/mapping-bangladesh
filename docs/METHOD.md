@@ -1,0 +1,94 @@
+# How the LGED maps were digitised
+
+Source: 1,091 PDFs downloaded from the LGED map archive (`oldweb.lged.gov.bd/UploadedDocument/Map/`), 1,013 unique.
+This document records *how* each number in the shapefiles was derived, and what evidence supports each assumption,
+so that every choice can be checked or reversed.
+
+## 1. The PDFs are vector GeoPDFs, not scans
+
+93 % (1,019) of the PDFs are ArcMap 10.3–10.7 exports ("GeoPDF"): every line is a real vector path tagged with the ArcMap
+layer it came from, and the map frame is tied to lat/long corners (`/VP` viewport + `/GPTS`). Nothing was traced by hand.
+The 70 district-level PDFs + 2 others are **single raster images** (no vectors, no text): not digitised yet.
+
+## 2. Georeferencing
+
+For each map: page frame (BBox) -> four lat/long corners -> projected through the CRS stored in the PDF (Bangladesh
+Lambert Conformal Conic, Everest 1937 ellipsoid) -> a scale+translate fit (rotation is zero in LCC).
+
+| check | result |
+|---|---|
+| fit residual at the four corners | median 0.32 m, max 0.54 m (1,019 maps) |
+| scale vs printed "R.F. 1:75,000" (Monohardi) | 26.47 m/pt computed vs 26.46 m/pt expected |
+| frame is axis-aligned and north-up in projected space | yes, all maps |
+
+## 3. Datum (the assumption that matters most)
+
+The maps state one of three datums (of the 474 base maps: Everest-Bangladesh 269 maps, Everest-Adj-1937 78, **WGS84 127**). The WGS84 label is
+**cosmetic**: the LGED data are on the Everest 1937 / Gulshan 303 datum in all three groups. Test (boundaries vs open
+geoBoundaries ADM3, same maps under two hypotheses):
+
+| hypothesis | typical median offset | east-west bias |
+|---|---|---|
+| use coordinates as labelled | 200-280 m | 100-150 m west |
+| **treat as Gulshan 303 (EPSG:4682) -> WGS84** | **80-145 m** | **~0 (+-30 m)** |
+
+Held for maps labelled WGS84 too. All output is therefore transformed EPSG:4682 -> EPSG:4326 (PROJ: Helmert
+dX 283.729, dY 735.942, dZ 261.143 m). If you prefer a different Bangladesh transformation, re-run with another pipeline
+in `Georef.to_wgs84()`.
+
+## 4. Classifying features (styles decoded from the maps' own legends)
+
+A survey of 73 maps found only 49 distinct line/fill styles and ~28 symbol glyphs, so classification is rule-based and
+deterministic. Rules live in `scripts/extract_map.py`.
+
+**Roads** (colour + width; dashes were exported as thousands of 2 pt segments and are stitched back into lines)
+
+| style | class |
+|---|---|
+| black 3.12 / 1.92 / 1.44 pt (layer `rdl*`) | national / regional / zila *(by width order; see caveats)* |
+| red 1.44, orange 1.44 | upazila pucca, katcha |
+| blue 1.2, green 1.2 | union pucca, katcha |
+| purple dashed, red dashed | village A pucca, katcha |
+| dark-blue dashed, green dashed | village B pucca, katcha |
+
+**Admin boundaries**: geometry from the continuous pale-yellow band under each boundary; type from the black dash
+pattern on top. Width 0.72 = union, 0.48 = municipal; at width 1.2 the dash *rhythm* separates levels: **2 dots between
+dashes = upazila, 3 = district, 4 = division** (verified on Monohardi: edges bordering Kishoreganj/Gazipur read
+"district", edges bordering Shibpur/Belabo in the same district read "upazila"). International borders carry hazard-glyph
+markers. Very short connector arcs inherit the type of touching arcs (`basis = inherited`).
+
+**Points**: ESRI marker-font glyph combinations (`fclass`). Symbols are placed at the glyph's true centre using measured
+font metrics (0.34 em assumed for the non-embedded `ESRIGeometricSymbols`; about +-20 m at 1:100,000).
+
+**Names**: HQ / market / growth-centre symbols take the nearest English label (`name`, `name_d` = distance in map points,
+1 pt = 26-53 m depending on scale). The upazila HQ takes the blue upazila-name label. Best-effort: filter on `name_d`.
+
+**Road IDs**: numeric labels from the `*_road.pdf` maps, stored as points (`lged_labels`, `kind = road_id`, `angle`),
+not yet snapped to road lines.
+
+## 5. Validation
+
+| test | result |
+|---|---|
+| **Internal**: gap between a map's borders and its neighbours' borders (472 maps) | median **2.0 m**, 95th pct 3.3 m |
+| **External**: median distance of boundaries to open reference | median **135 m**; 60 % of maps < 150 m, 84 % < 250 m |
+| Maps > 400 m from reference | 39 (flagged in `data/qa_maps.csv`) |
+
+The 39 outliers: southern Bandarban/Khagrachari/Rangamati (1.3-2.1 km) and Barisal/Noakhali coast and chars (0.4-0.8 km).
+For the hill maps the internal check shows they agree with their neighbours to ~3 m, and a neighbour (Lama) matches the
+reference to 56 m, so this is a **boundary-definition difference**, not a registration error (a translation error would
+break the shared borders). Coastal/river-char boundaries move with the rivers. They are flagged, not corrected.
+
+## 6. Known limitations
+
+1. **83 maps have no vector settlements** and **Dhobaura has no vector roads**: those layers were exported as raster
+   strips by LGED (`flags` in `qa_maps.csv`). Forest/hill pattern fills are not extracted (tens of thousands of tiny tree
+   icons, no boundaries).
+2. **Road classes national/regional/zila** are inferred from line width ordering and the legend; confirm with a map
+   where you know a national highway.
+3. **Health symbols**: the maps' legend labels the red cross "Upazila Health Complex" and the beige square "Community
+   Clinic". Counts say the opposite (about 20 red crosses and 1 beige square per upazila; the layer is literally named
+   "Community Clinic"), so red cross = `community_clinic`, beige square = `upazila_health_complex`. `note` records this.
+4. Boundary type is unresolved for 1,119 arcs (`unknown`) and 5,344 (`upazila_or_higher`) - mostly tiny arcs.
+5. Upazila overview maps only. Mouza-level and the 70 raster district maps are out of scope for this release.
+6. LGED's own positional accuracy (1994-95 base maps, Landsat 1998, field check 2016) bounds everything above.

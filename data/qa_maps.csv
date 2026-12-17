@@ -1,0 +1,948 @@
+src,division,district,upazila,map_type,role,scale_1_to,datum_label,georef_resid_m,n_boundaries,n_embankments,n_labels,n_points,n_rivers,n_roads,flags,n_rivers_wide,n_settlements,n_chars,n_waterbodies,n_railways,offset_vs_reference_m,neighbour_border_gap_m
+BARISAL/barguna/Taltali/Taltali.pdf,BARISAL,barguna,Taltali,general,base,100013,D_Everest_Bangladesh,0.22,30,8.0,32,105,477.0,262.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),,,,,,456.0,1.3
+BARISAL/barguna/Taltali/Taltali_road.pdf,BARISAL,barguna,Taltali,road,road-ids only,100013,D_Everest_Bangladesh,0.22,30,8.0,218,105,477.0,262.0,,,,,,,,
+BARISAL/barguna/amtali/amtali.pdf,BARISAL,barguna,amtali,general,base,125001,D_Everest_Bangladesh,0.37,84,33.0,61,236,860.0,498.0,,13.0,911.0,,,,288.0,2.5
+BARISAL/barguna/amtali/amtali_road.pdf,BARISAL,barguna,amtali,road,road-ids only,125001,D_Everest_Bangladesh,0.37,84,33.0,312,236,860.0,498.0,,13.0,,,,,,
+BARISAL/barguna/bamna/bamna.pdf,BARISAL,barguna,bamna,general,base,75009,D_Everest_Bangladesh,0.39,59,11.0,34,119,113.0,290.0,,1.0,358.0,,,,118.0,1.4
+BARISAL/barguna/bamna/bamna_road.pdf,BARISAL,barguna,bamna,road,road-ids only,75009,D_Everest_Bangladesh,0.39,59,11.0,199,119,113.0,290.0,,1.0,,,,,,
+BARISAL/barguna/barguna-s/barguna-s.pdf,BARISAL,barguna,barguna-s,general,base,125015,D_Everest_Bangladesh,0.47,106,3.0,57,303,364.0,672.0,,2.0,581.0,1.0,,,248.0,2.2
+BARISAL/barguna/barguna-s/barguna-s_road.pdf,BARISAL,barguna,barguna-s,road,road-ids only,125015,D_Everest_Bangladesh,0.47,106,3.0,414,303,364.0,672.0,,2.0,,1.0,,,,
+BARISAL/barguna/betagi/betagi.pdf,BARISAL,barguna,betagi,general,base,100011,D_Everest_Bangladesh,0.23,89,26.0,52,207,367.0,516.0,,1.0,552.0,2.0,,,142.0,1.7
+BARISAL/barguna/betagi/betagi_road.pdf,BARISAL,barguna,betagi,road,road-ids only,100011,D_Everest_Bangladesh,0.23,89,26.0,326,207,367.0,516.0,,1.0,,2.0,,,,
+BARISAL/barguna/patharghata/patharghata.pdf,BARISAL,barguna,patharghata,general,base,125013,D_Everest_Bangladesh,0.4,72,61.0,58,226,65.0,340.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),,,,,,458.0,2.3
+BARISAL/barguna/patharghata/patharghata_road.pdf,BARISAL,barguna,patharghata,road,road-ids only,125013,D_Everest_Bangladesh,0.4,72,61.0,265,226,65.0,340.0,,,,,,,,
+BARISAL/barisal/agailjhara/agailjhara.pdf,BARISAL,barisal,agailjhara,general,base,75013,D_Everest_Bangladesh,0.44,115,11.0,46,169,75.0,534.0,,1.0,490.0,,,,123.0,1.7
+BARISAL/barisal/agailjhara/agailjhara_road.pdf,BARISAL,barisal,agailjhara,road,road-ids only,75013,D_Everest_Bangladesh,0.44,115,11.0,313,169,75.0,534.0,,1.0,,,,,,
+BARISAL/barisal/babuganj/babuganj.pdf,BARISAL,barisal,babuganj,general,base,75010,D_Everest_Bangladesh,0.41,99,,58,197,58.0,504.0,,3.0,482.0,,,,209.0,1.4
+BARISAL/barisal/babuganj/babuganj_road.pdf,BARISAL,barisal,babuganj,road,road-ids only,75010,D_Everest_Bangladesh,0.41,99,,362,197,58.0,504.0,,3.0,,,,,,
+BARISAL/barisal/bakerganj/bakerganj.pdf,BARISAL,barisal,bakerganj,general,base,125035,D_Everest_Bangladesh,0.44,205,58.0,148,507,304.0,1057.0,,5.0,1932.0,5.0,,,156.0,2.0
+BARISAL/barisal/bakerganj/bakerganj_road.pdf,BARISAL,barisal,bakerganj,road,road-ids only,125035,D_Everest_Bangladesh,0.44,205,58.0,510,507,304.0,1057.0,,5.0,,5.0,,,,
+BARISAL/barisal/banaripara/banaripara.pdf,BARISAL,barisal,banaripara,general,base,75020,D_Everest_Bangladesh,0.25,104,,57,176,58.0,349.0,,1.0,776.0,,18.0,,135.0,1.7
+BARISAL/barisal/banaripara/banaripara_road.pdf,BARISAL,barisal,banaripara,road,road-ids only,75020,D_Everest_Bangladesh,0.25,104,,267,176,58.0,349.0,,1.0,,,18.0,,,
+BARISAL/barisal/barisal-s/barisal-s.pdf,BARISAL,barisal,barisal-s,general,base,100024,D_Everest_Bangladesh,0.44,158,7.0,79,242,320.0,929.0,,11.0,919.0,,,,157.0,1.7
+BARISAL/barisal/barisal-s/barisal-s_road.pdf,BARISAL,barisal,barisal-s,road,road-ids only,100024,D_Everest_Bangladesh,0.44,158,7.0,463,242,320.0,929.0,,11.0,,,,,,
+BARISAL/barisal/gouranadi/gouranadi.pdf,BARISAL,barisal,gouranadi,general,base,100008,D_Everest_Bangladesh,0.48,178,,77,226,36.0,440.0,,1.0,568.0,,,,216.0,2.2
+BARISAL/barisal/gouranadi/gouranadi_road.pdf,BARISAL,barisal,gouranadi,road,road-ids only,100008,D_Everest_Bangladesh,0.48,178,,247,226,36.0,440.0,,1.0,,,,,,
+BARISAL/barisal/hizla/hizla.pdf,BARISAL,barisal,hizla,general,base,125029,D_Everest_Bangladesh,0.32,155,,54,165,475.0,286.0,,15.0,305.0,19.0,,,295.0,2.3
+BARISAL/barisal/hizla/hizla_road.pdf,BARISAL,barisal,hizla,road,road-ids only,125029,D_Everest_Bangladesh,0.32,155,,175,165,475.0,286.0,,15.0,,19.0,,,,
+BARISAL/barisal/mehendiganj/mehendiganj.pdf,BARISAL,barisal,mehendiganj,general,base,125032,D_Everest_Bangladesh,0.2,165,,86,314,590.0,575.0,,6.0,874.0,,,,209.0,2.5
+BARISAL/barisal/mehendiganj/mehendiganj_road.pdf,BARISAL,barisal,mehendiganj,road,road-ids only,125032,D_Everest_Bangladesh,0.2,165,,363,314,590.0,575.0,,6.0,,,,,,
+BARISAL/barisal/muladi/muladi.pdf,BARISAL,barisal,muladi,general,base,100008,D_Everest_Bangladesh,0.34,109,,102,245,,484.0,,2.0,734.0,,,,217.0,1.9
+BARISAL/barisal/muladi/muladi_road.pdf,BARISAL,barisal,muladi,road,road-ids only,100008,D_Everest_Bangladesh,0.15,109,,260,245,,484.0,,2.0,,,,,,
+BARISAL/barisal/uzirpur/uzirpur.pdf,BARISAL,barisal,uzirpur,general,base,100028,D_Everest_Bangladesh,0.35,147,,90,290,283.0,566.0,,1.0,824.0,,,,158.0,1.8
+BARISAL/barisal/uzirpur/uzirpur_road.pdf,BARISAL,barisal,uzirpur,road,road-ids only,100028,D_Everest_Bangladesh,0.35,147,,361,290,283.0,566.0,,1.0,,,,,,
+BARISAL/bhola/bhola-s/bhola-s.pdf,BARISAL,bhola,bhola-s,general,base,150012,D_Everest_Bangladesh,0.27,168,8.0,112,304,260.0,490.0,,6.0,787.0,,,,188.0,2.6
+BARISAL/bhola/bhola-s/bhola-s_road.pdf,BARISAL,bhola,bhola-s,road,road-ids only,150012,D_Everest_Bangladesh,0.27,168,8.0,249,304,260.0,490.0,,6.0,,,,,,
+BARISAL/bhola/borhanuddin/borhanuddin.pdf,BARISAL,bhola,borhanuddin,general,base,100028,D_Everest_Bangladesh,0.37,94,7.0,77,214,178.0,458.0,,2.0,586.0,,,,273.0,2.2
+BARISAL/bhola/borhanuddin/borhanuddin_road.pdf,BARISAL,bhola,borhanuddin,road,road-ids only,100028,D_Everest_Bangladesh,0.37,94,7.0,337,214,178.0,458.0,,2.0,,,,,,
+BARISAL/bhola/charfassion/charfassion.pdf,BARISAL,bhola,charfassion,general,base,150008,D_Everest_Bangladesh,0.41,113,9.0,101,329,384.0,635.0,no vector settlements (rasterised),6.0,,,,,354.0,2.8
+BARISAL/bhola/charfassion/charfassion_road.pdf,BARISAL,bhola,charfassion,road,road-ids only,150008,D_Everest_Bangladesh,0.41,113,9.0,420,329,384.0,635.0,,6.0,,,,,,
+BARISAL/bhola/daulatkhan/daulatkhan.pdf,BARISAL,bhola,daulatkhan,general,base,125004,D_Everest_Bangladesh,0.26,96,1.0,67,202,97.0,280.0,boundary differs >400 m from open reference (see docs/METHOD.md),2.0,160.0,,,,773.0,2.3
+BARISAL/bhola/daulatkhan/daulatkhan_road.pdf,BARISAL,bhola,daulatkhan,road,road-ids only,125004,D_Everest_Bangladesh,0.26,96,1.0,149,202,97.0,280.0,,2.0,,,,,,
+BARISAL/bhola/lalmohan/lalmohan.pdf,BARISAL,bhola,lalmohan,general,base,125025,D_Everest_Bangladesh,0.3,96,6.0,69,71,148.0,447.0,,5.0,1127.0,6.0,,,295.0,2.3
+BARISAL/bhola/lalmohan/lalmohan_road.pdf,BARISAL,bhola,lalmohan,road,road-ids only,125025,D_Everest_Bangladesh,0.3,96,6.0,323,71,148.0,447.0,,5.0,,6.0,,,,
+BARISAL/bhola/monpura/monpura.pdf,BARISAL,bhola,monpura,general,base,125028,D_Everest_Bangladesh,0.44,32,18.0,32,73,105.0,99.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),2.0,,,,,565.0,3.4
+BARISAL/bhola/monpura/monpura_road.pdf,BARISAL,bhola,monpura,road,road-ids only,125028,D_Everest_Bangladesh,0.44,32,18.0,97,73,105.0,99.0,,2.0,,,,,,
+BARISAL/bhola/tazumuddin/tazumuddin.pdf,BARISAL,bhola,tazumuddin,general,base,100010,D_Everest_Bangladesh,0.48,81,4.0,39,157,112.0,182.0,boundary differs >400 m from open reference (see docs/METHOD.md),2.0,417.0,,,,526.0,2.3
+BARISAL/bhola/tazumuddin/tazumuddin_road.pdf,BARISAL,bhola,tazumuddin,road,road-ids only,100010,D_Everest_Bangladesh,0.48,81,4.0,151,157,112.0,182.0,,2.0,,,,,,
+BARISAL/jhalokathi/jhalokathi-s/jhalokathi-s.pdf,BARISAL,jhalokathi,jhalokathi-s,general,base,100016,D_WGS_1984,0.35,182,,103,250,,724.0,,3.0,831.0,,,,103.0,1.6
+BARISAL/jhalokathi/jhalokathi-s/jhalokathi-s_road.pdf,BARISAL,jhalokathi,jhalokathi-s,road,road-ids only,100029,D_WGS_1984,0.35,182,,428,251,,724.0,,3.0,,,,,,
+BARISAL/jhalokathi/kathalia/kathalia.pdf,BARISAL,jhalokathi,kathalia,general,base,100028,D_WGS_1984,0.18,74,11.0,69,199,353.0,645.0,,4.0,780.0,,,,110.0,1.7
+BARISAL/jhalokathi/kathalia/kathalia_road.pdf,BARISAL,jhalokathi,kathalia,road,road-ids only,100028,D_WGS_1984,0.18,74,11.0,296,199,353.0,645.0,,4.0,,,,,,
+BARISAL/jhalokathi/nalchity/nalchity.pdf,BARISAL,jhalokathi,nalchity,general,base,100014,D_WGS_1984,0.33,176,42.0,73,226,,483.0,,2.0,1049.0,,,,136.0,1.7
+BARISAL/jhalokathi/nalchity/nalchity_road.pdf,BARISAL,jhalokathi,nalchity,road,road-ids only,100014,D_WGS_1984,0.33,176,42.0,277,226,,483.0,,2.0,,,,,,
+BARISAL/jhalokathi/rajapur/rajapur.pdf,BARISAL,jhalokathi,rajapur,general,base,75021,D_WGS_1984,0.33,97,,76,180,395.0,664.0,,3.0,703.0,,,,104.0,1.2
+BARISAL/jhalokathi/rajapur/rajapur_road.pdf,BARISAL,jhalokathi,rajapur,road,road-ids only,75021,D_WGS_1984,0.33,97,,401,180,395.0,664.0,,3.0,,,,,,
+BARISAL/patuakhali/Rangabali/Rangabali.pdf,BARISAL,patuakhali,Rangabali,general,base,150034,D_WGS_1984,0.32,54,,49,115,,301.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),,,,,,534.0,1.2
+BARISAL/patuakhali/Rangabali/Rangabali_road.pdf,BARISAL,patuakhali,Rangabali,road,road-ids only,150034,D_WGS_1984,0.32,54,,212,115,,301.0,,,,,,,,
+BARISAL/patuakhali/bauphal/bauphal.pdf,BARISAL,patuakhali,bauphal,general,base,150036,D_WGS_1984,0.18,181,,124,454,,1080.0,,3.0,2185.0,10.0,,,185.0,2.3
+BARISAL/patuakhali/bauphal/bauphal_road.pdf,BARISAL,patuakhali,bauphal,road,road-ids only,150036,D_WGS_1984,0.18,181,,447,454,,1080.0,,3.0,,10.0,,,,
+BARISAL/patuakhali/dashmina/dashmina.pdf,BARISAL,patuakhali,dashmina,general,base,100014,D_WGS_1984,0.43,72,24.0,86,217,,450.0,no vector settlements (rasterised),,,,,,289.0,1.8
+BARISAL/patuakhali/dashmina/dashmina_road.pdf,BARISAL,patuakhali,dashmina,road,road-ids only,100014,D_WGS_1984,0.43,72,24.0,324,217,,450.0,,,,,,,,
+BARISAL/patuakhali/dumki/dumki.pdf,BARISAL,patuakhali,dumki,general,base,75017,D_WGS_1984,0.28,47,6.0,45,107,254.0,379.0,,2.0,375.0,,,,114.0,1.6
+BARISAL/patuakhali/dumki/dumki_road.pdf,BARISAL,patuakhali,dumki,road,road-ids only,75017,D_WGS_1984,0.28,47,6.0,232,107,254.0,379.0,,2.0,,,,,,
+BARISAL/patuakhali/galachipa/galachipa.pdf,BARISAL,patuakhali,galachipa,general,base,150023,D_WGS_1984,0.38,136,53.0,93,322,1256.0,500.0,no vector settlements (rasterised),,,,,,301.0,2.1
+BARISAL/patuakhali/galachipa/galachipa_road.pdf,BARISAL,patuakhali,galachipa,road,road-ids only,150023,D_WGS_1984,0.38,136,53.0,314,322,1256.0,500.0,,,,,,,,
+BARISAL/patuakhali/kalapara/kalapara.pdf,BARISAL,patuakhali,kalapara,general,base,150023,D_WGS_1984,0.33,93,77.0,75,278,,662.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),,,,,,410.0,2.4
+BARISAL/patuakhali/kalapara/kalapara_road.pdf,BARISAL,patuakhali,kalapara,road,road-ids only,150023,D_WGS_1984,0.33,93,77.0,438,278,,662.0,,,,,,,,
+BARISAL/patuakhali/mirjaganj/mirjaganj.pdf,BARISAL,patuakhali,mirjaganj,general,base,100014,D_WGS_1984,0.29,86,18.0,61,242,351.0,543.0,,7.0,703.0,,,,157.0,1.9
+BARISAL/patuakhali/mirjaganj/mirjaganj_road.pdf,BARISAL,patuakhali,mirjaganj,road,road-ids only,100014,D_WGS_1984,0.29,86,18.0,337,242,351.0,543.0,,7.0,,,,,,
+BARISAL/patuakhali/patuakhali-s/patuakhali-s.pdf,BARISAL,patuakhali,patuakhali-s,general,base,125030,D_WGS_1984,0.35,150,37.0,131,398,1247.0,1150.0,,10.0,1734.0,,,,155.0,2.2
+BARISAL/patuakhali/patuakhali-s/patuakhali-s_road.pdf,BARISAL,patuakhali,patuakhali-s,road,road-ids only,125030,D_WGS_1984,0.35,150,37.0,622,398,1247.0,1150.0,,10.0,,,,,,
+BARISAL/perojpur/bhandaria/bhandaria.pdf,BARISAL,perojpur,bhandaria,general,base,100015,D_WGS_1984,0.15,76,13.0,79,274,409.0,485.0,,,672.0,,,,116.0,1.8
+BARISAL/perojpur/bhandaria/bhandaria_road.pdf,BARISAL,perojpur,bhandaria,road,road-ids only,100015,D_WGS_1984,0.15,76,13.0,301,274,409.0,485.0,,,,,,,,
+BARISAL/perojpur/kawkhali/kawkhali.pdf,BARISAL,perojpur,kawkhali,general,base,75009,D_WGS_1984,0.11,62,16.0,50,135,142.0,222.0,,2.0,291.0,,,,87.0,1.5
+BARISAL/perojpur/kawkhali/kawkhali_road.pdf,BARISAL,perojpur,kawkhali,road,road-ids only,75009,D_WGS_1984,0.11,62,16.0,158,135,142.0,222.0,,2.0,,,,,,
+BARISAL/perojpur/mothbaria/mothbaria.pdf,BARISAL,perojpur,mothbaria,general,base,100011,D_WGS_1984,0.4,116,30.0,75,288,,691.0,,9.0,1238.0,,,,96.0,1.7
+BARISAL/perojpur/mothbaria/mothbaria_road.pdf,BARISAL,perojpur,mothbaria,road,road-ids only,100011,D_WGS_1984,0.4,116,30.0,391,288,,691.0,,9.0,,,,,,
+BARISAL/perojpur/nazirpur/nazirpur.pdf,BARISAL,perojpur,nazirpur,general,base,100011,D_WGS_1984,0.37,110,,87,263,271.0,237.0,,1.0,903.0,,1.0,,118.0,1.7
+BARISAL/perojpur/nazirpur/nazirpur_road.pdf,BARISAL,perojpur,nazirpur,road,road-ids only,100011,D_WGS_1984,0.37,110,,235,263,271.0,237.0,,1.0,,,1.0,,,
+BARISAL/perojpur/nesarabad/nesarabad.pdf,BARISAL,perojpur,nesarabad,general,base,74973,D_WGS_1984,0.33,119,,66,302,213.0,689.0,,4.0,834.0,,5.0,,91.0,1.8
+BARISAL/perojpur/nesarabad/nesarabad_road.pdf,BARISAL,perojpur,nesarabad,road,road-ids only,74973,D_WGS_1984,0.33,119,,405,302,213.0,689.0,,4.0,,,5.0,,,
+BARISAL/perojpur/perojpur-s/perojpur-s.pdf,BARISAL,perojpur,perojpur-s,general,base,75009,D_WGS_1984,0.5,108,,63,266,,400.0,,,536.0,,,,91.0,1.4
+BARISAL/perojpur/perojpur-s/perojpur-s_road.pdf,BARISAL,perojpur,perojpur-s,road,road-ids only,75009,D_WGS_1984,0.5,108,,274,266,,400.0,,,,,,,,
+BARISAL/perojpur/zianagar/zianagar.pdf,BARISAL,perojpur,zianagar,general,base,75010,D_WGS_1984,0.27,37,7.0,55,159,135.0,215.0,,,206.0,,,,150.0,1.5
+BARISAL/perojpur/zianagar/zianagar_road.pdf,BARISAL,perojpur,zianagar,road,road-ids only,75010,D_WGS_1984,0.27,37,7.0,170,159,135.0,215.0,,,,,,,,
+CHITTAGONG/Chattogram/Karnaphuli/Karnaphuli.pdf,CHITTAGONG,Chattogram,Karnaphuli,general,base,49982,D_Everest_Adj_1937,0.13,37,,33,62,11.0,264.0,,3.0,195.0,,,,249.0,1.6
+CHITTAGONG/Chattogram/Karnaphuli/Karnaphuli_road.pdf,CHITTAGONG,Chattogram,Karnaphuli,road,road-ids only,49982,D_Everest_Adj_1937,0.13,37,,168,62,11.0,264.0,,3.0,,,,,,
+CHITTAGONG/Cumilla/Lalmai/Lalmai.pdf,CHITTAGONG,Cumilla,Lalmai,general,base,74973,D_WGS_1984,0.23,454,,48,170,3.0,229.0,,15.0,374.0,,,8.0,76.0,1.9
+CHITTAGONG/Cumilla/Lalmai/Lalmai_road.pdf,CHITTAGONG,Cumilla,Lalmai,road,road-ids only,74973,D_WGS_1984,0.23,454,,194,170,3.0,229.0,,15.0,,,,8.0,,
+CHITTAGONG/b.baria/BijoyNagar/BijoyNagar.pdf,CHITTAGONG,b.baria,BijoyNagar,general,base,100014,D_Everest_Adj_1937,0.21,160,,64,235,32.0,284.0,,3.0,431.0,1.0,27.0,,255.0,2.7
+CHITTAGONG/b.baria/BijoyNagar/BijoyNagar_road.pdf,CHITTAGONG,b.baria,BijoyNagar,road,road-ids only,100014,D_Everest_Adj_1937,0.21,160,,188,235,32.0,284.0,,3.0,,1.0,27.0,,,
+CHITTAGONG/b.baria/akhaura/akhaura.pdf,CHITTAGONG,b.baria,akhaura,general,base,75011,D_Everest_Adj_1937,0.43,119,2.0,48,133,31.0,327.0,no vector settlements (rasterised),3.0,,,,13.0,176.0,1.9
+CHITTAGONG/b.baria/akhaura/akhaura_road.pdf,CHITTAGONG,b.baria,akhaura,road,road-ids only,75011,D_Everest_Adj_1937,0.43,119,2.0,177,133,31.0,327.0,,3.0,,,,13.0,,
+CHITTAGONG/b.baria/ashuganj/ashuganj.pdf,CHITTAGONG,b.baria,ashuganj,general,base,75011,D_Everest_Adj_1937,0.31,81,,47,139,2.0,229.0,,3.0,346.0,1.0,3.0,7.0,239.0,1.5
+CHITTAGONG/b.baria/ashuganj/ashuganj_road.pdf,CHITTAGONG,b.baria,ashuganj,road,road-ids only,75011,D_Everest_Adj_1937,0.31,81,,166,139,2.0,229.0,,3.0,,1.0,3.0,7.0,,
+CHITTAGONG/b.baria/b.baria-s/b.baria-s.pdf,CHITTAGONG,b.baria,b.baria-s,general,base,100016,D_Everest_Adj_1937,0.25,207,,72,308,17.0,337.0,,3.0,469.0,,14.0,16.0,213.0,2.0
+CHITTAGONG/b.baria/b.baria-s/b.baria-s_road.pdf,CHITTAGONG,b.baria,b.baria-s,road,road-ids only,100016,D_Everest_Adj_1937,0.25,207,,205,308,17.0,337.0,,3.0,,,14.0,16.0,,
+CHITTAGONG/b.baria/bancharampur/bancharampur.pdf,CHITTAGONG,b.baria,bancharampur,general,base,100016,D_Everest_Adj_1937,0.24,149,,76,282,10.0,250.0,,9.0,272.0,3.0,18.0,,69.0,1.8
+CHITTAGONG/b.baria/bancharampur/bancharampur_road.pdf,CHITTAGONG,b.baria,bancharampur,road,road-ids only,100016,D_Everest_Adj_1937,0.24,149,,196,282,10.0,250.0,,9.0,,3.0,18.0,,,
+CHITTAGONG/b.baria/kasba/kasba.pdf,CHITTAGONG,b.baria,kasba,general,base,100034,D_Everest_Adj_1937,0.44,146,,75,307,52.0,447.0,,2.0,557.0,,,15.0,188.0,2.4
+CHITTAGONG/b.baria/kasba/kasba_road.pdf,CHITTAGONG,b.baria,kasba,road,road-ids only,100034,D_Everest_Adj_1937,0.44,146,,281,307,52.0,447.0,,2.0,,,,15.0,,
+CHITTAGONG/b.baria/nabinagar/nabinagar.pdf,CHITTAGONG,b.baria,nabinagar,general,base,125018,D_Everest_Adj_1937,0.44,242,2.0,99,365,56.0,446.0,,7.0,546.0,2.0,2.0,,110.0,2.5
+CHITTAGONG/b.baria/nabinagar/nabinagar_road.pdf,CHITTAGONG,b.baria,nabinagar,road,road-ids only,125018,D_Everest_Adj_1937,0.44,242,2.0,295,365,56.0,446.0,,7.0,,2.0,2.0,,,
+CHITTAGONG/b.baria/nasirnagar/nasirnagar.pdf,CHITTAGONG,b.baria,nasirnagar,general,base,107138,D_Everest_Adj_1937,0.23,174,2.0,72,189,166.0,231.0,,3.0,252.0,,6.0,,209.0,2.2
+CHITTAGONG/b.baria/nasirnagar/nasirnagar_road.pdf,CHITTAGONG,b.baria,nasirnagar,road,road-ids only,107138,D_Everest_Adj_1937,0.23,174,2.0,200,189,166.0,231.0,,3.0,,,6.0,,,
+CHITTAGONG/b.baria/sarail/sarail.pdf,CHITTAGONG,b.baria,sarail,general,base,100017,D_Everest_Adj_1937,0.29,115,3.0,57,192,,238.0,,6.0,272.0,1.0,,,253.0,2.2
+CHITTAGONG/b.baria/sarail/sarail_road.pdf,CHITTAGONG,b.baria,sarail,road,road-ids only,100017,D_Everest_Adj_1937,0.29,115,3.0,197,192,,238.0,,6.0,,1.0,,,,
+CHITTAGONG/bandarban/alikadam/alikadam.pdf,CHITTAGONG,bandarban,alikadam,general,base,175023,D_Everest_Adj_1937,0.19,32,,88,85,2085.0,104.0,boundary differs >400 m from open reference (see docs/METHOD.md),,84.0,,,,1393.0,3.2
+CHITTAGONG/bandarban/alikadam/alikadam_road.pdf,CHITTAGONG,bandarban,alikadam,road,road-ids only,175020,D_Everest_Adj_1937,0.22,32,,116,86,2085.0,104.0,,,1.0,,,,,
+CHITTAGONG/bandarban/bandarban-s/bandarban-s.pdf,CHITTAGONG,bandarban,bandarban-s,general,base,150036,D_Everest_Adj_1937,0.39,78,,102,128,1518.0,112.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,148.0,,2.0,,476.0,2.3
+CHITTAGONG/bandarban/bandarban-s/bandarban-s_road.pdf,CHITTAGONG,bandarban,bandarban-s,road,road-ids only,150036,D_Everest_Adj_1937,0.39,78,,168,128,1518.0,112.0,,1.0,1.0,,2.0,,,
+CHITTAGONG/bandarban/lama/lama.pdf,CHITTAGONG,bandarban,lama,general,base,150051,D_Everest_Adj_1937,0.23,75,,59,148,2845.0,128.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,472.0,,,,429.0,3.3
+CHITTAGONG/bandarban/lama/lama_road.pdf,CHITTAGONG,bandarban,lama,road,road-ids only,150051,D_Everest_Adj_1937,0.23,75,,144,148,2845.0,128.0,,1.0,,,,,,
+CHITTAGONG/bandarban/naikhyongchari/naikhyongchari.pdf,CHITTAGONG,bandarban,naikhyongchari,general,base,175045,D_Everest_Adj_1937,0.4,58,,86,130,1013.0,153.0,,2.0,254.0,,5.0,,190.0,3.0
+CHITTAGONG/bandarban/naikhyongchari/naikhyongchari_road.pdf,CHITTAGONG,bandarban,naikhyongchari,road,road-ids only,175045,D_Everest_Adj_1937,0.4,58,,166,130,1013.0,153.0,,2.0,1.0,,5.0,,,
+CHITTAGONG/bandarban/rowangchari/rowangchari.pdf,CHITTAGONG,bandarban,rowangchari,general,base,150052,D_Everest_Adj_1937,0.37,47,,29,64,814.0,103.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,5.0,,,,1298.0,2.6
+CHITTAGONG/bandarban/rowangchari/rowangchari_road.pdf,CHITTAGONG,bandarban,rowangchari,road,road-ids only,150052,D_Everest_Adj_1937,0.37,47,,97,64,814.0,103.0,,1.0,,,,,,
+CHITTAGONG/bandarban/ruma/ruma.pdf,CHITTAGONG,bandarban,ruma,general,base,125043,D_Everest_Adj_1937,0.21,43,,39,136,1766.0,88.0,boundary differs >400 m from open reference (see docs/METHOD.md),2.0,44.0,,,,1294.0,2.8
+CHITTAGONG/bandarban/ruma/ruma_road.pdf,CHITTAGONG,bandarban,ruma,road,road-ids only,125043,D_Everest_Adj_1937,0.21,43,,107,136,1766.0,88.0,,2.0,,,,,,
+CHITTAGONG/bandarban/thanchi/thanchi.pdf,CHITTAGONG,bandarban,thanchi,general,base,225059,D_Everest_Adj_1937,0.28,39,,84,51,2323.0,20.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,1.0,,,,1348.0,3.1
+CHITTAGONG/bandarban/thanchi/thanchi_road.pdf,CHITTAGONG,bandarban,thanchi,road,road-ids only,225059,D_Everest_Adj_1937,0.28,39,,92,51,2323.0,20.0,,1.0,1.0,,,,,
+CHITTAGONG/chandpur/chandpur-s/chandpur-s.pdf,CHITTAGONG,chandpur,chandpur-s,general,base,100012,D_Everest_Adj_1937,0.43,253,17.0,73,328,42.0,377.0,boundary differs >400 m from open reference (see docs/METHOD.md),7.0,596.0,1.0,,1.0,477.0,2.0
+CHITTAGONG/chandpur/chandpur-s/chandpur-s_road.pdf,CHITTAGONG,chandpur,chandpur-s,road,road-ids only,100012,D_Everest_Adj_1937,0.43,253,17.0,223,328,42.0,377.0,,7.0,,1.0,,1.0,,
+CHITTAGONG/chandpur/faridganj/faridganj.pdf,CHITTAGONG,chandpur,faridganj,general,base,99962,D_Everest_Adj_1937,0.29,305,5.0,100,287,,507.0,,2.0,709.0,,1.0,22.0,305.0,2.2
+CHITTAGONG/chandpur/faridganj/faridganj_road.pdf,CHITTAGONG,chandpur,faridganj,road,road-ids only,99962,D_Everest_Adj_1937,0.29,305,5.0,351,287,,507.0,,2.0,,,1.0,22.0,,
+CHITTAGONG/chandpur/haimchar/haimchar.pdf,CHITTAGONG,chandpur,haimchar,general,base,99963,D_Everest_Adj_1937,0.39,67,16.0,47,106,29.0,198.0,,2.0,130.0,9.0,,,339.0,1.8
+CHITTAGONG/chandpur/haimchar/haimchar_road.pdf,CHITTAGONG,chandpur,haimchar,road,road-ids only,99963,D_Everest_Adj_1937,0.39,67,16.0,131,106,29.0,198.0,,2.0,,9.0,,,,
+CHITTAGONG/chandpur/haziganj/haziganj.pdf,CHITTAGONG,chandpur,haziganj,general,base,100014,D_Everest_Adj_1937,0.25,224,,71,290,53.0,335.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,576.0,,1.0,1.0,428.0,28.6
+CHITTAGONG/chandpur/haziganj/haziganj_road.pdf,CHITTAGONG,chandpur,haziganj,road,road-ids only,100014,D_Everest_Adj_1937,0.25,224,,256,290,53.0,335.0,,1.0,,,1.0,1.0,,
+CHITTAGONG/chandpur/kachua/kachua.pdf,CHITTAGONG,chandpur,kachua,general,base,124956,D_Everest_Adj_1937,0.28,270,,76,509,60.0,612.0,,,766.0,,,,95.0,3.2
+CHITTAGONG/chandpur/kachua/kachua_road.pdf,CHITTAGONG,chandpur,kachua,road,road-ids only,124956,D_Everest_Adj_1937,0.28,270,,322,509,60.0,612.0,,,,,,,,
+CHITTAGONG/chandpur/matlab (dakshin)/matlab (dakshin).pdf,CHITTAGONG,chandpur,matlab (dakshin),general,base,75010,D_Everest_Adj_1937,0.42,173,,50,190,,174.0,,,664.0,,,,164.0,2.5
+CHITTAGONG/chandpur/matlab (dakshin)/matlab (dakshin)_road.pdf,CHITTAGONG,chandpur,matlab (dakshin),road,road-ids only,75010,D_Everest_Adj_1937,0.42,173,,151,190,,174.0,,,,,,,,
+CHITTAGONG/chandpur/matlab (uttar)/matlab (uttar).pdf,CHITTAGONG,chandpur,matlab (uttar),general,base,99964,D_Everest_Adj_1937,0.1,228,23.0,76,269,,505.0,,,699.0,,,,148.0,2.0
+CHITTAGONG/chandpur/matlab (uttar)/matlab (uttar)_road.pdf,CHITTAGONG,chandpur,matlab (uttar),road,road-ids only,99964,D_Everest_Adj_1937,0.1,228,23.0,307,269,,505.0,,,,,,,,
+CHITTAGONG/chandpur/shahrasti/shahrasti.pdf,CHITTAGONG,chandpur,shahrasti,general,base,75010,D_Everest_Adj_1937,0.38,209,,72,260,,379.0,,1.0,553.0,,,10.0,181.0,3.0
+CHITTAGONG/chandpur/shahrasti/shahrasti_road.pdf,CHITTAGONG,chandpur,shahrasti,road,road-ids only,75010,D_Everest_Adj_1937,0.38,209,,327,260,,379.0,,1.0,,,,10.0,,
+CHITTAGONG/chittagong/anwara/anwara.pdf,CHITTAGONG,chittagong,anwara,general,base,99963,D_Everest_Adj_1937,0.34,125,1.0,65,212,15.0,328.0,no vector settlements (rasterised),,,,,,170.0,2.1
+CHITTAGONG/chittagong/anwara/anwara_road.pdf,CHITTAGONG,chittagong,anwara,road,road-ids only,99963,D_Everest_Adj_1937,0.34,125,1.0,217,212,15.0,328.0,,,,,,,,
+CHITTAGONG/chittagong/banskhali/banskhali.pdf,CHITTAGONG,chittagong,banskhali,general,base,150016,D_Everest_Adj_1937,0.43,196,,82,263,124.0,657.0,no vector settlements (rasterised),,,,2.0,,116.0,2.8
+CHITTAGONG/chittagong/banskhali/banskhali_road.pdf,CHITTAGONG,chittagong,banskhali,road,road-ids only,150016,D_Everest_Adj_1937,0.43,196,,258,263,124.0,657.0,,,,,2.0,,,
+CHITTAGONG/chittagong/boalkhali/boalkhali.pdf,CHITTAGONG,chittagong,boalkhali,general,base,74972,D_Everest_Adj_1937,0.5,76,,57,286,211.0,485.0,no vector settlements (rasterised),,,,,11.0,99.0,1.5
+CHITTAGONG/chittagong/boalkhali/boalkhali_road.pdf,CHITTAGONG,chittagong,boalkhali,road,road-ids only,74972,D_Everest_Adj_1937,0.5,76,,271,286,211.0,485.0,,,,,,11.0,,
+CHITTAGONG/chittagong/chandanish/chandanish.pdf,CHITTAGONG,chittagong,chandanish,general,base,99963,D_Everest_Adj_1937,0.27,92,,51,296,38.0,435.0,no vector settlements (rasterised),,,,,15.0,99.0,1.9
+CHITTAGONG/chittagong/chandanish/chandanish_road.pdf,CHITTAGONG,chittagong,chandanish,road,road-ids only,99963,D_Everest_Adj_1937,0.27,92,,202,296,38.0,435.0,,,,,,15.0,,
+CHITTAGONG/chittagong/fatikchari/fatikchari.pdf,CHITTAGONG,chittagong,fatikchari,general,base,175019,D_Everest_Adj_1937,0.41,231,,100,414,,926.0,no vector settlements (rasterised),,,,,,83.0,2.7
+CHITTAGONG/chittagong/fatikchari/fatikchari_road.pdf,CHITTAGONG,chittagong,fatikchari,road,road-ids only,175019,D_Everest_Adj_1937,0.41,231,,379,414,,926.0,,,,,,,,
+CHITTAGONG/chittagong/hathazari/hathazari.pdf,CHITTAGONG,chittagong,hathazari,general,base,100010,D_Everest_Adj_1937,0.38,101,15.0,65,389,,591.0,no vector settlements (rasterised),,,,,26.0,94.0,2.4
+CHITTAGONG/chittagong/hathazari/hathazari_road.pdf,CHITTAGONG,chittagong,hathazari,road,road-ids only,100010,D_Everest_Adj_1937,0.38,101,15.0,297,389,,591.0,,,,,,26.0,,
+CHITTAGONG/chittagong/lohagara/lohagara.pdf,CHITTAGONG,chittagong,lohagara,general,base,99962,D_Everest_Adj_1937,0.23,124,,55,191,69.0,558.0,no vector settlements (rasterised),,,,,,112.0,1.6
+CHITTAGONG/chittagong/lohagara/lohagara_road.pdf,CHITTAGONG,chittagong,lohagara,road,road-ids only,99962,D_Everest_Adj_1937,0.23,124,,338,191,69.0,558.0,,,,,,,,
+CHITTAGONG/chittagong/mirsharai/mirsharai.pdf,CHITTAGONG,chittagong,mirsharai,general,base,125015,D_Everest_Adj_1937,0.49,224,3.0,95,427,,1057.0,no vector settlements (rasterised),,,,5.0,9.0,166.0,7.5
+CHITTAGONG/chittagong/mirsharai/mirsharai_road.pdf,CHITTAGONG,chittagong,mirsharai,road,road-ids only,125015,D_Everest_Adj_1937,0.49,224,3.0,418,427,,1057.0,,,,,5.0,9.0,,
+CHITTAGONG/chittagong/patiya/patiya.pdf,CHITTAGONG,chittagong,patiya,general,base,99963,D_Everest_Adj_1937,0.32,190,,62,267,220.0,510.0,no vector settlements (rasterised),,,,,16.0,133.0,1.8
+CHITTAGONG/chittagong/patiya/patiya_road.pdf,CHITTAGONG,chittagong,patiya,road,road-ids only,99963,D_Everest_Adj_1937,0.32,190,,268,267,220.0,510.0,,,,,,16.0,,
+CHITTAGONG/chittagong/rangunia/rangunia.pdf,CHITTAGONG,chittagong,rangunia,general,base,125014,D_Everest_Adj_1937,0.23,171,,70,392,,925.0,no vector settlements (rasterised),,,,,,203.0,2.1
+CHITTAGONG/chittagong/rangunia/rangunia_road.pdf,CHITTAGONG,chittagong,rangunia,road,road-ids only,125014,D_Everest_Adj_1937,0.23,171,,339,392,,925.0,,,,,,,,
+CHITTAGONG/chittagong/raojan/raojan.pdf,CHITTAGONG,chittagong,raojan,general,base,100011,D_Everest_Adj_1937,0.37,187,,63,346,,1364.0,no vector settlements (rasterised),,,,,,88.0,2.0
+CHITTAGONG/chittagong/raojan/raojan_road.pdf,CHITTAGONG,chittagong,raojan,road,road-ids only,100011,D_Everest_Adj_1937,0.37,187,,475,346,,1364.0,,,,,,,,
+CHITTAGONG/chittagong/sandwip/sandwip.pdf,CHITTAGONG,chittagong,sandwip,general,base,150018,D_WGS_1984,0.15,104,6.0,75,229,116.0,372.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),,,,,,868.0,2.2
+CHITTAGONG/chittagong/sandwip/sandwip_road.pdf,CHITTAGONG,chittagong,sandwip,road,road-ids only,150018,D_WGS_1984,0.15,104,6.0,162,229,116.0,372.0,,,,,,,,
+CHITTAGONG/chittagong/satkania/satkania.pdf,CHITTAGONG,chittagong,satkania,general,base,99963,D_Everest_Adj_1937,0.23,144,,64,321,97.0,559.0,,2.0,759.0,,3.0,,83.0,1.7
+CHITTAGONG/chittagong/satkania/satkania_road.pdf,CHITTAGONG,chittagong,satkania,road,road-ids only,99963,D_Everest_Adj_1937,0.23,144,,288,321,97.0,559.0,,2.0,,,3.0,,,
+CHITTAGONG/chittagong/sitakunda/sitakunda.pdf,CHITTAGONG,chittagong,sitakunda,general,base,125015,D_Everest_Adj_1937,0.36,107,,63,459,341.0,617.0,no vector settlements (rasterised),,,,4.0,45.0,186.0,2.3
+CHITTAGONG/chittagong/sitakunda/sitakunda_road.pdf,CHITTAGONG,chittagong,sitakunda,road,road-ids only,125015,D_Everest_Adj_1937,0.36,107,,204,459,341.0,617.0,,,,,4.0,45.0,,
+CHITTAGONG/comilla/barura/barura.pdf,CHITTAGONG,comilla,barura,general,base,100033,D_Everest_Bangladesh,0.38,656,,77,274,49.0,405.0,,,873.0,,,3.0,47.0,2.2
+CHITTAGONG/comilla/barura/barura_road.pdf,CHITTAGONG,comilla,barura,road,road-ids only,100033,D_Everest_Bangladesh,0.38,656,,308,274,49.0,405.0,,,,,,3.0,,
+CHITTAGONG/comilla/brahmanpara/brahmanpara.pdf,CHITTAGONG,comilla,brahmanpara,general,base,75027,D_Everest_Bangladesh,0.21,146,1.0,50,188,58.0,281.0,,2.0,450.0,,1.0,7.0,188.0,1.9
+CHITTAGONG/comilla/brahmanpara/brahmanpara_road.pdf,CHITTAGONG,comilla,brahmanpara,road,road-ids only,75027,D_Everest_Bangladesh,0.21,146,1.0,212,188,58.0,281.0,,2.0,,,1.0,7.0,,
+CHITTAGONG/comilla/burichong/burichong.pdf,CHITTAGONG,comilla,burichong,general,base,75011,D_Everest_Bangladesh,0.42,467,4.0,74,302,,496.0,no vector settlements (rasterised),,,,,12.0,60.0,1.8
+CHITTAGONG/comilla/burichong/burichong_road.pdf,CHITTAGONG,comilla,burichong,road,road-ids only,75011,D_Everest_Bangladesh,0.42,467,4.0,326,302,,496.0,,,,,,12.0,,
+CHITTAGONG/comilla/chandina/chandina.pdf,CHITTAGONG,comilla,chandina,general,base,99999,D_Everest_Bangladesh,0.19,573,,81,286,34.0,403.0,,,571.0,,6.0,,58.0,2.7
+CHITTAGONG/comilla/chandina/chandina_road.pdf,CHITTAGONG,comilla,chandina,road,road-ids only,99999,D_Everest_Bangladesh,0.19,573,,315,286,34.0,403.0,,,,,6.0,,,
+CHITTAGONG/comilla/chouddagram/chouddagram.pdf,CHITTAGONG,comilla,chouddagram,general,base,125042,D_Everest_Bangladesh,0.23,201,3.0,89,280,53.0,886.0,,11.0,983.0,,3.0,1.0,91.0,2.5
+CHITTAGONG/comilla/chouddagram/chouddagram_road.pdf,CHITTAGONG,comilla,chouddagram,road,road-ids only,125042,D_Everest_Bangladesh,0.23,201,3.0,331,280,53.0,886.0,,11.0,,,3.0,1.0,,
+CHITTAGONG/comilla/comilla-s daksin/comilla-s daksin.pdf,CHITTAGONG,comilla,comilla-s daksin,general,base,75012,D_Everest_Bangladesh,0.45,340,5.0,44,186,,301.0,no vector settlements (rasterised),,,,,3.0,190.0,1.7
+CHITTAGONG/comilla/comilla-s daksin/comilla-s daksin_road.pdf,CHITTAGONG,comilla,comilla-s daksin,road,road-ids only,75012,D_Everest_Bangladesh,0.45,340,5.0,217,186,,301.0,,,,,,3.0,,
+CHITTAGONG/comilla/comilla-s/comilla-s.pdf,CHITTAGONG,comilla,comilla-s,general,base,75011,D_Everest_Bangladesh,0.3,340,5.0,56,233,12.0,404.0,,3.0,532.0,,,1.0,57.0,1.7
+CHITTAGONG/comilla/comilla-s/comilla-s_road.pdf,CHITTAGONG,comilla,comilla-s,road,road-ids only,75011,D_Everest_Bangladesh,0.3,340,5.0,282,233,12.0,404.0,,3.0,,,,1.0,,
+CHITTAGONG/comilla/daudkandi/daudkandi.pdf,CHITTAGONG,comilla,daudkandi,general,base,99998,D_Everest_Bangladesh,0.3,406,3.0,74,260,37.0,319.0,,5.0,771.0,,,,72.0,2.1
+CHITTAGONG/comilla/daudkandi/daudkandi_road.pdf,CHITTAGONG,comilla,daudkandi,road,road-ids only,99998,D_Everest_Bangladesh,0.3,406,3.0,260,260,37.0,319.0,,5.0,,,,,,
+CHITTAGONG/comilla/debidwar/debidwar.pdf,CHITTAGONG,comilla,debidwar,general,base,100034,D_Everest_Bangladesh,0.28,733,14.0,89,321,36.0,383.0,,1.0,1034.0,,,,90.0,2.6
+CHITTAGONG/comilla/debidwar/debidwar_road.pdf,CHITTAGONG,comilla,debidwar,road,road-ids only,100034,D_Everest_Bangladesh,0.28,733,14.0,276,321,36.0,383.0,,1.0,,,,,,
+CHITTAGONG/comilla/homna/homna.pdf,CHITTAGONG,comilla,homna,general,base,75011,D_Everest_Bangladesh,0.47,123,,57,150,14.0,145.0,,7.0,162.0,21.0,13.0,,98.0,1.6
+CHITTAGONG/comilla/homna/homna_road.pdf,CHITTAGONG,comilla,homna,road,road-ids only,75011,D_Everest_Bangladesh,0.47,123,,161,150,14.0,145.0,,7.0,,21.0,13.0,,,
+CHITTAGONG/comilla/laksham/laksham.pdf,CHITTAGONG,comilla,laksham,general,base,75026,D_Everest_Bangladesh,0.36,156,,45,203,22.0,304.0,,2.0,571.0,,,40.0,68.0,2.1
+CHITTAGONG/comilla/laksham/laksham_road.pdf,CHITTAGONG,comilla,laksham,road,road-ids only,75026,D_Everest_Bangladesh,0.36,156,,229,203,22.0,304.0,,2.0,,,,40.0,,
+CHITTAGONG/comilla/meghna/meghna.pdf,CHITTAGONG,comilla,meghna,general,base,99997,D_Everest_Bangladesh,0.39,137,,44,114,25.0,167.0,,4.0,138.0,10.0,3.0,,82.0,1.4
+CHITTAGONG/comilla/meghna/meghna_road.pdf,CHITTAGONG,comilla,meghna,road,road-ids only,99997,D_Everest_Bangladesh,0.39,137,,132,114,25.0,167.0,,4.0,,10.0,3.0,,,
+CHITTAGONG/comilla/monohorganj/monohorganj.pdf,CHITTAGONG,comilla,monohorganj,general,base,75010,D_Everest_Bangladesh,0.43,255,,60,199,36.0,254.0,,2.0,460.0,,,5.0,73.0,2.5
+CHITTAGONG/comilla/monohorganj/monohorganj_road.pdf,CHITTAGONG,comilla,monohorganj,road,road-ids only,75010,D_Everest_Bangladesh,0.43,255,,226,199,36.0,254.0,,2.0,,,,5.0,,
+CHITTAGONG/comilla/muradnagar/muradnagar.pdf,CHITTAGONG,comilla,muradnagar,general,base,125046,D_Everest_Bangladesh,0.36,286,13.0,104,376,,435.0,,9.0,831.0,,1.0,,118.0,2.1
+CHITTAGONG/comilla/muradnagar/muradnagar_road.pdf,CHITTAGONG,comilla,muradnagar,road,road-ids only,125046,D_Everest_Bangladesh,0.36,286,13.0,285,376,,435.0,,9.0,,,1.0,,,
+CHITTAGONG/comilla/nangalkot/nangalkot.pdf,CHITTAGONG,comilla,nangalkot,general,base,75024,D_Everest_Bangladesh,0.5,594,,89,330,25.0,379.0,,5.0,864.0,,13.0,6.0,79.0,2.4
+CHITTAGONG/comilla/nangalkot/nangalkot_road.pdf,CHITTAGONG,comilla,nangalkot,road,road-ids only,75024,D_Everest_Bangladesh,0.5,594,,333,330,25.0,379.0,,5.0,,,13.0,6.0,,
+CHITTAGONG/comilla/titas/titas.pdf,CHITTAGONG,comilla,titas,general,base,49998,D_Everest_Bangladesh,0.35,350,,48,146,19.0,145.0,,4.0,288.0,,19.0,,123.0,1.5
+CHITTAGONG/comilla/titas/titas_road.pdf,CHITTAGONG,comilla,titas,road,road-ids only,49998,D_Everest_Bangladesh,0.35,350,,157,146,19.0,145.0,,4.0,,,19.0,,,
+CHITTAGONG/cox's bazar/chakoria/chakoria.pdf,CHITTAGONG,cox's bazar,chakoria,general,base,150024,D_Everest_Bangladesh,0.15,112,50.0,68,270,145.0,441.0,no vector settlements (rasterised),,,,,,258.0,3.8
+CHITTAGONG/cox's bazar/chakoria/chakoria_road.pdf,CHITTAGONG,cox's bazar,chakoria,road,road-ids only,150024,D_Everest_Bangladesh,0.15,112,50.0,240,270,145.0,441.0,,,,,,,,
+CHITTAGONG/cox's bazar/cox's bazar-s/cox's bazar-s.pdf,CHITTAGONG,cox's bazar,cox's bazar-s,general,base,100014,D_Everest_Bangladesh,0.34,50,7.0,62,222,,789.0,no vector settlements (rasterised),2.0,,,,,238.0,2.7
+CHITTAGONG/cox's bazar/cox's bazar-s/cox's bazar-s_road.pdf,CHITTAGONG,cox's bazar,cox's bazar-s,road,road-ids only,100014,D_Everest_Bangladesh,0.34,50,7.0,292,222,,789.0,,2.0,,,,,,
+CHITTAGONG/cox's bazar/kutubdia/kutubdia.pdf,CHITTAGONG,cox's bazar,kutubdia,general,base,100016,D_Everest_Bangladesh,0.19,24,9.0,32,131,15.0,244.0,,1.0,225.0,,,,244.0,6.9
+CHITTAGONG/cox's bazar/kutubdia/kutubdia_road.pdf,CHITTAGONG,cox's bazar,kutubdia,road,road-ids only,100016,D_Everest_Bangladesh,0.19,24,9.0,122,131,15.0,244.0,,1.0,,,,,,
+CHITTAGONG/cox's bazar/moheskhali/moheskhali.pdf,CHITTAGONG,cox's bazar,moheskhali,general,base,125019,D_Everest_Bangladesh,0.22,61,,58,248,67.0,293.0,,15.0,183.0,10.0,,,320.0,2.4
+CHITTAGONG/cox's bazar/moheskhali/moheskhali_road.pdf,CHITTAGONG,cox's bazar,moheskhali,road,road-ids only,125019,D_Everest_Bangladesh,0.22,61,,137,248,67.0,293.0,,15.0,,10.0,,,,
+CHITTAGONG/cox's bazar/pekua/pekua.pdf,CHITTAGONG,cox's bazar,pekua,general,base,85013,D_Everest_Bangladesh,0.32,34,27.0,40,154,12.0,283.0,,3.0,403.0,,,,195.0,2.5
+CHITTAGONG/cox's bazar/pekua/pekua_road.pdf,CHITTAGONG,cox's bazar,pekua,road,road-ids only,85013,D_Everest_Bangladesh,0.32,34,27.0,171,154,12.0,283.0,,3.0,,,,,,
+CHITTAGONG/cox's bazar/ramu/ramu.pdf,CHITTAGONG,cox's bazar,ramu,general,base,125020,D_Everest_Bangladesh,0.3,72,,43,216,163.0,489.0,no vector settlements (rasterised),,,,,,189.0,2.6
+CHITTAGONG/cox's bazar/ramu/ramu_road.pdf,CHITTAGONG,cox's bazar,ramu,road,road-ids only,125020,D_Everest_Bangladesh,0.3,72,,206,216,163.0,489.0,,,,,,,,
+CHITTAGONG/cox's bazar/teknaf/teknaf.pdf,CHITTAGONG,cox's bazar,teknaf,general,base,225036,D_Everest_Bangladesh,0.4,26,7.0,38,131,,567.0,no vector settlements (rasterised),2.0,,11.0,,,368.0,4.2
+CHITTAGONG/cox's bazar/teknaf/teknaf_road.pdf,CHITTAGONG,cox's bazar,teknaf,road,road-ids only,225036,D_Everest_Bangladesh,0.4,26,7.0,105,131,,567.0,,2.0,,11.0,,,,
+CHITTAGONG/cox's bazar/ukhiya/ukhiya.pdf,CHITTAGONG,cox's bazar,ukhiya,general,base,100014,D_Everest_Bangladesh,0.09,31,,34,173,447.0,380.0,,4.0,254.0,,,,104.0,2.8
+CHITTAGONG/cox's bazar/ukhiya/ukhiya_road.pdf,CHITTAGONG,cox's bazar,ukhiya,road,road-ids only,100014,D_Everest_Bangladesh,0.09,31,,207,173,447.0,380.0,,4.0,,,,,,
+CHITTAGONG/feni/chhagalniya/chhagalniya.pdf,CHITTAGONG,feni,chhagalniya,general,base,100013,D_Everest_Adj_1937,0.12,117,,54,146,43.0,660.0,,1.0,452.0,,,9.0,165.0,8.6
+CHITTAGONG/feni/chhagalniya/chhagalniya_road.pdf,CHITTAGONG,feni,chhagalniya,road,road-ids only,100013,D_Everest_Adj_1937,0.12,117,,264,146,43.0,660.0,,1.0,,,,9.0,,
+CHITTAGONG/feni/daganbhuiyan/daganbhuiyan.pdf,CHITTAGONG,feni,daganbhuiyan,general,base,75009,D_Everest_Bangladesh,0.43,183,,80,171,32.0,509.0,,2.0,594.0,,,,123.0,6.5
+CHITTAGONG/feni/daganbhuiyan/daganbhuiyan_road.pdf,CHITTAGONG,feni,daganbhuiyan,road,road-ids only,75009,D_Everest_Bangladesh,0.43,183,,429,171,32.0,509.0,,2.0,,,,,,
+CHITTAGONG/feni/feni-s/feni-s.pdf,CHITTAGONG,feni,feni-s,general,base,100015,D_Everest_Bangladesh,0.19,230,,84,272,49.0,674.0,,4.0,915.0,,,5.0,146.0,2.9
+CHITTAGONG/feni/feni-s/feni-s_road.pdf,CHITTAGONG,feni,feni-s,road,road-ids only,100015,D_Everest_Bangladesh,0.19,230,,373,272,49.0,674.0,,4.0,,,,5.0,,
+CHITTAGONG/feni/fulgazi/fulgazi.pdf,CHITTAGONG,feni,fulgazi,general,base,75010,D_Everest_Adj_1937,0.25,124,13.0,50,123,,419.0,,2.0,352.0,,,3.0,255.0,36.3
+CHITTAGONG/feni/porshuram/porshuram.pdf,CHITTAGONG,feni,porshuram,general,base,74964,D_Everest_Adj_1937,0.24,94,12.0,33,95,11.0,359.0,,,419.0,,,12.0,250.0,30.6
+CHITTAGONG/feni/porshuram/porshuram_road.pdf,CHITTAGONG,feni,porshuram,road,road-ids only,74964,D_Everest_Adj_1937,0.24,94,12.0,254,95,11.0,359.0,,,,,,12.0,,
+CHITTAGONG/feni/sonagazi/sonagazi.pdf,CHITTAGONG,feni,sonagazi,general,base,99953,D_Everest_Bangladesh,0.45,194,,60,227,,411.0,,3.0,741.0,,,,123.0,5.3
+CHITTAGONG/feni/sonagazi/sonagazi_road.pdf,CHITTAGONG,feni,sonagazi,road,road-ids only,99953,D_Everest_Bangladesh,0.45,194,,258,227,,411.0,,3.0,,,,,,
+CHITTAGONG/khagrachari/dighinala/dighinala.pdf,CHITTAGONG,khagrachari,dighinala,general,base,250085,D_Everest_Adj_1937,0.34,44,,35,139,,99.0,no vector settlements (rasterised),2.0,,,,,,
+CHITTAGONG/khagrachari/dighinala/dighinala_road.pdf,CHITTAGONG,khagrachari,dighinala,road,road-ids only,250085,D_Everest_Adj_1937,0.34,44,,86,139,,99.0,,2.0,,,,,,
+CHITTAGONG/khagrachari/guimara/Guimara.pdf,CHITTAGONG,khagrachari,guimara,general,base,100014,D_Everest_Adj_1937,0.32,43,,25,55,,121.0,boundary differs >400 m from open reference (see docs/METHOD.md),,186.0,,,,1420.0,1.1
+CHITTAGONG/khagrachari/guimara/Guimara_road.pdf,CHITTAGONG,khagrachari,guimara,road,road-ids only,100014,D_Everest_Adj_1937,0.32,43,,64,55,,121.0,,,,,,,,
+CHITTAGONG/khagrachari/khagrachari-s/khagrachari-s.pdf,CHITTAGONG,khagrachari,khagrachari-s,general,base,100035,D_Everest_Adj_1937,0.22,74,,77,114,,113.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),,,,1.0,,2154.0,2.6
+CHITTAGONG/khagrachari/khagrachari-s/khagrachari-s_road.pdf,CHITTAGONG,khagrachari,khagrachari-s,road,road-ids only,100035,D_Everest_Adj_1937,0.22,74,,31,114,,113.0,,,,,1.0,,,
+CHITTAGONG/khagrachari/laxmichari/laxmichari.pdf,CHITTAGONG,khagrachari,laxmichari,general,base,75009,D_Everest_Adj_1937,0.43,60,,35,66,571.0,64.0,,2.0,130.0,,,,331.0,1.5
+CHITTAGONG/khagrachari/laxmichari/laxmichari_road.pdf,CHITTAGONG,khagrachari,laxmichari,road,road-ids only,75009,D_Everest_Adj_1937,0.43,60,,93,66,571.0,64.0,,2.0,,,,,,
+CHITTAGONG/khagrachari/mahalchari/mahalchari.pdf,CHITTAGONG,khagrachari,mahalchari,general,base,100015,D_Everest_Adj_1937,0.13,32,,31,88,,80.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,348.0,,,,1569.0,1.1
+CHITTAGONG/khagrachari/mahalchari/mahalchari_road.pdf,CHITTAGONG,khagrachari,mahalchari,road,road-ids only,100015,D_Everest_Adj_1937,0.13,32,,68,88,,80.0,,1.0,,,,,,
+CHITTAGONG/khagrachari/manikchari/manikchari.pdf,CHITTAGONG,khagrachari,manikchari,general,base,74992,D_Everest_Adj_1937,0.51,38,,31,115,464.0,115.0,,,355.0,,,,159.0,1.5
+CHITTAGONG/khagrachari/manikchari/manikchari_road.pdf,CHITTAGONG,khagrachari,manikchari,road,road-ids only,74992,D_Everest_Adj_1937,0.51,38,,101,115,464.0,115.0,,,,,,,,
+CHITTAGONG/khagrachari/matiranga/matiranga.pdf,CHITTAGONG,khagrachari,matiranga,general,base,175060,D_Everest_Adj_1937,0.33,48,,39,159,490.0,201.0,boundary differs >400 m from open reference (see docs/METHOD.md),4.0,497.0,,,,1929.0,2.8
+CHITTAGONG/khagrachari/matiranga/matiranga_road.pdf,CHITTAGONG,khagrachari,matiranga,road,road-ids only,175060,D_Everest_Adj_1937,0.33,48,,125,159,490.0,201.0,,4.0,,,,,,
+CHITTAGONG/khagrachari/panchari/panchari.pdf,CHITTAGONG,khagrachari,panchari,general,base,100033,D_Everest_Adj_1937,0.17,27,,29,89,303.0,98.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,309.0,,,,1618.0,2.5
+CHITTAGONG/khagrachari/panchari/panchari_road.pdf,CHITTAGONG,khagrachari,panchari,road,road-ids only,100033,D_Everest_Adj_1937,0.17,27,,94,89,303.0,98.0,,1.0,,,,,,
+CHITTAGONG/khagrachari/ramgarh/ramgarh.pdf,CHITTAGONG,khagrachari,ramgarh,general,base,100015,D_Everest_Adj_1937,0.28,34,1.0,24,70,110.0,84.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,100.0,,,,1329.0,2.0
+CHITTAGONG/khagrachari/ramgarh/ramgarh_road.pdf,CHITTAGONG,khagrachari,ramgarh,road,road-ids only,100015,D_Everest_Adj_1937,0.28,34,1.0,68,70,110.0,84.0,,1.0,,,,,,
+CHITTAGONG/laxmipur/komol nagar/komol nagar.pdf,CHITTAGONG,laxmipur,komol nagar,general,base,100022,D_Everest_Adj_1937,0.17,91,6.0,63,164,,341.0,,1.0,1369.0,,,,393.0,2.1
+CHITTAGONG/laxmipur/komol nagar/komol nagar_road.pdf,CHITTAGONG,laxmipur,komol nagar,road,road-ids only,100022,D_Everest_Adj_1937,0.17,91,6.0,275,164,,341.0,,1.0,,,,,,
+CHITTAGONG/laxmipur/laxmipur-s/laxmipur-s.pdf,CHITTAGONG,laxmipur,laxmipur-s,general,base,125018,D_Everest_Adj_1937,0.4,381,,97,465,66.0,1289.0,,1.0,1873.0,1.0,,,170.0,2.7
+CHITTAGONG/laxmipur/laxmipur-s/laxmipur-s_road.pdf,CHITTAGONG,laxmipur,laxmipur-s,road,road-ids only,125019,D_Everest_Adj_1937,0.26,381,,510,464,66.0,1291.0,,1.0,,1.0,,,,
+CHITTAGONG/laxmipur/raipur/raipur.pdf,CHITTAGONG,laxmipur,raipur,general,base,100036,D_Everest_Adj_1937,0.35,119,2.0,89,222,67.0,561.0,,2.0,346.0,3.0,,,158.0,2.7
+CHITTAGONG/laxmipur/raipur/raipur_road.pdf,CHITTAGONG,laxmipur,raipur,road,road-ids only,100036,D_Everest_Adj_1937,0.35,119,2.0,275,222,67.0,561.0,,2.0,,3.0,,,,
+CHITTAGONG/laxmipur/ramganj/ramganj.pdf,CHITTAGONG,laxmipur,ramganj,general,base,75010,D_Everest_Adj_1937,0.46,241,2.0,85,266,58.0,738.0,,,364.0,,4.0,,116.0,1.9
+CHITTAGONG/laxmipur/ramganj/ramganj_road.pdf,CHITTAGONG,laxmipur,ramganj,road,road-ids only,75010,D_Everest_Adj_1937,0.46,241,2.0,441,266,58.0,738.0,,,,,4.0,,,
+CHITTAGONG/laxmipur/ramgati/ramgati.pdf,CHITTAGONG,laxmipur,ramgati,general,base,125019,D_Everest_Adj_1937,0.34,71,10.0,65,166,,234.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,1116.0,1.0,,,1389.0,2.2
+CHITTAGONG/laxmipur/ramgati/ramgati_road.pdf,CHITTAGONG,laxmipur,ramgati,road,road-ids only,125019,D_Everest_Adj_1937,0.34,71,10.0,181,166,,234.0,,1.0,,1.0,,,,
+CHITTAGONG/noakhali/begumganj/begumganj.pdf,CHITTAGONG,noakhali,begumganj,general,base,99963,D_Everest_Adj_1937,0.49,272,,76,369,,750.0,,,791.0,,,8.0,64.0,2.5
+CHITTAGONG/noakhali/begumganj/begumganj_road.pdf,CHITTAGONG,noakhali,begumganj,road,road-ids only,99963,D_Everest_Adj_1937,0.49,272,,396,369,,750.0,,,,,,8.0,,
+CHITTAGONG/noakhali/chatkhil/chatkhil.pdf,CHITTAGONG,noakhali,chatkhil,general,base,75011,D_Everest_Bangladesh,0.14,224,,54,223,38.0,596.0,,,433.0,,,,70.0,2.1
+CHITTAGONG/noakhali/chatkhil/chatkhil_road.pdf,CHITTAGONG,noakhali,chatkhil,road,road-ids only,75011,D_Everest_Bangladesh,0.14,224,,352,223,38.0,596.0,,,,,,,,
+CHITTAGONG/noakhali/companiganj/companiganj.pdf,CHITTAGONG,noakhali,companiganj,general,base,165736,D_Everest_Bangladesh,0.33,110,11.0,66,197,,295.0,,2.0,772.0,1.0,,,357.0,5.5
+CHITTAGONG/noakhali/companiganj/companiganj_road.pdf,CHITTAGONG,noakhali,companiganj,road,road-ids only,165736,D_Everest_Bangladesh,0.33,110,11.0,136,197,,295.0,,2.0,,1.0,,,,
+CHITTAGONG/noakhali/hatiya/hatiya.pdf,CHITTAGONG,noakhali,hatiya,general,base,250039,D_Everest_Bangladesh,0.34,102,11.0,85,352,,409.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),,,,,,553.0,4.3
+CHITTAGONG/noakhali/hatiya/hatiya_road.pdf,CHITTAGONG,noakhali,hatiya,road,road-ids only,250039,D_Everest_Bangladesh,0.34,102,11.0,168,352,,409.0,,,,,,,,
+CHITTAGONG/noakhali/kabir hat/kabir hat.pdf,CHITTAGONG,noakhali,kabir hat,general,base,75012,D_Everest_Bangladesh,0.4,134,2.0,55,161,9.0,369.0,,,939.0,,,,384.0,1.9
+CHITTAGONG/noakhali/kabir hat/kabir hat_road.pdf,CHITTAGONG,noakhali,kabir hat,road,road-ids only,75012,D_Everest_Bangladesh,0.4,134,2.0,296,161,9.0,369.0,,,,,,,,
+CHITTAGONG/noakhali/noakhali-s/noakhali-s.pdf,CHITTAGONG,noakhali,noakhali-s,general,base,110489,D_Everest_Adj_1937,0.3,211,3.0,81,312,36.0,467.0,,,2163.0,,,1.0,232.0,2.0
+CHITTAGONG/noakhali/noakhali-s/noakhali-s_road.pdf,CHITTAGONG,noakhali,noakhali-s,road,road-ids only,110489,D_Everest_Adj_1937,0.3,211,3.0,296,312,36.0,467.0,,,,,,1.0,,
+CHITTAGONG/noakhali/senbag/senbag.pdf,CHITTAGONG,noakhali,senbag,general,base,100015,D_Everest_Adj_1937,0.3,198,1.0,67,261,144.0,619.0,,,506.0,,,,99.0,3.5
+CHITTAGONG/noakhali/senbag/senbag_road.pdf,CHITTAGONG,noakhali,senbag,road,road-ids only,100015,D_Everest_Adj_1937,0.3,198,1.0,316,261,144.0,619.0,,,,,,,,
+CHITTAGONG/noakhali/sonaimuri/sonaimuri.pdf,CHITTAGONG,noakhali,sonaimuri,general,base,124953,D_Everest_Adj_1937,0.48,49,7.0,60,187,60.0,478.0,boundary differs >400 m from open reference (see docs/METHOD.md),6.0,1395.0,,,,784.0,0.0
+CHITTAGONG/noakhali/sonaimuri/sonaimuri_road.pdf,CHITTAGONG,noakhali,sonaimuri,road,road-ids only,74971,D_Everest_Adj_1937,0.49,211,,444,275,54.0,671.0,,,,,,13.0,,
+CHITTAGONG/noakhali/subarna char/subarna char.pdf,CHITTAGONG,noakhali,subarna char,general,base,124953,D_Everest_Adj_1937,0.48,49,7.0,60,187,60.0,478.0,boundary differs >400 m from open reference (see docs/METHOD.md),6.0,1395.0,,,,784.0,0.0
+CHITTAGONG/noakhali/subarna char/subarna char_road.pdf,CHITTAGONG,noakhali,subarna char,road,road-ids only,124953,D_Everest_Adj_1937,0.48,49,7.0,292,187,60.0,478.0,,6.0,,,,,,
+CHITTAGONG/rangamati/baghaichari/baghaichari.pdf,CHITTAGONG,rangamati,baghaichari,general,base,305262,D_Everest_Adj_1937,0.16,79,,46,131,1955.0,138.0,boundary differs >400 m from open reference (see docs/METHOD.md),5.0,448.0,,151.0,,1573.0,4.4
+CHITTAGONG/rangamati/baghaichari/baghaichari_road.pdf,CHITTAGONG,rangamati,baghaichari,road,road-ids only,305262,D_Everest_Adj_1937,0.16,79,,107,131,1955.0,138.0,,5.0,,,151.0,,,
+CHITTAGONG/rangamati/barkal/barkal.pdf,CHITTAGONG,rangamati,barkal,general,base,175059,D_Everest_Adj_1937,0.29,93,,41,117,1184.0,74.0,boundary differs >400 m from open reference (see docs/METHOD.md),3.0,336.0,,899.0,,833.0,3.7
+CHITTAGONG/rangamati/barkal/barkal_road.pdf,CHITTAGONG,rangamati,barkal,road,road-ids only,175059,D_Everest_Adj_1937,0.29,93,,109,117,1184.0,74.0,,3.0,,,899.0,,,
+CHITTAGONG/rangamati/belaichari/belaichari.pdf,CHITTAGONG,rangamati,belaichari,general,base,300102,D_Everest_Adj_1937,0.22,69,,33,52,823.0,64.0,boundary differs >400 m from open reference (see docs/METHOD.md),10.0,56.0,,48.0,,619.0,5.1
+CHITTAGONG/rangamati/belaichari/belaichari_road.pdf,CHITTAGONG,rangamati,belaichari,road,road-ids only,300102,D_Everest_Adj_1937,0.22,69,,62,52,823.0,64.0,,10.0,,,48.0,,,
+CHITTAGONG/rangamati/juraichari/juraichari.pdf,CHITTAGONG,rangamati,juraichari,general,base,250085,D_Everest_Adj_1937,0.42,77,,31,64,1146.0,98.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,103.0,,18.0,,888.0,5.3
+CHITTAGONG/rangamati/juraichari/juraichari_road.pdf,CHITTAGONG,rangamati,juraichari,road,road-ids only,250085,D_Everest_Adj_1937,0.42,77,,89,64,1146.0,98.0,,1.0,,,18.0,,,
+CHITTAGONG/rangamati/kaptai/kaptai.pdf,CHITTAGONG,rangamati,kaptai,general,base,125018,D_Everest_Adj_1937,0.31,56,1.0,46,144,642.0,172.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,160.0,,5.0,,565.0,2.9
+CHITTAGONG/rangamati/kaptai/kaptai_road.pdf,CHITTAGONG,rangamati,kaptai,road,road-ids only,125018,D_Everest_Adj_1937,0.31,56,1.0,101,144,642.0,172.0,,1.0,,,5.0,,,
+CHITTAGONG/rangamati/kaukhali/kaukhali.pdf,CHITTAGONG,rangamati,kaukhali,general,base,100034,D_Everest_Adj_1937,0.52,63,,41,95,705.0,58.0,,2.0,277.0,,,,216.0,2.4
+CHITTAGONG/rangamati/kaukhali/kaukhali_road.pdf,CHITTAGONG,rangamati,kaukhali,road,road-ids only,100034,D_Everest_Adj_1937,0.52,63,,79,95,705.0,58.0,,2.0,,,,,,
+CHITTAGONG/rangamati/langadu/langadu.pdf,CHITTAGONG,rangamati,langadu,general,base,125019,D_Everest_Adj_1937,0.27,64,,43,131,524.0,55.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,771.0,,1205.0,,1585.0,2.8
+CHITTAGONG/rangamati/langadu/langadu_road.pdf,CHITTAGONG,rangamati,langadu,road,road-ids only,125019,D_Everest_Adj_1937,0.27,64,,77,131,524.0,55.0,,1.0,,,1205.0,,,
+CHITTAGONG/rangamati/nanniarchar/nanniarchar.pdf,CHITTAGONG,rangamati,nanniarchar,general,base,100015,D_Everest_Adj_1937,0.52,64,,30,105,671.0,64.0,boundary differs >400 m from open reference (see docs/METHOD.md),,621.0,,145.0,,1217.0,2.0
+CHITTAGONG/rangamati/nanniarchar/nanniarchar_road.pdf,CHITTAGONG,rangamati,nanniarchar,road,road-ids only,100015,D_Everest_Adj_1937,0.52,64,,81,105,671.0,64.0,,,,,145.0,,,
+CHITTAGONG/rangamati/rajosthali/rajosthali.pdf,CHITTAGONG,rangamati,rajosthali,general,base,99961,D_Everest_Adj_1937,0.43,48,,41,65,188.0,78.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,87.0,,,,650.0,2.6
+CHITTAGONG/rangamati/rajosthali/rajosthali_road.pdf,CHITTAGONG,rangamati,rajosthali,road,road-ids only,99961,D_Everest_Adj_1937,0.43,48,,91,65,188.0,78.0,,1.0,,,,,,
+CHITTAGONG/rangamati/rangamati-s/rangamati-s.pdf,CHITTAGONG,rangamati,rangamati-s,general,base,150023,D_Everest_Adj_1937,0.32,91,,40,137,992.0,98.0,boundary differs >400 m from open reference (see docs/METHOD.md),1.0,361.0,,596.0,,701.0,2.9
+CHITTAGONG/rangamati/rangamati-s/rangamati-s_road.pdf,CHITTAGONG,rangamati,rangamati-s,road,road-ids only,150023,D_Everest_Adj_1937,0.32,91,,102,137,992.0,98.0,,1.0,,,596.0,,,
+DHAKA/dhaka/dhamrai/dhamrai.pdf,DHAKA,dhaka,dhamrai,general,base,100014,D_Everest_Bangladesh,0.13,387,,81,319,6.0,565.0,,8.0,1100.0,,,,82.0,1.6
+DHAKA/dhaka/dhamrai/dhamrai_road.pdf,DHAKA,dhaka,dhamrai,road,road-ids only,100014,D_Everest_Bangladesh,0.13,387,,345,319,6.0,565.0,,8.0,,,,,,
+DHAKA/dhaka/dohar/dohar.pdf,DHAKA,dhaka,dohar,general,base,100015,D_WGS_1984,0.23,164,2.0,82,137,26.0,488.0,,1.0,229.0,14.0,4.0,,105.0,1.9
+DHAKA/dhaka/dohar/dohar_road.pdf,DHAKA,dhaka,dohar,road,road-ids only,100015,D_WGS_1984,0.23,164,2.0,198,137,26.0,488.0,,1.0,,14.0,4.0,,,
+DHAKA/dhaka/keraniganj/keraniganj.pdf,DHAKA,dhaka,keraniganj,general,base,99996,D_Everest_Bangladesh,0.39,154,,97,266,13.0,862.0,,5.0,391.0,,11.0,,170.0,2.3
+DHAKA/dhaka/keraniganj/keraniganj_road.pdf,DHAKA,dhaka,keraniganj,road,road-ids only,99996,D_Everest_Bangladesh,0.39,154,,345,266,13.0,862.0,,5.0,,,11.0,,,
+DHAKA/dhaka/nawabganj/nawabganj.pdf,DHAKA,dhaka,nawabganj,general,base,100014,D_Everest_Bangladesh,0.12,289,,93,294,56.0,662.0,,3.0,535.0,13.0,11.0,,97.0,1.7
+DHAKA/dhaka/nawabganj/nawabganj_road.pdf,DHAKA,dhaka,nawabganj,road,road-ids only,100014,D_Everest_Bangladesh,0.12,289,,356,294,56.0,662.0,,3.0,,13.0,11.0,,,
+DHAKA/dhaka/savar/savar.pdf,DHAKA,dhaka,savar,general,base,125043,D_Everest_Bangladesh,0.21,330,,112,602,65.0,1333.0,,3.0,610.0,9.0,32.0,,101.0,2.0
+DHAKA/dhaka/savar/savar_road.pdf,DHAKA,dhaka,savar,road,road-ids only,125043,D_Everest_Bangladesh,0.21,330,,382,602,65.0,1333.0,,3.0,,9.0,32.0,,,
+DHAKA/faridpur/alfadanga/alfadanga.pdf,DHAKA,faridpur,alfadanga,general,base,100014,D_Everest_Bangladesh,0.42,166,9.0,62,182,25.0,317.0,,2.0,393.0,9.0,13.0,,119.0,1.7
+DHAKA/faridpur/alfadanga/alfadanga_road.pdf,DHAKA,faridpur,alfadanga,road,road-ids only,100014,D_Everest_Bangladesh,0.42,166,9.0,220,182,25.0,317.0,,2.0,,9.0,13.0,,,
+DHAKA/faridpur/bhanga/bhanga.pdf,DHAKA,faridpur,bhanga,general,base,100012,D_Everest_Bangladesh,0.28,345,10.0,87,295,49.0,636.0,,6.0,682.0,,,,164.0,2.2
+DHAKA/faridpur/bhanga/bhanga_road.pdf,DHAKA,faridpur,bhanga,road,road-ids only,100012,D_Everest_Bangladesh,0.28,345,10.0,307,295,49.0,636.0,,6.0,,,,,,
+DHAKA/faridpur/boalmari/boalmari.pdf,DHAKA,faridpur,boalmari,general,base,100036,D_Everest_Bangladesh,0.33,598,,75,233,50.0,602.0,,8.0,868.0,,11.0,34.0,133.0,1.3
+DHAKA/faridpur/boalmari/boalmari_road.pdf,DHAKA,faridpur,boalmari,road,road-ids only,100036,D_Everest_Bangladesh,0.33,598,,406,233,50.0,602.0,,8.0,,,11.0,34.0,,
+DHAKA/faridpur/charbhadrasan/charbhadrasan.pdf,DHAKA,faridpur,charbhadrasan,general,base,100015,D_Everest_Bangladesh,0.24,99,,42,123,9.0,169.0,,5.0,123.0,2.0,,,136.0,2.0
+DHAKA/faridpur/charbhadrasan/charbhadrasan_road.pdf,DHAKA,faridpur,charbhadrasan,road,road-ids only,100015,D_Everest_Bangladesh,0.24,99,,120,123,9.0,169.0,,5.0,,2.0,,,,
+DHAKA/faridpur/faridpur-s/faridpur-s.pdf,DHAKA,faridpur,faridpur-s,general,base,125018,D_Everest_Bangladesh,0.33,351,,87,430,,777.0,,6.0,956.0,5.0,,10.0,150.0,2.1
+DHAKA/faridpur/faridpur-s/faridpur-s_road.pdf,DHAKA,faridpur,faridpur-s,road,road-ids only,125018,D_Everest_Bangladesh,0.33,351,,353,430,,777.0,,6.0,,5.0,,10.0,,
+DHAKA/faridpur/madhukhali/madhukhali.pdf,DHAKA,faridpur,madhukhali,general,base,100015,D_Everest_Bangladesh,0.44,294,4.0,64,195,39.0,533.0,,5.0,739.0,,8.0,15.0,190.0,1.4
+DHAKA/faridpur/madhukhali/madhukhali_road.pdf,DHAKA,faridpur,madhukhali,road,road-ids only,100015,D_Everest_Bangladesh,0.44,294,4.0,307,195,39.0,533.0,,5.0,,,8.0,15.0,,
+DHAKA/faridpur/nagarkanda/nagarkanda.pdf,DHAKA,faridpur,nagarkanda,general,base,125044,D_Everest_Bangladesh,0.16,228,,57,276,29.0,459.0,,3.0,560.0,,23.0,,108.0,2.1
+DHAKA/faridpur/nagarkanda/nagarkanda_road.pdf,DHAKA,faridpur,nagarkanda,road,road-ids only,125044,D_Everest_Bangladesh,0.16,228,,222,276,29.0,459.0,,3.0,,,23.0,,,
+DHAKA/faridpur/sadarpur/sadarpur.pdf,DHAKA,faridpur,sadarpur,general,base,100015,D_Everest_Bangladesh,0.13,251,3.0,72,237,37.0,401.0,,5.0,452.0,1.0,7.0,,211.0,2.1
+DHAKA/faridpur/sadarpur/sadarpur_road.pdf,DHAKA,faridpur,sadarpur,road,road-ids only,100015,D_Everest_Bangladesh,0.13,251,3.0,265,237,37.0,401.0,,5.0,,1.0,7.0,,,
+DHAKA/faridpur/saltha/saltha.pdf,DHAKA,faridpur,saltha,general,base,100035,D_Everest_Bangladesh,0.34,352,,55,180,21.0,403.0,,2.0,527.0,,45.0,,145.0,1.4
+DHAKA/faridpur/saltha/saltha_road.pdf,DHAKA,faridpur,saltha,road,road-ids only,100035,D_Everest_Bangladesh,0.34,352,,242,180,21.0,403.0,,2.0,,,45.0,,,
+DHAKA/gazipur/gazipur-s/gazipur-s.pdf,DHAKA,gazipur,gazipur-s,general,base,150051,D_Everest_Bangladesh,0.35,325,,109,458,,715.0,no vector settlements (rasterised),,,,1.0,14.0,101.0,2.5
+DHAKA/gazipur/gazipur-s/gazipur-s_road.pdf,DHAKA,gazipur,gazipur-s,road,road-ids only,150051,D_Everest_Bangladesh,0.35,325,,366,458,,715.0,,,,,1.0,14.0,,
+DHAKA/gazipur/kaliakoir/kaliakoir.pdf,DHAKA,gazipur,kaliakoir,general,base,125042,D_Everest_Bangladesh,0.27,217,,79,346,13.0,726.0,no vector settlements (rasterised),4.0,,,6.0,1.0,116.0,1.9
+DHAKA/gazipur/kaliakoir/kaliakoir_road.pdf,DHAKA,gazipur,kaliakoir,road,road-ids only,125042,D_Everest_Bangladesh,0.27,217,,449,346,13.0,726.0,,4.0,,,6.0,1.0,,
+DHAKA/gazipur/kaliganj/kaliganj.pdf,DHAKA,gazipur,kaliganj,general,base,100015,D_Everest_Bangladesh,0.41,192,4.0,94,336,21.0,545.0,,3.0,627.0,,,8.0,107.0,2.1
+DHAKA/gazipur/kaliganj/kaliganj_road.pdf,DHAKA,gazipur,kaliganj,road,road-ids only,100015,D_Everest_Bangladesh,0.41,192,4.0,364,336,21.0,545.0,,3.0,,,,8.0,,
+DHAKA/gazipur/kapasia/kapasia.pdf,DHAKA,gazipur,kapasia,general,base,125044,D_Everest_Bangladesh,0.31,245,3.0,124,451,,604.0,no vector settlements (rasterised),,,,1.0,,102.0,1.9
+DHAKA/gazipur/kapasia/kapasia_road.pdf,DHAKA,gazipur,kapasia,road,road-ids only,125044,D_Everest_Bangladesh,0.31,245,3.0,415,451,,604.0,,,,,1.0,,,
+DHAKA/gazipur/sreepur/sreepur.pdf,DHAKA,gazipur,sreepur,general,base,150051,D_Everest_Bangladesh,0.42,203,,110,590,,580.0,no vector settlements (rasterised),4.0,,,,20.0,72.0,2.4
+DHAKA/gazipur/sreepur/sreepur_road.pdf,DHAKA,gazipur,sreepur,road,road-ids only,150053,D_Everest_Bangladesh,0.26,204,,426,589,,582.0,,4.0,,,,20.0,,
+DHAKA/gopalganj/gopalganj-s/gopalganj-s.pdf,DHAKA,gopalganj,gopalganj-s,general,base,150022,D_Everest_Bangladesh,0.17,313,2.0,108,431,136.0,726.0,,5.0,646.0,5.0,3.0,,78.0,2.2
+DHAKA/gopalganj/gopalganj-s/gopalganj-s_road.pdf,DHAKA,gopalganj,gopalganj-s,road,road-ids only,150022,D_Everest_Bangladesh,0.17,313,2.0,307,431,136.0,726.0,,5.0,,5.0,3.0,,,
+DHAKA/gopalganj/kasiani/kasiani.pdf,DHAKA,gopalganj,kasiani,general,base,125016,D_Everest_Bangladesh,0.16,228,4.0,93,322,41.0,969.0,,5.0,443.0,3.0,9.0,12.0,82.0,1.9
+DHAKA/gopalganj/kasiani/kasiani_road.pdf,DHAKA,gopalganj,kasiani,road,road-ids only,125016,D_Everest_Bangladesh,0.16,228,4.0,415,322,41.0,969.0,,5.0,,3.0,9.0,12.0,,
+DHAKA/gopalganj/kotwalipara/kotwalipara.pdf,DHAKA,gopalganj,kotwalipara,general,base,125044,D_Everest_Bangladesh,0.28,199,,84,355,149.0,745.0,,4.0,472.0,,,,89.0,2.0
+DHAKA/gopalganj/kotwalipara/kotwalipara_road.pdf,DHAKA,gopalganj,kotwalipara,road,road-ids only,125044,D_Everest_Bangladesh,0.28,199,,350,355,149.0,745.0,,4.0,,,,,,
+DHAKA/gopalganj/muksudpur/muksudpur.pdf,DHAKA,gopalganj,muksudpur,general,base,100010,D_Everest_Bangladesh,0.44,336,,89,394,75.0,843.0,,8.0,440.0,,8.0,,72.0,2.0
+DHAKA/gopalganj/muksudpur/muksudpur_road.pdf,DHAKA,gopalganj,muksudpur,road,road-ids only,100010,D_Everest_Bangladesh,0.44,336,,479,394,75.0,843.0,,8.0,,,8.0,,,
+DHAKA/gopalganj/tungipara/tungipara.pdf,DHAKA,gopalganj,tungipara,general,base,75026,D_Everest_Bangladesh,0.29,84,1.0,60,206,54.0,268.0,,1.0,182.0,,14.0,,112.0,1.8
+DHAKA/gopalganj/tungipara/tungipara_road.pdf,DHAKA,gopalganj,tungipara,road,road-ids only,75026,D_Everest_Bangladesh,0.29,84,1.0,187,206,54.0,268.0,,1.0,,,14.0,,,
+DHAKA/kishoreganj/austagram/austagram.pdf,DHAKA,kishoreganj,austagram,general,base,125020,D_Everest_Bangladesh,0.37,73,,43,112,16.0,131.0,,9.0,102.0,,61.0,,128.0,2.4
+DHAKA/kishoreganj/austagram/austagram_road.pdf,DHAKA,kishoreganj,austagram,road,road-ids only,125020,D_Everest_Bangladesh,0.37,73,,127,112,16.0,131.0,,9.0,,,61.0,,,
+DHAKA/kishoreganj/bajitpur/bajitpur.pdf,DHAKA,kishoreganj,bajitpur,general,base,100015,D_Everest_Bangladesh,0.38,207,3.0,65,258,,286.0,,4.0,308.0,,14.0,11.0,197.0,1.9
+DHAKA/kishoreganj/bajitpur/bajitpur_road.pdf,DHAKA,kishoreganj,bajitpur,road,road-ids only,100015,D_Everest_Bangladesh,0.38,207,3.0,204,258,,286.0,,4.0,,,14.0,11.0,,
+DHAKA/kishoreganj/bhairab/bhairab.pdf,DHAKA,kishoreganj,bhairab,general,base,75009,D_Everest_Bangladesh,0.1,106,2.0,69,226,15.0,229.0,,2.0,217.0,,8.0,16.0,235.0,1.5
+DHAKA/kishoreganj/bhairab/bhairab_road.pdf,DHAKA,kishoreganj,bhairab,road,road-ids only,75009,D_Everest_Bangladesh,0.1,106,2.0,181,226,15.0,229.0,,2.0,,,8.0,16.0,,
+DHAKA/kishoreganj/hossainpur/hossainpur.pdf,DHAKA,kishoreganj,hossainpur,general,base,74972,D_Everest_Bangladesh,0.45,134,1.0,50,214,14.0,238.0,,3.0,343.0,,6.0,,93.0,1.2
+DHAKA/kishoreganj/hossainpur/hossainpur_road.pdf,DHAKA,kishoreganj,hossainpur,road,road-ids only,74972,D_Everest_Bangladesh,0.45,134,1.0,202,214,14.0,238.0,,3.0,,,6.0,,,
+DHAKA/kishoreganj/itna/itna.pdf,DHAKA,kishoreganj,itna,general,base,125019,D_Everest_Bangladesh,0.3,169,1.0,58,178,,125.0,,4.0,190.0,,101.0,,171.0,1.7
+DHAKA/kishoreganj/itna/itna_road.pdf,DHAKA,kishoreganj,itna,road,road-ids only,125019,D_Everest_Bangladesh,0.3,169,1.0,148,178,,125.0,,4.0,,,101.0,,,
+DHAKA/kishoreganj/karimganj/karimganj.pdf,DHAKA,kishoreganj,karimganj,general,base,75010,D_Everest_Bangladesh,0.28,193,,76,307,45.0,365.0,,3.0,298.0,,7.0,,167.0,1.7
+DHAKA/kishoreganj/karimganj/karimganj_road.pdf,DHAKA,kishoreganj,karimganj,road,road-ids only,75010,D_Everest_Bangladesh,0.28,193,,326,307,45.0,365.0,,3.0,,,7.0,,,
+DHAKA/kishoreganj/katiadi/katiadi.pdf,DHAKA,kishoreganj,katiadi,general,base,100014,D_Everest_Bangladesh,0.25,226,,78,349,23.0,316.0,,2.0,440.0,,12.0,10.0,166.0,1.9
+DHAKA/kishoreganj/katiadi/katiadi_road.pdf,DHAKA,kishoreganj,katiadi,road,road-ids only,100014,D_Everest_Bangladesh,0.25,226,,245,349,23.0,316.0,,2.0,,,12.0,10.0,,
+DHAKA/kishoreganj/kishoreganj-s/kishoreganj-s.pdf,DHAKA,kishoreganj,kishoreganj-s,general,base,75027,D_Everest_Bangladesh,0.33,238,,72,378,40.0,460.0,,4.0,353.0,,,27.0,178.0,1.5
+DHAKA/kishoreganj/kishoreganj-s/kishoreganj-s_road.pdf,DHAKA,kishoreganj,kishoreganj-s,road,road-ids only,75027,D_Everest_Bangladesh,0.33,238,,363,378,40.0,460.0,,4.0,,,,27.0,,
+DHAKA/kishoreganj/kuliarchar/kuliarchar.pdf,DHAKA,kishoreganj,kuliarchar,general,base,75011,D_Everest_Bangladesh,0.32,98,,60,151,14.0,153.0,,2.0,282.0,,,,129.0,1.4
+DHAKA/kishoreganj/kuliarchar/kuliarchar_road.pdf,DHAKA,kishoreganj,kuliarchar,road,road-ids only,75011,D_Everest_Bangladesh,0.32,98,,165,151,14.0,153.0,,2.0,,,,,,
+DHAKA/kishoreganj/mithamoin/mithamoin.pdf,DHAKA,kishoreganj,mithamoin,general,base,99998,D_Everest_Bangladesh,0.17,138,1.0,51,123,13.0,129.0,,4.0,159.0,,43.0,,150.0,2.1
+DHAKA/kishoreganj/mithamoin/mithamoin_road.pdf,DHAKA,kishoreganj,mithamoin,road,road-ids only,99998,D_Everest_Bangladesh,0.17,138,1.0,149,123,13.0,129.0,,4.0,,,43.0,,,
+DHAKA/kishoreganj/nikli/nikli.pdf,DHAKA,kishoreganj,nikli,general,base,100035,D_Everest_Bangladesh,0.33,126,,60,134,,226.0,,6.0,114.0,,24.0,,174.0,2.0
+DHAKA/kishoreganj/nikli/nikli_road.pdf,DHAKA,kishoreganj,nikli,road,road-ids only,100035,D_Everest_Bangladesh,0.33,126,,188,134,,226.0,,6.0,,,24.0,,,
+DHAKA/kishoreganj/pakundia/pakundia.pdf,DHAKA,kishoreganj,pakundia,general,base,100015,D_Everest_Bangladesh,0.45,155,12.0,81,399,17.0,280.0,,3.0,558.0,,4.0,,114.0,1.8
+DHAKA/kishoreganj/pakundia/pakundia_road.pdf,DHAKA,kishoreganj,pakundia,road,road-ids only,100015,D_Everest_Bangladesh,0.45,155,12.0,258,399,17.0,280.0,,3.0,,,4.0,,,
+DHAKA/kishoreganj/tarail/tarail.pdf,DHAKA,kishoreganj,tarail,general,base,75011,D_Everest_Bangladesh,0.43,128,7.0,55,184,34.0,242.0,,3.0,161.0,,17.0,,94.0,1.3
+DHAKA/kishoreganj/tarail/tarail_road.pdf,DHAKA,kishoreganj,tarail,road,road-ids only,75011,D_Everest_Bangladesh,0.43,128,7.0,223,184,34.0,242.0,,3.0,,,17.0,,,
+DHAKA/madaripur/kalkini/kalkini.pdf,DHAKA,madaripur,kalkini,general,base,100015,D_Everest_Bangladesh,0.22,307,12.0,102,350,134.0,815.0,,4.0,713.0,3.0,,,192.0,1.3
+DHAKA/madaripur/kalkini/kalkini_road.pdf,DHAKA,madaripur,kalkini,road,road-ids only,100015,D_Everest_Bangladesh,0.22,307,12.0,504,350,134.0,815.0,,4.0,,3.0,,,,
+DHAKA/madaripur/madaripur-s/madaripur-s.pdf,DHAKA,madaripur,madaripur-s,general,base,100013,D_Everest_Bangladesh,0.38,277,1.0,97,128,,487.0,,2.0,925.0,9.0,9.0,,119.0,1.2
+DHAKA/madaripur/madaripur-s/madaripur-s_road.pdf,DHAKA,madaripur,madaripur-s,road,road-ids only,100013,D_Everest_Bangladesh,0.38,277,1.0,372,128,,487.0,,2.0,,9.0,9.0,,,
+DHAKA/madaripur/rajoir/rajoir.pdf,DHAKA,madaripur,rajoir,general,base,100037,D_Everest_Bangladesh,0.15,215,8.0,64,324,,298.0,,1.0,512.0,,15.0,,74.0,1.8
+DHAKA/madaripur/rajoir/rajoir_road.pdf,DHAKA,madaripur,rajoir,road,road-ids only,100037,D_Everest_Bangladesh,0.15,215,8.0,234,324,,298.0,,1.0,,,15.0,,,
+DHAKA/madaripur/shibchar/shibchar.pdf,DHAKA,madaripur,shibchar,general,base,100036,D_Everest_Bangladesh,0.15,235,,126,422,19.0,499.0,,5.0,831.0,,5.0,,169.0,2.2
+DHAKA/madaripur/shibchar/shibchar_road.pdf,DHAKA,madaripur,shibchar,road,road-ids only,100036,D_Everest_Bangladesh,0.15,235,,410,422,19.0,499.0,,5.0,,,5.0,,,
+DHAKA/manikganj/daulatpur/daulatpur.pdf,DHAKA,manikganj,daulatpur,general,base,100014,D_Everest_Bangladesh,0.4,159,,73,210,39.0,210.0,,3.0,404.0,8.0,16.0,,147.0,1.7
+DHAKA/manikganj/daulatpur/daulatpur_road.pdf,DHAKA,manikganj,daulatpur,road,road-ids only,100014,D_Everest_Bangladesh,0.4,159,,202,210,39.0,210.0,,3.0,,8.0,16.0,,,
+DHAKA/manikganj/ghior/ghior.pdf,DHAKA,manikganj,ghior,general,base,75026,D_Everest_Bangladesh,0.27,153,,52,227,8.0,208.0,,3.0,383.0,,5.0,1.0,117.0,1.5
+DHAKA/manikganj/ghior/ghior_road.pdf,DHAKA,manikganj,ghior,road,road-ids only,75026,D_Everest_Bangladesh,0.27,153,,186,227,8.0,208.0,,3.0,,,5.0,1.0,,
+DHAKA/manikganj/harirampur/harirampur.pdf,DHAKA,manikganj,harirampur,general,base,100016,D_Everest_Bangladesh,0.21,196,,91,211,,212.0,,1.0,368.0,2.0,2.0,,102.0,1.9
+DHAKA/manikganj/harirampur/harirampur_road.pdf,DHAKA,manikganj,harirampur,road,road-ids only,100016,D_Everest_Bangladesh,0.21,196,,198,211,,212.0,,1.0,,2.0,2.0,,,
+DHAKA/manikganj/manikganj-s/manikganj-s.pdf,DHAKA,manikganj,manikganj-s,general,base,100037,D_Everest_Bangladesh,0.09,249,,101,275,39.0,400.0,,7.0,917.0,,8.0,,89.0,1.8
+DHAKA/manikganj/manikganj-s/manikganj-s_road.pdf,DHAKA,manikganj,manikganj-s,road,road-ids only,100037,D_Everest_Bangladesh,0.09,249,,295,275,39.0,400.0,,7.0,,,8.0,,,
+DHAKA/manikganj/saturia/saturia.pdf,DHAKA,manikganj,saturia,general,base,75011,D_Everest_Bangladesh,0.31,180,,49,203,6.0,381.0,,3.0,501.0,4.0,,,111.0,1.8
+DHAKA/manikganj/saturia/saturia_road.pdf,DHAKA,manikganj,saturia,road,road-ids only,75011,D_Everest_Bangladesh,0.31,180,,279,203,6.0,381.0,,3.0,,4.0,,,,
+DHAKA/manikganj/shivalaya/shivalaya.pdf,DHAKA,manikganj,shivalaya,general,base,100014,D_Everest_Bangladesh,0.44,171,,72,193,12.0,239.0,,5.0,525.0,16.0,19.0,,140.0,1.9
+DHAKA/manikganj/shivalaya/shivalaya_road.pdf,DHAKA,manikganj,shivalaya,road,road-ids only,100014,D_Everest_Bangladesh,0.44,171,,205,193,12.0,239.0,,5.0,,16.0,19.0,,,
+DHAKA/manikganj/singair/singair.pdf,DHAKA,manikganj,singair,general,base,80011,D_Everest_Bangladesh,0.1,154,,93,225,21.0,363.0,,5.0,677.0,,16.0,,88.0,1.5
+DHAKA/manikganj/singair/singair_road.pdf,DHAKA,manikganj,singair,road,road-ids only,80011,D_Everest_Bangladesh,0.1,154,,291,225,21.0,363.0,,5.0,,,16.0,,,
+DHAKA/munshiganj/gazaria/gazaria.pdf,DHAKA,munshiganj,gazaria,general,base,74971,D_Everest_Bangladesh,0.24,103,,65,203,22.0,273.0,,4.0,218.0,13.0,,,195.0,1.9
+DHAKA/munshiganj/gazaria/gazaria_road.pdf,DHAKA,munshiganj,gazaria,road,road-ids only,74971,D_Everest_Bangladesh,0.24,103,,212,203,22.0,273.0,,4.0,,13.0,,,,
+DHAKA/munshiganj/lauhajong/lauhajong.pdf,DHAKA,munshiganj,lauhajong,general,base,74972,D_Everest_Bangladesh,0.23,165,3.0,54,199,19.0,240.0,,1.0,325.0,4.0,,,123.0,1.4
+DHAKA/munshiganj/lauhajong/lauhajong_road.pdf,DHAKA,munshiganj,lauhajong,road,road-ids only,74972,D_Everest_Bangladesh,0.23,165,3.0,181,199,19.0,240.0,,1.0,,4.0,,,,
+DHAKA/munshiganj/munshiganj-s/munshiganj-s.pdf,DHAKA,munshiganj,munshiganj-s,general,base,100014,D_Everest_Bangladesh,0.18,123,,79,263,28.0,234.0,,3.0,250.0,5.0,,,186.0,2.0
+DHAKA/munshiganj/munshiganj-s/munshiganj-s_road.pdf,DHAKA,munshiganj,munshiganj-s,road,road-ids only,100014,D_Everest_Bangladesh,0.18,123,,169,263,28.0,234.0,,3.0,,5.0,,,,
+DHAKA/munshiganj/sirajdikhan/sirajdikhan.pdf,DHAKA,munshiganj,sirajdikhan,general,base,99962,D_Everest_Bangladesh,0.38,167,,66,282,47.0,414.0,,2.0,494.0,15.0,4.0,,107.0,2.1
+DHAKA/munshiganj/sirajdikhan/sirajdikhan_road.pdf,DHAKA,munshiganj,sirajdikhan,road,road-ids only,99962,D_Everest_Bangladesh,0.38,167,,268,282,47.0,414.0,,2.0,,15.0,4.0,,,
+DHAKA/munshiganj/sreenagar/sreenagar.pdf,DHAKA,munshiganj,sreenagar,general,base,99964,D_Everest_Bangladesh,0.42,162,24.0,70,304,,347.0,,2.0,429.0,2.0,17.0,,110.0,1.9
+DHAKA/munshiganj/sreenagar/sreenagar_road.pdf,DHAKA,munshiganj,sreenagar,road,road-ids only,99964,D_Everest_Bangladesh,0.42,162,24.0,239,304,,347.0,,2.0,,2.0,17.0,,,
+DHAKA/munshiganj/tongibari/tongibari.pdf,DHAKA,munshiganj,tongibari,general,base,75011,D_Everest_Bangladesh,0.18,150,6.0,73,199,,354.0,,,281.0,,,,114.0,1.1
+DHAKA/munshiganj/tongibari/tongibari_road.pdf,DHAKA,munshiganj,tongibari,road,road-ids only,75011,D_Everest_Bangladesh,0.18,150,6.0,274,199,,354.0,,,,,,,,
+DHAKA/narayanganj/araihazar/araihazar.pdf,DHAKA,narayanganj,araihazar,general,base,100016,D_Everest_Bangladesh,0.33,194,,105,325,13.0,573.0,,2.0,550.0,8.0,1.0,,160.0,1.1
+DHAKA/narayanganj/araihazar/araihazar_road.pdf,DHAKA,narayanganj,araihazar,road,road-ids only,100016,D_Everest_Bangladesh,0.33,194,,280,325,13.0,573.0,,2.0,,8.0,1.0,,,
+DHAKA/narayanganj/bandar/bandar.pdf,DHAKA,narayanganj,bandar,general,base,75011,D_Everest_Bangladesh,0.3,85,,62,40,,295.0,,1.0,252.0,,,,281.0,2.9
+DHAKA/narayanganj/bandar/bandar_road.pdf,DHAKA,narayanganj,bandar,road,road-ids only,75011,D_Everest_Bangladesh,0.3,85,,198,40,,295.0,,1.0,,,,,,
+DHAKA/narayanganj/narayanganj-s/narayanganj-s.pdf,DHAKA,narayanganj,narayanganj-s,general,base,75012,D_Everest_Bangladesh,0.31,129,,107,306,30.0,688.0,,3.0,116.0,,,38.0,308.0,35.0
+DHAKA/narayanganj/narayanganj-s/narayanganj-s_road.pdf,DHAKA,narayanganj,narayanganj-s,road,road-ids only,75012,D_Everest_Bangladesh,0.31,129,,276,306,30.0,688.0,,3.0,,,,38.0,,
+DHAKA/narayanganj/rupganj/rupganj.pdf,DHAKA,narayanganj,rupganj,general,base,75012,D_Everest_Bangladesh,0.38,162,23.0,90,307,,700.0,no vector settlements (rasterised),1.0,,,,,130.0,1.7
+DHAKA/narayanganj/rupganj/rupganj_road.pdf,DHAKA,narayanganj,rupganj,road,road-ids only,75012,D_Everest_Bangladesh,0.38,162,23.0,412,307,,700.0,,1.0,,,,,,
+DHAKA/narayanganj/sonargaon/sonargaon.pdf,DHAKA,narayanganj,sonargaon,general,base,100016,D_Everest_Bangladesh,0.2,286,5.0,99,345,8.0,347.0,,7.0,735.0,14.0,,,236.0,1.7
+DHAKA/narayanganj/sonargaon/sonargaon_road.pdf,DHAKA,narayanganj,sonargaon,road,road-ids only,100016,D_Everest_Bangladesh,0.2,286,5.0,237,345,8.0,347.0,,7.0,,14.0,,,,
+DHAKA/narshingdi/belabo/belabo.pdf,DHAKA,narshingdi,belabo,general,base,80011,D_Everest_Bangladesh,0.43,91,,56,261,,505.0,,4.0,342.0,,9.0,,144.0,1.4
+DHAKA/narshingdi/belabo/belabo_road.pdf,DHAKA,narshingdi,belabo,road,road-ids only,80011,D_Everest_Bangladesh,0.43,91,,345,261,,505.0,,4.0,,,9.0,,,
+DHAKA/narshingdi/monohardi/monohardi.pdf,DHAKA,narshingdi,monohardi,general,base,75026,D_Everest_Bangladesh,0.43,174,,96,373,,509.0,,2.0,694.0,,59.0,,137.0,1.7
+DHAKA/narshingdi/monohardi/monohardi_road.pdf,DHAKA,narshingdi,monohardi,road,road-ids only,75026,D_Everest_Bangladesh,0.43,174,,422,373,,509.0,,2.0,,,59.0,,,
+DHAKA/narshingdi/narshingdi-s/narshingdi-s.pdf,DHAKA,narshingdi,narshingdi-s,general,base,100015,D_Everest_Bangladesh,0.28,193,,100,308,,434.0,,,575.0,8.0,19.0,3.0,196.0,1.3
+DHAKA/narshingdi/narshingdi-s/narshingdi-s_road.pdf,DHAKA,narshingdi,narshingdi-s,road,road-ids only,100015,D_Everest_Bangladesh,0.28,193,,312,308,,434.0,,,,8.0,19.0,3.0,,
+DHAKA/narshingdi/palash/palash.pdf,DHAKA,narshingdi,palash,general,base,75026,D_Everest_Bangladesh,0.21,90,,49,160,,226.0,,2.0,379.0,3.0,7.0,19.0,186.0,1.9
+DHAKA/narshingdi/palash/palash_road.pdf,DHAKA,narshingdi,palash,road,road-ids only,75026,D_Everest_Bangladesh,0.21,90,,206,160,,226.0,,2.0,,3.0,7.0,19.0,,
+DHAKA/narshingdi/raipura/raipura.pdf,DHAKA,narshingdi,raipura,general,base,100014,D_Everest_Bangladesh,0.35,214,,135,465,18.0,520.0,,13.0,696.0,,17.0,32.0,157.0,1.7
+DHAKA/narshingdi/raipura/raipura_road.pdf,DHAKA,narshingdi,raipura,road,road-ids only,100014,D_Everest_Bangladesh,0.35,214,,396,465,18.0,520.0,,13.0,,,17.0,32.0,,
+DHAKA/narshingdi/shibpur/shibpur.pdf,DHAKA,narshingdi,shibpur,general,base,100013,D_Everest_Bangladesh,0.54,150,,88,364,,544.0,,3.0,838.0,,1.0,,172.0,1.6
+DHAKA/narshingdi/shibpur/shibpur_road.pdf,DHAKA,narshingdi,shibpur,road,road-ids only,100013,D_Everest_Bangladesh,0.54,150,,424,364,,544.0,,3.0,,,1.0,,,
+DHAKA/rajbari/baliakandi/baliakandi.pdf,DHAKA,rajbari,baliakandi,general,base,100016,D_WGS_1984,0.09,169,4.0,47,488,,479.0,,3.0,724.0,1.0,9.0,19.0,232.0,2.3
+DHAKA/rajbari/baliakandi/baliakandi_road.pdf,DHAKA,rajbari,baliakandi,road,road-ids only,100016,D_WGS_1984,0.09,169,4.0,284,488,,479.0,,3.0,,1.0,9.0,19.0,,
+DHAKA/rajbari/goalanda/goalanda.pdf,DHAKA,rajbari,goalanda,general,base,75011,D_WGS_1984,0.24,130,,34,145,,113.0,,2.0,350.0,12.0,,8.0,146.0,1.6
+DHAKA/rajbari/goalanda/goalanda_road.pdf,DHAKA,rajbari,goalanda,road,road-ids only,75011,D_WGS_1984,0.24,130,,115,145,,113.0,,2.0,,12.0,,8.0,,
+DHAKA/rajbari/kalukhali/kalukhali.pdf,DHAKA,rajbari,kalukhali,general,base,100017,D_WGS_1984,0.14,153,12.0,52,166,,339.0,,6.0,756.0,,2.0,11.0,147.0,2.0
+DHAKA/rajbari/kalukhali/kalukhali_road.pdf,DHAKA,rajbari,kalukhali,road,road-ids only,100017,D_WGS_1984,0.14,153,12.0,254,166,,339.0,,6.0,,,2.0,11.0,,
+DHAKA/rajbari/pangsha/pangsha.pdf,DHAKA,rajbari,pangsha,general,base,100033,D_WGS_1984,0.2,223,6.0,64,251,,481.0,,3.0,231.0,2.0,,,159.0,2.0
+DHAKA/rajbari/pangsha/pangsha_road.pdf,DHAKA,rajbari,pangsha,road,road-ids only,100033,D_WGS_1984,0.2,223,6.0,340,251,,481.0,,3.0,,2.0,,,,
+DHAKA/rajbari/rajbari-s/rajbari-s.pdf,DHAKA,rajbari,rajbari-s,general,base,100034,D_WGS_1984,0.41,271,1.0,82,350,,669.0,,3.0,1016.0,,,36.0,157.0,2.0
+DHAKA/rajbari/rajbari-s/rajbari-s_road.pdf,DHAKA,rajbari,rajbari-s,road,road-ids only,100034,D_WGS_1984,0.41,271,1.0,467,350,,669.0,,3.0,,,,36.0,,
+DHAKA/shariatpur/bhedarganj/bhedarganj.pdf,DHAKA,shariatpur,bhedarganj,general,base,100012,D_Everest_Bangladesh,0.43,189,,81,325,,480.0,,94.0,156.0,,3.0,,364.0,1.6
+DHAKA/shariatpur/bhedarganj/bhedarganj_road.pdf,DHAKA,shariatpur,bhedarganj,road,road-ids only,100012,D_Everest_Bangladesh,0.43,189,,284,325,,480.0,,95.0,,,3.0,,,
+DHAKA/shariatpur/damuddya/damuddya.pdf,DHAKA,shariatpur,damuddya,general,base,75010,D_Everest_Bangladesh,0.33,122,,40,194,99.0,260.0,,1.0,81.0,,3.0,,365.0,1.4
+DHAKA/shariatpur/damuddya/damuddya_road.pdf,DHAKA,shariatpur,damuddya,road,road-ids only,75010,D_Everest_Bangladesh,0.33,122,,188,194,99.0,260.0,,1.0,,,3.0,,,
+DHAKA/shariatpur/goshairhat/goshairhat.pdf,DHAKA,shariatpur,goshairhat,general,base,100015,D_Everest_Bangladesh,0.4,164,,58,232,,280.0,boundary differs >400 m from open reference (see docs/METHOD.md),4.0,163.0,1.0,,,438.0,2.0
+DHAKA/shariatpur/goshairhat/goshairhat_road.pdf,DHAKA,shariatpur,goshairhat,road,road-ids only,100015,D_Everest_Bangladesh,0.4,164,,221,232,,280.0,,4.0,,1.0,,,,
+DHAKA/shariatpur/janjira/janjira.pdf,DHAKA,shariatpur,janjira,general,base,100014,D_Everest_Bangladesh,0.33,203,,60,284,19.0,293.0,,2.0,113.0,,2.0,,223.0,1.8
+DHAKA/shariatpur/janjira/janjira_road.pdf,DHAKA,shariatpur,janjira,road,road-ids only,100014,D_Everest_Bangladesh,0.33,203,,202,284,19.0,293.0,,2.0,,,2.0,,,
+DHAKA/shariatpur/naria/naria.pdf,DHAKA,shariatpur,naria,general,base,100012,D_Everest_Bangladesh,0.32,275,,67,261,14.0,664.0,,2.0,94.0,,2.0,,291.0,1.3
+DHAKA/shariatpur/naria/naria_road.pdf,DHAKA,shariatpur,naria,road,road-ids only,100034,D_Everest_Bangladesh,0.31,275,,300,261,14.0,664.0,,2.0,,,2.0,,,
+DHAKA/shariatpur/shariatpur-s/shariatpur-s.pdf,DHAKA,shariatpur,shariatpur-s,general,base,75026,D_Everest_Bangladesh,0.3,197,,64,247,60.0,268.0,,2.0,142.0,,10.0,,246.0,1.6
+DHAKA/shariatpur/shariatpur-s/shariatpur-s_road.pdf,DHAKA,shariatpur,shariatpur-s,road,road-ids only,75026,D_Everest_Bangladesh,0.3,197,,240,247,60.0,268.0,,2.0,,,10.0,,,
+DHAKA/tangail/basail/basail.pdf,DHAKA,tangail,basail,general,base,75013,D_Everest_Bangladesh,0.36,111,,55,176,18.0,403.0,,4.0,505.0,14.0,28.0,,191.0,2.1
+DHAKA/tangail/basail/basail_road.pdf,DHAKA,tangail,basail,road,road-ids only,75013,D_Everest_Bangladesh,0.36,111,,300,176,18.0,403.0,,4.0,,14.0,28.0,,,
+DHAKA/tangail/bhuapur/bhuapur.pdf,DHAKA,tangail,bhuapur,general,base,100017,D_Everest_Bangladesh,0.34,167,13.0,49,237,6.0,359.0,,1.0,456.0,,6.0,3.0,65.0,1.7
+DHAKA/tangail/bhuapur/bhuapur_road.pdf,DHAKA,tangail,bhuapur,road,road-ids only,100017,D_Everest_Bangladesh,0.34,167,13.0,214,237,6.0,359.0,,1.0,,,6.0,3.0,,
+DHAKA/tangail/delduar/delduar.pdf,DHAKA,tangail,delduar,general,base,75012,D_Everest_Bangladesh,0.3,181,9.0,54,209,,204.0,,3.0,565.0,,7.0,,262.0,1.8
+DHAKA/tangail/delduar/delduar_road.pdf,DHAKA,tangail,delduar,road,road-ids only,75012,D_Everest_Bangladesh,0.3,181,9.0,193,209,,204.0,,3.0,,,7.0,,,
+DHAKA/tangail/dhanbari/dhanbari.pdf,DHAKA,tangail,dhanbari,general,base,74972,D_Everest_Bangladesh,0.44,201,,45,255,,396.0,,2.0,529.0,,6.0,,121.0,1.8
+DHAKA/tangail/dhanbari/dhanbari_road.pdf,DHAKA,tangail,dhanbari,road,road-ids only,74972,D_Everest_Bangladesh,0.44,201,,275,255,,396.0,,2.0,,,6.0,,,
+DHAKA/tangail/ghatail/ghatail.pdf,DHAKA,tangail,ghatail,general,base,124952,D_Everest_Bangladesh,0.37,302,,87,453,,747.0,no vector settlements (rasterised),,,,,,103.0,2.4
+DHAKA/tangail/ghatail/ghatail_road.pdf,DHAKA,tangail,ghatail,road,road-ids only,124952,D_Everest_Bangladesh,0.37,302,,432,453,,747.0,,,,,,,,
+DHAKA/tangail/gopalpur/gopalpur.pdf,DHAKA,tangail,gopalpur,general,base,99963,D_Everest_Bangladesh,0.37,175,,50,290,20.0,366.0,,4.0,502.0,,24.0,,71.0,1.7
+DHAKA/tangail/gopalpur/gopalpur_road.pdf,DHAKA,tangail,gopalpur,road,road-ids only,99963,D_Everest_Bangladesh,0.37,175,,278,290,20.0,366.0,,4.0,,,24.0,,,
+DHAKA/tangail/kalihati/kalihati.pdf,DHAKA,tangail,kalihati,general,base,149944,D_Everest_Bangladesh,0.35,373,,75,430,,292.0,no vector settlements (rasterised),4.0,,,25.0,1.0,128.0,2.6
+DHAKA/tangail/kalihati/kalihati_road.pdf,DHAKA,tangail,kalihati,road,road-ids only,149944,D_Everest_Bangladesh,0.35,373,,228,430,,292.0,,4.0,,,25.0,1.0,,
+DHAKA/tangail/madhupur/madhupur.pdf,DHAKA,tangail,madhupur,general,base,100016,D_Everest_Bangladesh,0.16,197,,57,287,,307.0,no vector settlements (rasterised),,,,5.0,,94.0,2.2
+DHAKA/tangail/madhupur/madhupur_road.pdf,DHAKA,tangail,madhupur,road,road-ids only,100016,D_Everest_Bangladesh,0.16,197,,269,287,,307.0,,,,,5.0,,,
+DHAKA/tangail/mirzapur/mirzapur.pdf,DHAKA,tangail,mirzapur,general,base,99964,D_Everest_Bangladesh,0.17,316,,77,395,24.0,634.0,,4.0,1505.0,,11.0,1.0,138.0,1.6
+DHAKA/tangail/mirzapur/mirzapur_road.pdf,DHAKA,tangail,mirzapur,road,road-ids only,99964,D_Everest_Bangladesh,0.17,316,,446,395,24.0,634.0,,4.0,,,11.0,1.0,,
+DHAKA/tangail/nagarpur/nagarpur.pdf,DHAKA,tangail,nagarpur,general,base,124953,D_Everest_Bangladesh,0.4,325,,91,319,14.0,309.0,,2.0,760.0,19.0,5.0,,114.0,1.8
+DHAKA/tangail/nagarpur/nagarpur_road.pdf,DHAKA,tangail,nagarpur,road,road-ids only,124953,D_Everest_Bangladesh,0.4,325,,265,319,14.0,309.0,,2.0,,19.0,5.0,,,
+DHAKA/tangail/shakhipur/shakhipur.pdf,DHAKA,tangail,shakhipur,general,base,125018,D_Everest_Bangladesh,0.44,152,,90,309,,343.0,no vector settlements (rasterised),1.0,,,,,107.0,1.9
+DHAKA/tangail/shakhipur/shakhipur_road.pdf,DHAKA,tangail,shakhipur,road,road-ids only,125018,D_Everest_Bangladesh,0.44,152,,293,309,,343.0,,1.0,,,,,,
+DHAKA/tangail/tangail-s/tangail-s.pdf,DHAKA,tangail,tangail-s,general,base,99963,D_Everest_Bangladesh,0.21,238,24.0,75,383,19.0,323.0,,2.0,966.0,,11.0,,180.0,1.9
+DHAKA/tangail/tangail-s/tangail-s_road.pdf,DHAKA,tangail,tangail-s,road,road-ids only,99963,D_Everest_Bangladesh,0.21,238,24.0,260,383,19.0,323.0,,2.0,,,11.0,,,
+KHULNA/bagerhat/bagerhat-s/bagerhat-s.pdf,KHULNA,bagerhat,bagerhat-s,general,base,125017,D_WGS_1984,0.33,221,5.0,68,334,533.0,758.0,,1.0,589.0,,,1.0,145.0,2.1
+KHULNA/bagerhat/bagerhat-s/bagerhat-s_road.pdf,KHULNA,bagerhat,bagerhat-s,road,road-ids only,125017,D_WGS_1984,0.33,221,5.0,303,334,533.0,758.0,,1.0,,,,1.0,,
+KHULNA/bagerhat/chitalmari/chitalmari.pdf,KHULNA,bagerhat,chitalmari,general,base,100014,D_WGS_1984,0.29,98,16.0,49,168,360.0,368.0,,4.0,286.0,,11.0,,141.0,1.4
+KHULNA/bagerhat/chitalmari/chitalmari_road.pdf,KHULNA,bagerhat,chitalmari,road,road-ids only,100014,D_WGS_1984,0.29,98,16.0,205,168,360.0,368.0,,4.0,,,11.0,,,
+KHULNA/bagerhat/fakirhat/fakirhat.pdf,KHULNA,bagerhat,fakirhat,general,base,100015,D_WGS_1984,0.39,108,4.0,47,160,210.0,476.0,,2.0,444.0,,13.0,8.0,93.0,1.1
+KHULNA/bagerhat/fakirhat/fakirhat_road.pdf,KHULNA,bagerhat,fakirhat,road,road-ids only,100015,D_WGS_1984,0.39,108,4.0,281,160,210.0,476.0,,2.0,,,13.0,8.0,,
+KHULNA/bagerhat/kachua/kachua.pdf,KHULNA,bagerhat,kachua,general,base,75027,D_WGS_1984,0.28,112,,53,154,222.0,345.0,,2.0,463.0,,,,222.0,1.7
+KHULNA/bagerhat/kachua/kachua_road.pdf,KHULNA,bagerhat,kachua,road,road-ids only,75027,D_WGS_1984,0.28,112,,241,154,222.0,345.0,,2.0,,,,,,
+KHULNA/bagerhat/mollahat/mollahat.pdf,KHULNA,bagerhat,mollahat,general,base,99998,D_WGS_1984,0.33,88,,63,148,67.0,312.0,,1.0,289.0,,11.0,,165.0,1.4
+KHULNA/bagerhat/mollahat/mollahat_road.pdf,KHULNA,bagerhat,mollahat,road,road-ids only,99998,D_WGS_1984,0.33,88,,215,148,67.0,312.0,,1.0,,,11.0,,,
+KHULNA/bagerhat/mongla/mongla.pdf,KHULNA,bagerhat,mongla,general,base,100034,D_WGS_1984,0.36,150,,62,215,140.0,237.0,no vector settlements (rasterised),8.0,,,,,301.0,5.8
+KHULNA/bagerhat/mongla/mongla_road.pdf,KHULNA,bagerhat,mongla,road,road-ids only,100034,D_WGS_1984,0.36,150,,223,215,140.0,237.0,,8.0,,,,,,
+KHULNA/bagerhat/morrelganj/morrelganj.pdf,KHULNA,bagerhat,morrelganj,general,base,150022,D_WGS_1984,0.38,175,1.0,109,514,365.0,534.0,,3.0,1366.0,,,,154.0,2.2
+KHULNA/bagerhat/morrelganj/morrelganj_road.pdf,KHULNA,bagerhat,morrelganj,road,road-ids only,150022,D_WGS_1984,0.38,175,1.0,336,514,365.0,534.0,,3.0,,,,,,
+KHULNA/bagerhat/rampal/rampal.pdf,KHULNA,bagerhat,rampal,general,base,100014,D_WGS_1984,0.4,139,6.0,74,237,289.0,636.0,,2.0,620.0,,,,74.0,2.0
+KHULNA/bagerhat/rampal/rampal_road.pdf,KHULNA,bagerhat,rampal,road,road-ids only,100014,D_WGS_1984,0.4,139,6.0,364,237,289.0,636.0,,2.0,,,,,,
+KHULNA/bagerhat/sharankhola/sharankhola.pdf,KHULNA,bagerhat,sharankhola,general,base,100035,D_WGS_1984,0.34,73,9.0,57,180,,268.0,no vector settlements (rasterised),,,,,,177.0,1.8
+KHULNA/bagerhat/sharankhola/sharankhola_road.pdf,KHULNA,bagerhat,sharankhola,road,road-ids only,100035,D_WGS_1984,0.34,73,9.0,199,180,,268.0,,,,,,,,
+KHULNA/chuadanga/alamdanga/alamdanga.pdf,KHULNA,chuadanga,alamdanga,general,base,125020,D_WGS_1984,0.29,169,,89,250,57.0,670.0,,3.0,552.0,,42.0,1.0,82.0,2.7
+KHULNA/chuadanga/alamdanga/alamdanga_road.pdf,KHULNA,chuadanga,alamdanga,road,road-ids only,125020,D_WGS_1984,0.29,169,,337,250,57.0,670.0,,3.0,,,42.0,1.0,,
+KHULNA/chuadanga/chuadanga-s/chuadanga-s.pdf,KHULNA,chuadanga,chuadanga-s,general,base,100013,D_WGS_1984,0.28,127,5.0,68,293,25.0,561.0,,4.0,515.0,,69.0,8.0,75.0,1.9
+KHULNA/chuadanga/chuadanga-s/chuadanga-s_road.pdf,KHULNA,chuadanga,chuadanga-s,road,road-ids only,100013,D_WGS_1984,0.28,127,5.0,300,293,25.0,561.0,,4.0,,,69.0,8.0,,
+KHULNA/chuadanga/damurhuda/damurhuda.pdf,KHULNA,chuadanga,damurhuda,general,base,124999,D_WGS_1984,0.3,105,,55,282,38.0,695.0,,6.0,454.0,,16.0,12.0,81.0,1.9
+KHULNA/chuadanga/damurhuda/damurhuda_road.pdf,KHULNA,chuadanga,damurhuda,road,road-ids only,124999,D_WGS_1984,0.3,105,,301,282,38.0,695.0,,6.0,,,16.0,12.0,,
+KHULNA/chuadanga/jibannagar/jibannagar.pdf,KHULNA,chuadanga,jibannagar,general,base,75010,D_WGS_1984,0.25,73,,43,151,3.0,300.0,,2.0,300.0,,21.0,10.0,83.0,1.7
+KHULNA/chuadanga/jibannagar/jibannagar_road.pdf,KHULNA,chuadanga,jibannagar,road,road-ids only,75010,D_WGS_1984,0.25,73,,186,151,3.0,300.0,,2.0,,,21.0,10.0,,
+KHULNA/jessore/abhoynagar/abhoynagar.pdf,KHULNA,jessore,abhoynagar,general,base,99964,D_WGS_1984,0.23,113,,66,313,,981.0,,3.0,411.0,,11.0,1.0,71.0,2.1
+KHULNA/jessore/abhoynagar/abhoynagar_road.pdf,KHULNA,jessore,abhoynagar,road,road-ids only,99964,D_WGS_1984,0.23,113,,468,313,,981.0,,3.0,,,11.0,1.0,,
+KHULNA/jessore/bagherpara/bagherpara.pdf,KHULNA,jessore,bagherpara,general,base,125017,D_WGS_1984,0.27,163,,69,243,22.0,562.0,,7.0,505.0,,50.0,,68.0,2.9
+KHULNA/jessore/bagherpara/bagherpara_road.pdf,KHULNA,jessore,bagherpara,road,road-ids only,125017,D_WGS_1984,0.27,163,,329,243,22.0,562.0,,7.0,,,50.0,,,
+KHULNA/jessore/chowgacha/chowgacha.pdf,KHULNA,jessore,chowgacha,general,base,100014,D_WGS_1984,0.46,185,,72,325,12.0,556.0,,3.0,545.0,,68.0,,152.0,2.7
+KHULNA/jessore/chowgacha/chowgacha_road.pdf,KHULNA,jessore,chowgacha,road,road-ids only,100014,D_WGS_1984,0.46,185,,370,325,12.0,556.0,,3.0,,,68.0,,,
+KHULNA/jessore/jessore-s/jessore-s.pdf,KHULNA,jessore,jessore-s,general,base,125020,D_WGS_1984,0.19,288,,145,731,27.0,966.0,,2.0,1002.0,,80.0,37.0,78.0,2.4
+KHULNA/jessore/jessore-s/jessore-s_road.pdf,KHULNA,jessore,jessore-s,road,road-ids only,125020,D_WGS_1984,0.19,288,,537,731,27.0,966.0,,2.0,,,80.0,37.0,,
+KHULNA/jessore/jhikargacha/jhikargacha.pdf,KHULNA,jessore,jhikargacha,general,base,125043,D_WGS_1984,0.43,183,,97,211,64.0,724.0,,5.0,574.0,,28.0,22.0,84.0,2.8
+KHULNA/jessore/jhikargacha/jhikargacha_road.pdf,KHULNA,jessore,jhikargacha,road,road-ids only,125042,D_WGS_1984,0.21,183,,434,211,64.0,726.0,,5.0,,,25.0,22.0,,
+KHULNA/jessore/keshabpur/keshabpur.pdf,KHULNA,jessore,keshabpur,general,base,100014,D_WGS_1984,0.24,143,,70,357,34.0,832.0,,8.0,696.0,,21.0,,128.0,2.2
+KHULNA/jessore/keshabpur/keshabpur_road.pdf,KHULNA,jessore,keshabpur,road,road-ids only,100014,D_WGS_1984,0.24,143,,482,357,34.0,832.0,,8.0,,,21.0,,,
+KHULNA/jessore/monirampur/monirampur.pdf,KHULNA,jessore,monirampur,general,base,100014,D_WGS_1984,0.3,273,,121,263,,885.0,,5.0,953.0,,16.0,,98.0,2.5
+KHULNA/jessore/monirampur/monirampur_road.pdf,KHULNA,jessore,monirampur,road,road-ids only,100014,D_WGS_1984,0.3,273,,637,263,,885.0,,5.0,,,16.0,,,
+KHULNA/jessore/sarsha/sarsha.pdf,KHULNA,jessore,sarsha,general,base,125043,D_WGS_1984,0.32,157,,79,220,,729.0,,7.0,549.0,,3.0,8.0,72.0,3.2
+KHULNA/jessore/sarsha/sarsha_road.pdf,KHULNA,jessore,sarsha,road,road-ids only,125043,D_WGS_1984,0.32,157,,413,220,,729.0,,7.0,,,3.0,8.0,,
+KHULNA/jhenaidah/harinakunda/harinakunda.pdf,KHULNA,jhenaidah,harinakunda,general,base,125019,D_Everest_Bangladesh,0.29,113,12.0,74,247,,398.0,,,379.0,,49.0,,76.0,1.5
+KHULNA/jhenaidah/harinakunda/harinakunda_road.pdf,KHULNA,jhenaidah,harinakunda,road,road-ids only,125019,D_Everest_Bangladesh,0.29,113,12.0,239,247,,398.0,,,,,49.0,,,
+KHULNA/jhenaidah/jhenaidah-s/jhenaidah-s.pdf,KHULNA,jhenaidah,jhenaidah-s,general,base,150021,D_Everest_Bangladesh,0.38,304,,113,433,,776.0,,6.0,929.0,,32.0,,109.0,2.3
+KHULNA/jhenaidah/jhenaidah-s/jhenaidah-s_road.pdf,KHULNA,jhenaidah,jhenaidah-s,road,road-ids only,150021,D_Everest_Bangladesh,0.38,304,,455,433,,776.0,,6.0,,,32.0,,,
+KHULNA/jhenaidah/kaliganj/kaliganj.pdf,KHULNA,jhenaidah,kaliganj,general,base,100016,D_Everest_Bangladesh,0.39,218,,85,280,,681.0,,5.0,664.0,,74.0,19.0,137.0,2.0
+KHULNA/jhenaidah/kaliganj/kaliganj_road.pdf,KHULNA,jhenaidah,kaliganj,road,road-ids only,100016,D_Everest_Bangladesh,0.39,218,,403,280,,681.0,,5.0,,,74.0,19.0,,
+KHULNA/jhenaidah/kotchandpur/kotchandpur.pdf,KHULNA,jhenaidah,kotchandpur,general,base,88994,D_Everest_Bangladesh,0.39,113,,53,131,,294.0,,3.0,297.0,,34.0,15.0,106.0,1.8
+KHULNA/jhenaidah/kotchandpur/kotchandpur_road.pdf,KHULNA,jhenaidah,kotchandpur,road,road-ids only,88994,D_Everest_Bangladesh,0.39,113,,217,131,,294.0,,3.0,,,34.0,15.0,,
+KHULNA/jhenaidah/moheshpur/moheshpur.pdf,KHULNA,jhenaidah,moheshpur,general,base,125018,D_Everest_Bangladesh,0.29,182,,92,240,13.0,792.0,,6.0,682.0,,,,108.0,2.4
+KHULNA/jhenaidah/moheshpur/moheshpur_road.pdf,KHULNA,jhenaidah,moheshpur,road,road-ids only,125018,D_Everest_Bangladesh,0.29,182,,442,240,13.0,792.0,,6.0,,,,,,
+KHULNA/jhenaidah/shailkupa/shailkupa.pdf,KHULNA,jhenaidah,shailkupa,general,base,100014,D_Everest_Bangladesh,0.13,235,,73,408,54.0,756.0,,2.0,736.0,,9.0,,106.0,2.0
+KHULNA/jhenaidah/shailkupa/shailkupa_road.pdf,KHULNA,jhenaidah,shailkupa,road,road-ids only,100014,D_Everest_Bangladesh,0.13,235,,452,408,54.0,756.0,,2.0,,,9.0,,,
+KHULNA/khulna/batiaghata/batiaghata.pdf,KHULNA,khulna,batiaghata,general,base,100014,D_Everest_Bangladesh,0.29,149,7.0,76,256,127.0,561.0,,5.0,714.0,,,,67.0,1.5
+KHULNA/khulna/batiaghata/batiaghata_road.pdf,KHULNA,khulna,batiaghata,road,road-ids only,100014,D_Everest_Bangladesh,0.29,149,7.0,296,256,127.0,561.0,,5.0,,,,,,
+KHULNA/khulna/dacope/dacope.pdf,KHULNA,khulna,dacope,general,base,150022,D_Everest_Bangladesh,0.31,72,8.0,69,295,818.0,513.0,no vector settlements (rasterised); boundary differs >400 m from open reference (see docs/METHOD.md),2.0,,,,,412.0,3.9
+KHULNA/khulna/dacope/dacope_road.pdf,KHULNA,khulna,dacope,road,road-ids only,150022,D_Everest_Bangladesh,0.31,72,8.0,233,295,818.0,513.0,,2.0,,,,,,
+KHULNA/khulna/dighalia/dighalia.pdf,KHULNA,khulna,dighalia,general,base,75027,D_Everest_Bangladesh,0.46,54,4.0,55,137,40.0,407.0,,1.0,131.0,,,,106.0,0.9
+KHULNA/khulna/dighalia/dighalia_road.pdf,KHULNA,khulna,dighalia,road,road-ids only,75027,D_Everest_Bangladesh,0.46,54,4.0,215,137,40.0,407.0,,1.0,,,,,,
+KHULNA/khulna/dumuria/dumuria.pdf,KHULNA,khulna,dumuria,general,base,150023,D_Everest_Bangladesh,0.26,237,45.0,354,465,281.0,905.0,no vector settlements (rasterised),9.0,,,2.0,,71.0,2.4
+KHULNA/khulna/dumuria/dumuria_road.pdf,KHULNA,khulna,dumuria,road,road-ids only,150021,D_Everest_Bangladesh,0.29,237,45.0,357,463,286.0,907.0,,9.0,,,2.0,,,
+KHULNA/khulna/koira/koira.pdf,KHULNA,khulna,koira,general,base,150022,D_Everest_Bangladesh,0.32,97,54.0,143,324,3189.0,532.0,,5.0,547.0,,,,132.0,4.1
+KHULNA/khulna/koira/koira_road.pdf,KHULNA,khulna,koira,road,road-ids only,150022,D_Everest_Bangladesh,0.32,97,54.0,282,324,3189.0,532.0,,5.0,,,,,,
+KHULNA/khulna/paikgacha/paikgacha.pdf,KHULNA,khulna,paikgacha,general,base,125015,D_Everest_Bangladesh,0.35,159,18.0,76,458,,509.0,,6.0,694.0,,,,76.0,2.1
+KHULNA/khulna/paikgacha/paikgacha_road.pdf,KHULNA,khulna,paikgacha,road,road-ids only,125015,D_Everest_Bangladesh,0.35,159,18.0,276,458,,509.0,,6.0,,,,,,
+KHULNA/khulna/phultala/phultala.pdf,KHULNA,khulna,phultala,general,base,50006,D_Everest_Bangladesh,0.27,41,,51,203,34.0,417.0,,1.0,66.0,,2.0,7.0,74.0,1.9
+KHULNA/khulna/phultala/phultala_road.pdf,KHULNA,khulna,phultala,road,road-ids only,50006,D_Everest_Bangladesh,0.27,41,,229,203,34.0,417.0,,1.0,,,2.0,7.0,,
+KHULNA/khulna/rupsa/rupsa.pdf,KHULNA,khulna,rupsa,general,base,75011,D_Everest_Bangladesh,0.42,86,,55,260,175.0,766.0,,3.0,198.0,,6.0,,76.0,2.0
+KHULNA/khulna/rupsa/rupsa_road.pdf,KHULNA,khulna,rupsa,road,road-ids only,75011,D_Everest_Bangladesh,0.42,86,,352,260,175.0,766.0,,3.0,,,6.0,,,
+KHULNA/khulna/terokhada/terokhada.pdf,KHULNA,khulna,terokhada,general,base,75011,D_Everest_Bangladesh,0.31,58,,45,289,263.0,401.0,,2.0,273.0,,18.0,,119.0,1.3
+KHULNA/khulna/terokhada/terokhada_road.pdf,KHULNA,khulna,terokhada,road,road-ids only,75011,D_Everest_Bangladesh,0.31,58,,227,289,263.0,401.0,,2.0,,,18.0,,,
+KHULNA/kushtia/bheramara/bheramara.pdf,KHULNA,kushtia,bheramara,general,base,99964,D_Everest_Bangladesh,0.37,74,,50,187,23.0,561.0,,2.0,50.0,6.0,13.0,4.0,115.0,1.6
+KHULNA/kushtia/bheramara/bheramara_road.pdf,KHULNA,kushtia,bheramara,road,road-ids only,99964,D_Everest_Bangladesh,0.37,74,,238,187,23.0,561.0,,2.0,,6.0,13.0,4.0,,
+KHULNA/kushtia/daulatpur/daulatpur.pdf,KHULNA,kushtia,daulatpur,general,base,155023,D_Everest_Bangladesh,0.16,199,,92,481,19.0,542.0,,6.0,91.0,15.0,22.0,,148.0,2.7
+KHULNA/kushtia/daulatpur/daulatpur_road.pdf,KHULNA,kushtia,daulatpur,road,road-ids only,155023,D_Everest_Bangladesh,0.16,199,,287,481,19.0,542.0,,6.0,,15.0,22.0,,,
+KHULNA/kushtia/khoksha/khoksha.pdf,KHULNA,kushtia,khoksha,general,base,75025,D_Everest_Bangladesh,0.34,122,6.0,62,230,14.0,195.0,,5.0,72.0,9.0,10.0,4.0,131.0,1.7
+KHULNA/kushtia/khoksha/khoksha_road.pdf,KHULNA,kushtia,khoksha,road,road-ids only,75025,D_Everest_Bangladesh,0.34,122,6.0,188,230,14.0,195.0,,5.0,,9.0,10.0,4.0,,
+KHULNA/kushtia/kumarkhali/kumarkhali.pdf,KHULNA,kushtia,kumarkhali,general,base,100012,D_Everest_Bangladesh,0.35,197,24.0,79,380,28.0,709.0,,12.0,394.0,6.0,5.0,14.0,136.0,2.0
+KHULNA/kushtia/kumarkhali/kumarkhali_road.pdf,KHULNA,kushtia,kumarkhali,road,road-ids only,100012,D_Everest_Bangladesh,0.35,197,24.0,399,380,28.0,709.0,,12.0,,6.0,5.0,14.0,,
+KHULNA/kushtia/kushtia-s/kushtia-s.pdf,KHULNA,kushtia,kushtia-s,general,base,125044,D_Everest_Bangladesh,0.27,166,10.0,89,412,,834.0,,6.0,357.0,2.0,3.0,6.0,136.0,1.4
+KHULNA/kushtia/kushtia-s/kushtia-s_road.pdf,KHULNA,kushtia,kushtia-s,road,road-ids only,125044,D_Everest_Bangladesh,0.27,166,10.0,418,412,,834.0,,6.0,,2.0,3.0,6.0,,
+KHULNA/kushtia/mirpur/mirpur.pdf,KHULNA,kushtia,mirpur,general,base,125018,D_Everest_Bangladesh,0.35,182,32.0,89,377,29.0,743.0,,22.0,240.0,1.0,4.0,6.0,168.0,1.9
+KHULNA/kushtia/mirpur/mirpur_road.pdf,KHULNA,kushtia,mirpur,road,road-ids only,125018,D_Everest_Bangladesh,0.35,182,32.0,390,377,29.0,743.0,,22.0,,1.0,4.0,6.0,,
+KHULNA/magura/magura-s/magura-s.pdf,KHULNA,magura,magura-s,general,base,124953,D_Everest_Bangladesh,0.3,509,3.0,91,321,39.0,700.0,,5.0,1033.0,,9.0,,136.0,2.3
+KHULNA/magura/magura-s/magura-s_road.pdf,KHULNA,magura,magura-s,road,road-ids only,124953,D_Everest_Bangladesh,0.3,509,3.0,363,321,39.0,700.0,,5.0,,,9.0,,,
+KHULNA/magura/mohammadpur/mohammadpur.pdf,KHULNA,magura,mohammadpur,general,base,100016,D_Everest_Bangladesh,0.39,310,,83,280,15.0,650.0,,7.0,671.0,26.0,60.0,,154.0,1.7
+KHULNA/magura/mohammadpur/mohammadpur_road.pdf,KHULNA,magura,mohammadpur,road,road-ids only,100016,D_Everest_Bangladesh,0.39,310,,319,280,15.0,650.0,,7.0,,26.0,60.0,,,
+KHULNA/magura/salikha/salikha.pdf,KHULNA,magura,salikha,general,base,99962,D_Everest_Bangladesh,0.19,272,,71,202,37.0,466.0,,3.0,354.0,,,,120.0,2.1
+KHULNA/magura/salikha/salikha_road.pdf,KHULNA,magura,salikha,road,road-ids only,99962,D_Everest_Bangladesh,0.19,272,,270,202,37.0,466.0,,3.0,,,,,,
+KHULNA/magura/sreepur/sreepur.pdf,KHULNA,magura,sreepur,general,base,99962,D_Everest_Bangladesh,0.25,212,34.0,61,214,50.0,524.0,,12.0,444.0,43.0,1.0,,121.0,1.9
+KHULNA/magura/sreepur/sreepur_road.pdf,KHULNA,magura,sreepur,road,road-ids only,99962,D_Everest_Bangladesh,0.25,212,34.0,297,214,50.0,524.0,,12.0,,43.0,1.0,,,
+KHULNA/meherpur/gangni/gangni.pdf,KHULNA,meherpur,gangni,general,base,124952,D_Everest_Bangladesh,0.33,141,,79,346,29.0,495.0,,5.0,132.0,,40.0,,118.0,1.5
+KHULNA/meherpur/gangni/gangni_road.pdf,KHULNA,meherpur,gangni,road,road-ids only,124952,D_Everest_Bangladesh,0.33,141,,289,346,29.0,495.0,,5.0,,,40.0,,,
+KHULNA/meherpur/meherpur-s/meherpur-s.pdf,KHULNA,meherpur,meherpur-s,general,base,99961,D_Everest_Bangladesh,0.41,93,,59,195,11.0,435.0,,8.0,98.0,,32.0,,120.0,1.7
+KHULNA/meherpur/meherpur-s/meherpur-s_road.pdf,KHULNA,meherpur,meherpur-s,road,road-ids only,99961,D_Everest_Bangladesh,0.41,93,,246,195,11.0,435.0,,8.0,,,32.0,,,
+KHULNA/meherpur/mujib nagar/mujib nagar.pdf,KHULNA,meherpur,mujib nagar,general,base,74972,D_Everest_Bangladesh,0.17,46,,31,115,55.0,275.0,,3.0,51.0,,4.0,,124.0,2.5
+KHULNA/meherpur/mujib nagar/mujib nagar_road.pdf,KHULNA,meherpur,mujib nagar,road,road-ids only,74972,D_Everest_Bangladesh,0.17,46,,155,115,55.0,275.0,,3.0,,,4.0,,,
+KHULNA/narail/kalia/kalia.pdf,KHULNA,narail,kalia,general,base,99962,D_Everest_Bangladesh,0.29,167,,95,262,222.0,363.0,,4.0,540.0,,21.0,,137.0,2.1
+KHULNA/narail/kalia/kalia_road.pdf,KHULNA,narail,kalia,road,road-ids only,99962,D_Everest_Bangladesh,0.29,167,,300,262,222.0,363.0,,4.0,,,21.0,,,
+KHULNA/narail/lohagara/lohagara.pdf,KHULNA,narail,lohagara,general,base,124953,D_Everest_Bangladesh,0.39,198,61.0,85,310,50.0,845.0,,5.0,667.0,62.0,15.0,,125.0,2.1
+KHULNA/narail/lohagara/lohagara_road.pdf,KHULNA,narail,lohagara,road,road-ids only,124953,D_Everest_Bangladesh,0.39,198,61.0,353,310,50.0,845.0,,5.0,,62.0,15.0,,,
+KHULNA/narail/narail-s/narail-s.pdf,KHULNA,narail,narail-s,general,base,124952,D_Everest_Bangladesh,0.21,224,20.0,107,441,73.0,553.0,,4.0,750.0,,30.0,,106.0,2.3
+KHULNA/narail/narail-s/narail-s_road.pdf,KHULNA,narail,narail-s,road,road-ids only,124952,D_Everest_Bangladesh,0.21,224,20.0,384,441,73.0,553.0,,4.0,,,30.0,,,
+KHULNA/satkhira/assasuni/assasuni.pdf,KHULNA,satkhira,assasuni,general,base,125018,D_Everest_Bangladesh,0.21,180,26.0,64,334,94.0,507.0,,22.0,863.0,2.0,4.0,,55.0,1.8
+KHULNA/satkhira/assasuni/assasuni_road.pdf,KHULNA,satkhira,assasuni,road,road-ids only,125018,D_Everest_Bangladesh,0.21,180,26.0,319,334,94.0,507.0,,22.0,,2.0,4.0,,,
+KHULNA/satkhira/debhata/debhata.pdf,KHULNA,satkhira,debhata,general,base,74972,D_Everest_Bangladesh,0.29,76,8.0,45,168,43.0,386.0,no vector settlements (rasterised),,,,,,89.0,1.5
+KHULNA/satkhira/debhata/debhata_road.pdf,KHULNA,satkhira,debhata,road,road-ids only,74972,D_Everest_Bangladesh,0.29,76,8.0,247,168,43.0,386.0,,,,,,,,
+KHULNA/satkhira/kalaroa/kalaroa.pdf,KHULNA,satkhira,kalaroa,general,base,99962,D_Everest_Bangladesh,0.3,161,,75,268,15.0,399.0,,4.0,865.0,,,,72.0,1.5
+KHULNA/satkhira/kalaroa/kalaroa_road.pdf,KHULNA,satkhira,kalaroa,road,road-ids only,99962,D_Everest_Bangladesh,0.3,161,,268,268,15.0,399.0,,4.0,,,,,,
+KHULNA/satkhira/kaliganj/kaliganj.pdf,KHULNA,satkhira,kaliganj,general,base,100017,D_Everest_Bangladesh,0.23,233,18.0,102,285,220.0,597.0,,4.0,1022.0,,,,74.0,2.7
+KHULNA/satkhira/kaliganj/kaliganj_road.pdf,KHULNA,satkhira,kaliganj,road,road-ids only,100017,D_Everest_Bangladesh,0.23,233,18.0,437,285,220.0,597.0,,4.0,,,,,,
+KHULNA/satkhira/satkhira-s/satkhira-s.pdf,KHULNA,satkhira,satkhira-s,general,base,100016,D_Everest_Bangladesh,0.45,179,13.0,104,382,87.0,505.0,,4.0,985.0,,6.0,,58.0,1.5
+KHULNA/satkhira/satkhira-s/satkhira-s_road.pdf,KHULNA,satkhira,satkhira-s,road,road-ids only,100016,D_Everest_Bangladesh,0.45,179,13.0,383,382,87.0,505.0,,4.0,,,6.0,,,
+KHULNA/satkhira/shyamnagar/shyamnagar.pdf,KHULNA,satkhira,shyamnagar,general,base,150023,D_Everest_Bangladesh,0.36,283,60.0,47,505,5346.0,394.0,no vector settlements (rasterised),11.0,,,,,122.0,4.0
+KHULNA/satkhira/shyamnagar/shyamnagar_road.pdf,KHULNA,satkhira,shyamnagar,road,road-ids only,150023,D_Everest_Bangladesh,0.36,283,60.0,290,505,5346.0,394.0,,11.0,,,,,,
+KHULNA/satkhira/tala/tala.pdf,KHULNA,satkhira,tala,general,base,99962,D_Everest_Bangladesh,0.42,204,18.0,81,388,402.0,489.0,,2.0,969.0,,6.0,,64.0,1.9
+KHULNA/satkhira/tala/tala_road.pdf,KHULNA,satkhira,tala,road,road-ids only,99962,D_Everest_Bangladesh,0.42,204,18.0,344,388,402.0,489.0,,2.0,,,6.0,,,
+MYMENSINGH/jamalpur/bakshiganj/bakshiganj.pdf,MYMENSINGH,jamalpur,bakshiganj,general,base,99999,D_Everest_Bangladesh,0.23,78,4.0,43,291,,235.0,no vector settlements (rasterised),6.0,,,,,102.0,2.0
+MYMENSINGH/jamalpur/bakshiganj/bakshiganj_road.pdf,MYMENSINGH,jamalpur,bakshiganj,road,road-ids only,99999,D_Everest_Bangladesh,0.23,78,4.0,190,291,,235.0,,6.0,,,,,,
+MYMENSINGH/jamalpur/dewanganj/dewanganj.pdf,MYMENSINGH,jamalpur,dewanganj,general,base,150002,D_Everest_Bangladesh,0.4,135,,62,265,7.0,271.0,,14.0,533.0,,,,123.0,2.7
+MYMENSINGH/jamalpur/dewanganj/dewanganj_road.pdf,MYMENSINGH,jamalpur,dewanganj,road,road-ids only,150002,D_Everest_Bangladesh,0.4,135,,168,265,7.0,271.0,,14.0,,,,,,
+MYMENSINGH/jamalpur/islampur/islampur.pdf,MYMENSINGH,jamalpur,islampur,general,base,125019,D_Everest_Bangladesh,0.16,202,1.0,84,361,,270.0,,6.0,592.0,,,16.0,114.0,2.1
+MYMENSINGH/jamalpur/islampur/islampur_road.pdf,MYMENSINGH,jamalpur,islampur,road,road-ids only,125019,D_Everest_Bangladesh,0.16,202,1.0,234,361,,270.0,,6.0,,,,16.0,,
+MYMENSINGH/jamalpur/jamalpur-s/jamalpur-s.pdf,MYMENSINGH,jamalpur,jamalpur-s,general,base,150035,D_Everest_Bangladesh,0.39,400,,115,623,21.0,358.0,,7.0,1577.0,,,,87.0,2.5
+MYMENSINGH/jamalpur/jamalpur-s/jamalpur-s_road.pdf,MYMENSINGH,jamalpur,jamalpur-s,road,road-ids only,150035,D_Everest_Bangladesh,0.39,400,,317,623,21.0,358.0,,7.0,,,,,,
+MYMENSINGH/jamalpur/madarganj/madarganj.pdf,MYMENSINGH,jamalpur,madarganj,general,base,99999,D_Everest_Bangladesh,0.26,159,,53,340,28.0,198.0,,7.0,549.0,,,,92.0,1.2
+MYMENSINGH/jamalpur/madarganj/madarganj_road.pdf,MYMENSINGH,jamalpur,madarganj,road,road-ids only,99999,D_Everest_Bangladesh,0.26,159,,169,340,28.0,198.0,,7.0,,,,,,
+MYMENSINGH/jamalpur/melendah/melendah.pdf,MYMENSINGH,jamalpur,melendah,general,base,100002,D_Everest_Bangladesh,0.33,213,,74,429,12.0,445.0,,8.0,751.0,,,1.0,92.0,1.3
+MYMENSINGH/jamalpur/melendah/melendah_road.pdf,MYMENSINGH,jamalpur,melendah,road,road-ids only,100002,D_Everest_Bangladesh,0.33,213,,294,429,12.0,445.0,,8.0,,,,1.0,,
+MYMENSINGH/jamalpur/sarishabari/sarishabari.pdf,MYMENSINGH,jamalpur,sarishabari,general,base,125002,D_Everest_Bangladesh,0.43,238,9.0,107,369,37.0,298.0,,8.0,744.0,,,4.0,147.0,2.0
+MYMENSINGH/jamalpur/sarishabari/sarishabari_road.pdf,MYMENSINGH,jamalpur,sarishabari,road,road-ids only,125002,D_Everest_Bangladesh,0.43,238,9.0,223,369,37.0,298.0,,8.0,,,,4.0,,
+MYMENSINGH/mymensingh/bhaluka/bhaluka.pdf,MYMENSINGH,mymensingh,bhaluka,general,base,100024,D_Everest_Bangladesh,0.28,138,,104,426,28.0,381.0,no vector settlements (rasterised),,,,,,63.0,1.9
+MYMENSINGH/mymensingh/bhaluka/bhaluka_road.pdf,MYMENSINGH,mymensingh,bhaluka,road,road-ids only,100024,D_Everest_Bangladesh,0.28,138,,323,426,28.0,380.0,,,,,,,,
+MYMENSINGH/mymensingh/dhobaura/dhobaura.pdf,MYMENSINGH,mymensingh,dhobaura,general,base,80020,D_Everest_Bangladesh,0.19,114,,61,234,,,no vector roads (raster body); no vector settlements (rasterised),,,,,,125.0,1.7
+MYMENSINGH/mymensingh/dhobaura/dhobaura_road.pdf,MYMENSINGH,mymensingh,dhobaura,road,road-ids only,80020,D_Everest_Bangladesh,0.19,114,,200,234,,,,,,,,,,
+MYMENSINGH/mymensingh/fulbaria/fulbaria.pdf,MYMENSINGH,mymensingh,fulbaria,general,base,150035,D_Everest_Bangladesh,0.31,150,,88,501,28.0,248.0,no vector settlements (rasterised),,,,31.0,,119.0,3.1
+MYMENSINGH/mymensingh/fulbaria/fulbaria_road.pdf,MYMENSINGH,mymensingh,fulbaria,road,road-ids only,150035,D_Everest_Bangladesh,0.31,150,,212,501,28.0,248.0,,,,,31.0,,,
+MYMENSINGH/mymensingh/gaffargaon/gaffargaon.pdf,MYMENSINGH,mymensingh,gaffargaon,general,base,125019,D_Everest_Bangladesh,0.43,222,6.0,112,796,38.0,491.0,,5.0,1537.0,13.0,63.0,1.0,111.0,1.4
+MYMENSINGH/mymensingh/gaffargaon/gaffargaon_road.pdf,MYMENSINGH,mymensingh,gaffargaon,road,road-ids only,125019,D_Everest_Bangladesh,0.43,222,6.0,367,796,38.0,484.0,,5.0,,13.0,63.0,1.0,,
+MYMENSINGH/mymensingh/gouripur/gouripur.pdf,MYMENSINGH,mymensingh,gouripur,general,base,125030,D_Everest_Bangladesh,0.37,234,,94,379,,314.0,,6.0,1592.0,3.0,36.0,21.0,79.0,2.6
+MYMENSINGH/mymensingh/gouripur/gouripur_road.pdf,MYMENSINGH,mymensingh,gouripur,road,road-ids only,125030,D_Everest_Bangladesh,0.37,234,,273,379,,314.0,,6.0,,3.0,36.0,21.0,,
+MYMENSINGH/mymensingh/haluaghat/haluaghat.pdf,MYMENSINGH,mymensingh,haluaghat,general,base,100023,D_Everest_Bangladesh,0.4,177,,103,357,,390.0,no vector settlements (rasterised),,,,,,88.0,2.3
+MYMENSINGH/mymensingh/haluaghat/haluaghat_road.pdf,MYMENSINGH,mymensingh,haluaghat,road,road-ids only,100023,D_Everest_Bangladesh,0.4,177,,324,357,,390.0,,,,,,,,
+MYMENSINGH/mymensingh/ishwarganj/ishwarganj.pdf,MYMENSINGH,mymensingh,ishwarganj,general,base,100024,D_Everest_Bangladesh,0.34,253,,79,467,7.0,238.0,,2.0,1628.0,5.0,,,130.0,1.9
+MYMENSINGH/mymensingh/ishwarganj/ishwarganj_road.pdf,MYMENSINGH,mymensingh,ishwarganj,road,road-ids only,100024,D_Everest_Bangladesh,0.34,253,,224,467,7.0,238.0,,2.0,,5.0,,,,
+MYMENSINGH/mymensingh/muktagacha/muktagacha.pdf,MYMENSINGH,mymensingh,muktagacha,general,base,125029,D_Everest_Bangladesh,0.23,255,1.0,87,700,,393.0,no vector settlements (rasterised),,,,,,99.0,3.3
+MYMENSINGH/mymensingh/muktagacha/muktagacha_road.pdf,MYMENSINGH,mymensingh,muktagacha,road,road-ids only,125029,D_Everest_Bangladesh,0.23,255,1.0,306,700,,393.0,,,,,,,,
+MYMENSINGH/mymensingh/mymensingh-s/mymensingh-s.pdf,MYMENSINGH,mymensingh,mymensingh-s,general,base,150035,D_Everest_Bangladesh,0.21,182,3.0,97,396,22.0,619.0,,2.0,1686.0,28.0,23.0,9.0,85.0,2.9
+MYMENSINGH/mymensingh/mymensingh-s/mymensingh-s_road.pdf,MYMENSINGH,mymensingh,mymensingh-s,road,road-ids only,150035,D_Everest_Bangladesh,0.21,182,3.0,292,396,22.0,619.0,,2.0,,28.0,23.0,9.0,,
+MYMENSINGH/mymensingh/nandail/nandail.pdf,MYMENSINGH,mymensingh,nandail,general,base,125030,D_Everest_Bangladesh,0.49,193,3.0,120,603,30.0,399.0,,3.0,1112.0,1.0,33.0,13.0,102.0,2.4
+MYMENSINGH/mymensingh/nandail/nandail_road.pdf,MYMENSINGH,mymensingh,nandail,road,road-ids only,125030,D_Everest_Bangladesh,0.49,193,3.0,323,603,30.0,399.0,,3.0,,1.0,33.0,13.0,,
+MYMENSINGH/mymensingh/phulpur/phulpur.pdf,MYMENSINGH,mymensingh,phulpur,general,base,125029,D_Everest_Bangladesh,0.36,213,,84,309,37.0,273.0,,1.0,1840.0,,39.0,,67.0,2.1
+MYMENSINGH/mymensingh/phulpur/phulpur_road.pdf,MYMENSINGH,mymensingh,phulpur,road,road-ids only,125029,D_Everest_Bangladesh,0.36,213,,248,309,37.0,273.0,,1.0,,,39.0,,,
+MYMENSINGH/mymensingh/trishal/trishal.pdf,MYMENSINGH,mymensingh,trishal,general,base,125029,D_Everest_Bangladesh,0.5,147,,87,503,14.0,471.0,,6.0,1615.0,,15.0,11.0,113.0,1.7
+MYMENSINGH/mymensingh/trishal/trishal_road.pdf,MYMENSINGH,mymensingh,trishal,road,road-ids only,125029,D_Everest_Bangladesh,0.5,147,,319,503,14.0,471.0,,6.0,,,15.0,11.0,,
+MYMENSINGH/netrokona/atpara/atpara.pdf,MYMENSINGH,netrokona,atpara,general,base,75010,D_Everest_Bangladesh,0.43,164,9.0,71,312,,184.0,,5.0,638.0,,7.0,,117.0,1.5
+MYMENSINGH/netrokona/atpara/atpara_road.pdf,MYMENSINGH,netrokona,atpara,road,road-ids only,75010,D_Everest_Bangladesh,0.43,164,9.0,215,312,,184.0,,5.0,,,7.0,,,
+MYMENSINGH/netrokona/barhatta/barhatta.pdf,MYMENSINGH,netrokona,barhatta,general,base,75012,D_Everest_Bangladesh,0.12,208,3.0,53,355,2.0,184.0,,1.0,784.0,,14.0,,151.0,1.7
+MYMENSINGH/netrokona/barhatta/barhatta_road.pdf,MYMENSINGH,netrokona,barhatta,road,road-ids only,75012,D_Everest_Bangladesh,0.12,208,3.0,200,355,2.0,184.0,,1.0,,,14.0,,,
+MYMENSINGH/netrokona/durgapur/durgapur.pdf,MYMENSINGH,netrokona,durgapur,general,base,100013,D_Everest_Bangladesh,0.26,183,,58,327,,209.0,no vector settlements (rasterised),,,,,,80.0,1.9
+MYMENSINGH/netrokona/durgapur/durgapur_road.pdf,MYMENSINGH,netrokona,durgapur,road,road-ids only,100013,D_Everest_Bangladesh,0.26,183,,188,327,,209.0,,,,,,,,
+MYMENSINGH/netrokona/kalmakanda/kalmakanda.pdf,MYMENSINGH,netrokona,kalmakanda,general,base,125018,D_Everest_Bangladesh,0.18,260,,67,391,,247.0,no vector settlements (rasterised),13.0,,,16.0,,95.0,2.5
+MYMENSINGH/netrokona/kalmakanda/kalmakanda_road.pdf,MYMENSINGH,netrokona,kalmakanda,road,road-ids only,125018,D_Everest_Bangladesh,0.18,260,,231,391,,247.0,,13.0,,,16.0,,,
+MYMENSINGH/netrokona/kendua/kendua.pdf,MYMENSINGH,netrokona,kendua,general,base,100015,D_Everest_Bangladesh,0.47,328,,80,501,,345.0,,6.0,910.0,,40.0,,136.0,1.7
+MYMENSINGH/netrokona/kendua/kendua_road.pdf,MYMENSINGH,netrokona,kendua,road,road-ids only,100015,D_Everest_Bangladesh,0.47,328,,308,501,,345.0,,6.0,,,40.0,,,
+MYMENSINGH/netrokona/khaliajuri/khaliajuri.pdf,MYMENSINGH,netrokona,khaliajuri,general,base,125019,D_Everest_Bangladesh,0.49,142,7.0,51,92,,102.0,,5.0,115.0,,32.0,,178.0,1.6
+MYMENSINGH/netrokona/khaliajuri/khaliajuri_road.pdf,MYMENSINGH,netrokona,khaliajuri,road,road-ids only,125019,D_Everest_Bangladesh,0.49,142,7.0,117,92,,102.0,,5.0,,,32.0,,,
+MYMENSINGH/netrokona/madan/madan.pdf,MYMENSINGH,netrokona,madan,general,base,75011,D_Everest_Bangladesh,0.29,122,,56,179,15.0,287.0,,6.0,227.0,,43.0,,182.0,1.8
+MYMENSINGH/netrokona/madan/madan_road.pdf,MYMENSINGH,netrokona,madan,road,road-ids only,75011,D_Everest_Bangladesh,0.29,122,,239,179,15.0,287.0,,6.0,,,43.0,,,
+MYMENSINGH/netrokona/mohanganj/mohanganj.pdf,MYMENSINGH,netrokona,mohanganj,general,base,100016,D_Everest_Bangladesh,0.2,177,4.0,49,258,,251.0,,7.0,438.0,,15.0,,104.0,2.0
+MYMENSINGH/netrokona/mohanganj/mohanganj_road.pdf,MYMENSINGH,netrokona,mohanganj,road,road-ids only,100016,D_Everest_Bangladesh,0.2,177,4.0,200,258,,251.0,,7.0,,,15.0,,,
+MYMENSINGH/netrokona/netrakona-s/netrakona-s.pdf,MYMENSINGH,netrokona,netrakona-s,general,base,125014,D_Everest_Bangladesh,0.23,331,5.0,81,363,50.0,396.0,,3.0,1333.0,,32.0,29.0,121.0,2.2
+MYMENSINGH/netrokona/netrakona-s/netrakona-s_road.pdf,MYMENSINGH,netrokona,netrakona-s,road,road-ids only,125014,D_Everest_Bangladesh,0.23,331,5.0,310,363,50.0,396.0,,3.0,,,32.0,29.0,,
+MYMENSINGH/netrokona/purbadhala/purbadhala.pdf,MYMENSINGH,netrokona,purbadhala,general,base,100012,D_Everest_Bangladesh,0.11,338,1.0,79,344,31.0,328.0,,15.0,1860.0,5.0,38.0,22.0,92.0,2.3
+MYMENSINGH/netrokona/purbadhala/purbadhala_road.pdf,MYMENSINGH,netrokona,purbadhala,road,road-ids only,100012,D_Everest_Bangladesh,0.11,338,1.0,306,344,31.0,328.0,,15.0,,5.0,38.0,22.0,,
+MYMENSINGH/sherpur/jhenaigati/jhenaigati.pdf,MYMENSINGH,sherpur,jhenaigati,general,base,100017,D_Everest_Bangladesh,0.31,102,7.0,48,254,,216.0,no vector settlements (rasterised),,,,21.0,,94.0,2.2
+MYMENSINGH/sherpur/jhenaigati/jhenaigati_road.pdf,MYMENSINGH,sherpur,jhenaigati,road,road-ids only,100017,D_Everest_Bangladesh,0.31,102,7.0,200,254,,216.0,,,,,21.0,,,
+MYMENSINGH/sherpur/nakla/nakla.pdf,MYMENSINGH,sherpur,nakla,general,base,75007,D_Everest_Bangladesh,0.15,161,,62,345,,270.0,no vector settlements (rasterised),2.0,,4.0,36.0,,56.0,1.8
+MYMENSINGH/sherpur/nakla/nakla_road.pdf,MYMENSINGH,sherpur,nakla,road,road-ids only,75007,D_Everest_Bangladesh,0.15,161,,246,345,,270.0,,2.0,,4.0,36.0,,,
+MYMENSINGH/sherpur/nalitabari/nalitabari.pdf,MYMENSINGH,sherpur,nalitabari,general,base,100015,D_Everest_Bangladesh,0.44,179,19.0,85,532,,284.0,no vector settlements (rasterised),,,,4.0,,75.0,2.4
+MYMENSINGH/sherpur/nalitabari/nalitabari_road.pdf,MYMENSINGH,sherpur,nalitabari,road,road-ids only,100015,D_Everest_Bangladesh,0.44,179,19.0,279,532,,284.0,,,,,4.0,,,
+MYMENSINGH/sherpur/sherpur-s/sherpur-s.pdf,MYMENSINGH,sherpur,sherpur-s,general,base,100016,D_Everest_Bangladesh,0.2,185,,86,410,,379.0,,2.0,911.0,18.0,24.0,,70.0,1.9
+MYMENSINGH/sherpur/sherpur-s/sherpur-s_road.pdf,MYMENSINGH,sherpur,sherpur-s,road,road-ids only,100016,D_Everest_Bangladesh,0.2,185,,296,410,,379.0,,2.0,,18.0,24.0,,,
+MYMENSINGH/sherpur/sreebordi/sreebordi.pdf,MYMENSINGH,sherpur,sreebordi,general,base,100034,D_Everest_Bangladesh,0.1,155,,59,370,,278.0,no vector settlements (rasterised),,,,15.0,,91.0,2.2
+MYMENSINGH/sherpur/sreebordi/sreebordi_road.pdf,MYMENSINGH,sherpur,sreebordi,road,road-ids only,100034,D_Everest_Bangladesh,0.1,155,,230,370,,278.0,,,,,15.0,,,
+RAJSHAHI/bogra/adamdighi/adamdighi.pdf,RAJSHAHI,bogra,adamdighi,general,base,74993,D_WGS_1984,0.36,189,7.0,45,205,15.0,217.0,,1.0,308.0,,1.0,17.0,244.0,1.8
+RAJSHAHI/bogra/adamdighi/adamdighi_road.pdf,RAJSHAHI,bogra,adamdighi,road,road-ids only,74993,D_WGS_1984,0.36,189,7.0,183,205,15.0,217.0,,1.0,,,1.0,17.0,,
+RAJSHAHI/bogra/bogra-s/bogra-s.pdf,RAJSHAHI,bogra,bogra-s,general,base,74990,D_WGS_1984,0.41,278,,54,260,14.0,358.0,,1.0,582.0,,6.0,1.0,58.0,1.8
+RAJSHAHI/bogra/bogra-s/bogra-s_road.pdf,RAJSHAHI,bogra,bogra-s,road,road-ids only,74990,D_WGS_1984,0.41,278,,278,260,14.0,358.0,,1.0,,,6.0,1.0,,
+RAJSHAHI/bogra/dhupchancia/dhupchancia.pdf,RAJSHAHI,bogra,dhupchancia,general,base,75009,D_WGS_1984,0.34,207,,43,163,12.0,274.0,,1.0,423.0,,,1.0,119.0,1.8
+RAJSHAHI/bogra/dhupchancia/dhupchancia_road.pdf,RAJSHAHI,bogra,dhupchancia,road,road-ids only,75009,D_WGS_1984,0.34,207,,198,163,12.0,274.0,,1.0,,,,1.0,,
+RAJSHAHI/bogra/gabtali/gabtali.pdf,RAJSHAHI,bogra,gabtali,general,base,99981,D_WGS_1984,0.3,273,,60,283,7.0,500.0,,3.0,522.0,,20.0,1.0,116.0,2.4
+RAJSHAHI/bogra/gabtali/gabtali_road.pdf,RAJSHAHI,bogra,gabtali,road,road-ids only,99981,D_WGS_1984,0.3,273,,300,283,7.0,500.0,,3.0,,,20.0,1.0,,
+RAJSHAHI/bogra/kahaloo/kahaloo.pdf,RAJSHAHI,bogra,kahaloo,general,base,99980,D_WGS_1984,0.35,269,14.0,63,241,7.0,317.0,,1.0,464.0,,,7.0,78.0,2.0
+RAJSHAHI/bogra/kahaloo/kahaloo_road.pdf,RAJSHAHI,bogra,kahaloo,road,road-ids only,99980,D_WGS_1984,0.35,269,14.0,239,241,7.0,317.0,,1.0,,,,7.0,,
+RAJSHAHI/bogra/nandigram/nandigram.pdf,RAJSHAHI,bogra,nandigram,general,base,99988,D_WGS_1984,0.11,293,,57,192,7.0,326.0,,2.0,513.0,,,,136.0,2.0
+RAJSHAHI/bogra/nandigram/nandigram_road.pdf,RAJSHAHI,bogra,nandigram,road,road-ids only,99988,D_WGS_1984,0.11,293,,211,192,7.0,326.0,,2.0,,,,,,
+RAJSHAHI/bogra/shajahanpur/shajahanpur.pdf,RAJSHAHI,bogra,shajahanpur,general,base,74992,D_WGS_1984,0.31,242,,74,279,21.0,473.0,,2.0,554.0,,4.0,,137.0,1.9
+RAJSHAHI/bogra/shajahanpur/shajahanpur_road.pdf,RAJSHAHI,bogra,shajahanpur,road,road-ids only,74992,D_WGS_1984,0.31,242,,361,279,21.0,473.0,,2.0,,,4.0,,,
+RAJSHAHI/bogra/sherpur/sherpur.pdf,RAJSHAHI,bogra,sherpur,general,base,99989,D_WGS_1984,0.37,265,,94,413,,495.0,,1.0,801.0,,23.0,,123.0,2.5
+RAJSHAHI/bogra/sherpur/sherpur_road.pdf,RAJSHAHI,bogra,sherpur,road,road-ids only,99989,D_WGS_1984,0.37,265,,317,413,,495.0,,1.0,,,23.0,,,
+RAJSHAHI/bogra/shibganj/shibganj.pdf,RAJSHAHI,bogra,shibganj,general,base,99968,D_WGS_1984,0.46,371,,63,274,24.0,476.0,,,1108.0,,,,142.0,1.9
+RAJSHAHI/bogra/shibganj/shibganj_road.pdf,RAJSHAHI,bogra,shibganj,road,road-ids only,99968,D_WGS_1984,0.46,371,,377,274,24.0,476.0,,,,,,,,
+RAJSHAHI/bogra/sonatala/sonatala.pdf,RAJSHAHI,bogra,sonatala,general,base,74992,D_WGS_1984,0.39,199,1.0,63,226,,393.0,,2.0,436.0,,4.0,1.0,263.0,2.2
+RAJSHAHI/bogra/sonatala/sonatala_road.pdf,RAJSHAHI,bogra,sonatala,road,road-ids only,74992,D_WGS_1984,0.39,199,1.0,307,226,,393.0,,2.0,,,4.0,1.0,,
+RAJSHAHI/c. nawabganj/bholahat/bholahat.pdf,RAJSHAHI,c. nawabganj,bholahat,general,base,75008,D_WGS_1984,0.3,87,,40,105,7.0,200.0,,5.0,88.0,,11.0,,160.0,2.0
+RAJSHAHI/c. nawabganj/bholahat/bholahat_road.pdf,RAJSHAHI,c. nawabganj,bholahat,road,road-ids only,59998,D_WGS_1984,0.39,87,,169,114,7.0,301.0,,4.0,,,11.0,,,
+RAJSHAHI/c. nawabganj/gomostapur/gomostapur.pdf,RAJSHAHI,c. nawabganj,gomostapur,general,base,125018,D_WGS_1984,0.41,217,,67,267,37.0,334.0,,3.0,393.0,,,11.0,199.0,2.3
+RAJSHAHI/c. nawabganj/gomostapur/gomostapur_road.pdf,RAJSHAHI,c. nawabganj,gomostapur,road,road-ids only,125018,D_WGS_1984,0.41,217,,234,267,37.0,334.0,,3.0,,,,11.0,,
+RAJSHAHI/c. nawabganj/nachol/nachol.pdf,RAJSHAHI,c. nawabganj,nachol,general,base,100015,D_WGS_1984,0.47,254,,46,191,68.0,247.0,,1.0,407.0,,3.0,22.0,133.0,2.9
+RAJSHAHI/c. nawabganj/nachol/nachol_road.pdf,RAJSHAHI,c. nawabganj,nachol,road,road-ids only,100015,D_WGS_1984,0.47,254,,225,191,68.0,247.0,,1.0,,,3.0,22.0,,
+RAJSHAHI/c. nawabganj/nawabganj-s/nawabganj-s.pdf,RAJSHAHI,c. nawabganj,nawabganj-s,general,base,150021,D_WGS_1984,0.23,246,,81,376,7.0,478.0,,3.0,366.0,,1.0,7.0,85.0,1.7
+RAJSHAHI/c. nawabganj/nawabganj-s/nawabganj-s_road.pdf,RAJSHAHI,c. nawabganj,nawabganj-s,road,road-ids only,150021,D_WGS_1984,0.23,246,,241,376,7.0,478.0,,3.0,,,1.0,7.0,,
+RAJSHAHI/c. nawabganj/shibganj/shibganj.pdf,RAJSHAHI,c. nawabganj,shibganj,general,base,150042,D_WGS_1984,0.36,266,,97,448,,1007.0,,14.0,576.0,,,,105.0,1.7
+RAJSHAHI/c. nawabganj/shibganj/shibganj_road.pdf,RAJSHAHI,c. nawabganj,shibganj,road,road-ids only,150042,D_WGS_1984,0.36,266,,384,448,,1007.0,,14.0,,,,,,
+RAJSHAHI/joypurhat/akkelpur/akkelpur.pdf,RAJSHAHI,joypurhat,akkelpur,general,base,74985,D_WGS_1984,0.31,177,15.0,49,147,11.0,307.0,,1.0,449.0,,4.0,16.0,120.0,1.7
+RAJSHAHI/joypurhat/akkelpur/akkelpur_road.pdf,RAJSHAHI,joypurhat,akkelpur,road,road-ids only,74985,D_WGS_1984,0.31,177,15.0,188,147,11.0,307.0,,1.0,,,4.0,16.0,,
+RAJSHAHI/joypurhat/joypurhat-s/joypurhat-s.pdf,RAJSHAHI,joypurhat,joypurhat-s,general,base,99989,D_WGS_1984,0.47,288,7.0,73,336,30.0,287.0,,,929.0,,8.0,9.0,146.0,1.9
+RAJSHAHI/joypurhat/joypurhat-s/joypurhat-s_road.pdf,RAJSHAHI,joypurhat,joypurhat-s,road,road-ids only,99989,D_WGS_1984,0.47,288,7.0,239,336,30.0,287.0,,,,,8.0,9.0,,
+RAJSHAHI/joypurhat/kalai/kalai.pdf,RAJSHAHI,joypurhat,kalai,general,base,74984,D_WGS_1984,0.3,123,2.0,47,163,39.0,262.0,,,323.0,,,,117.0,1.6
+RAJSHAHI/joypurhat/kalai/kalai_road.pdf,RAJSHAHI,joypurhat,kalai,road,road-ids only,74984,D_WGS_1984,0.3,123,2.0,190,163,39.0,262.0,,,,,,,,
+RAJSHAHI/joypurhat/khetlal/khetlal.pdf,RAJSHAHI,joypurhat,khetlal,general,base,99989,D_WGS_1984,0.24,162,,42,151,14.0,296.0,,1.0,332.0,,,,107.0,1.7
+RAJSHAHI/joypurhat/khetlal/khetlal_road.pdf,RAJSHAHI,joypurhat,khetlal,road,road-ids only,99989,D_WGS_1984,0.24,162,,192,151,14.0,296.0,,1.0,,,,,,
+RAJSHAHI/joypurhat/panchbibi/panchbibi.pdf,RAJSHAHI,joypurhat,panchbibi,general,base,99989,D_WGS_1984,0.19,296,,56,214,11.0,256.0,,5.0,877.0,,,,187.0,2.0
+RAJSHAHI/joypurhat/panchbibi/panchbibi_road.pdf,RAJSHAHI,joypurhat,panchbibi,road,road-ids only,99989,D_WGS_1984,0.19,296,,209,214,11.0,256.0,,5.0,,,,,,
+RAJSHAHI/naogaon/atrai/atrai.pdf,RAJSHAHI,naogaon,atrai,general,base,99929,D_WGS_1984,0.23,155,7.0,64,217,36.0,213.0,,4.0,385.0,,,6.0,186.0,2.3
+RAJSHAHI/naogaon/atrai/atrai_road.pdf,RAJSHAHI,naogaon,atrai,road,road-ids only,99960,D_WGS_1984,0.53,155,7.0,178,216,36.0,214.0,,5.0,,,,6.0,,
+RAJSHAHI/naogaon/badalgachi/badalgachi.pdf,RAJSHAHI,naogaon,badalgachi,general,base,100023,D_WGS_1984,0.28,319,,69,225,19.0,347.0,,1.0,910.0,,4.0,,185.0,1.8
+RAJSHAHI/naogaon/badalgachi/badalgachi_road.pdf,RAJSHAHI,naogaon,badalgachi,road,road-ids only,100023,D_WGS_1984,0.28,319,,242,225,19.0,347.0,,1.0,,,4.0,,,
+RAJSHAHI/naogaon/dhamoirhat/dhamoirhat.pdf,RAJSHAHI,naogaon,dhamoirhat,general,base,100023,D_WGS_1984,0.32,169,7.0,75,310,,307.0,no vector settlements (rasterised),,,7.0,,,166.0,2.7
+RAJSHAHI/naogaon/dhamoirhat/dhamoirhat_road.pdf,RAJSHAHI,naogaon,dhamoirhat,road,road-ids only,100023,D_WGS_1984,0.32,169,7.0,250,310,,307.0,,,,7.0,,,,
+RAJSHAHI/naogaon/manda/manda.pdf,RAJSHAHI,naogaon,manda,general,base,124954,D_WGS_1984,0.38,299,19.0,88,435,21.0,363.0,,6.0,1409.0,,86.0,,215.0,2.6
+RAJSHAHI/naogaon/manda/manda_road.pdf,RAJSHAHI,naogaon,manda,road,road-ids only,124954,D_WGS_1984,0.38,299,19.0,288,435,21.0,363.0,,6.0,,,86.0,,,
+RAJSHAHI/naogaon/mohadevpur/mohadevpur.pdf,RAJSHAHI,naogaon,mohadevpur,general,base,99962,D_WGS_1984,0.37,241,10.0,66,236,65.0,420.0,,2.0,1123.0,5.0,18.0,,260.0,1.5
+RAJSHAHI/naogaon/mohadevpur/mohadevpur_road.pdf,RAJSHAHI,naogaon,mohadevpur,road,road-ids only,99962,D_WGS_1984,0.37,241,10.0,308,236,65.0,420.0,,2.0,,5.0,18.0,,,
+RAJSHAHI/naogaon/naogaon-s/naogaon-s.pdf,RAJSHAHI,naogaon,naogaon-s,general,base,99960,D_WGS_1984,0.25,251,6.0,72,311,15.0,296.0,,1.0,941.0,,15.0,,212.0,0.9
+RAJSHAHI/naogaon/naogaon-s/naogaon-s_road.pdf,RAJSHAHI,naogaon,naogaon-s,road,road-ids only,99960,D_WGS_1984,0.25,251,6.0,247,311,15.0,296.0,,1.0,,,15.0,,,
+RAJSHAHI/naogaon/niamatpur/niamatpur.pdf,RAJSHAHI,naogaon,niamatpur,general,base,149943,D_WGS_1984,0.49,271,,59,298,80.0,274.0,no vector settlements (rasterised),3.0,,,4.0,,337.0,2.9
+RAJSHAHI/naogaon/niamatpur/niamatpur_road.pdf,RAJSHAHI,naogaon,niamatpur,road,road-ids only,149943,D_WGS_1984,0.49,271,,224,298,80.0,274.0,,3.0,,,4.0,,,
+RAJSHAHI/naogaon/patnitala/patnitala.pdf,RAJSHAHI,naogaon,patnitala,general,base,124952,D_WGS_1984,0.4,233,4.0,74,274,31.0,307.0,,1.0,924.0,,4.0,,240.0,2.3
+RAJSHAHI/naogaon/patnitala/patnitala_road.pdf,RAJSHAHI,naogaon,patnitala,road,road-ids only,124952,D_WGS_1984,0.4,233,4.0,252,274,31.0,307.0,,1.0,,,4.0,,,
+RAJSHAHI/naogaon/porsha/porsha.pdf,RAJSHAHI,naogaon,porsha,general,base,99962,D_WGS_1984,0.26,146,,45,145,45.0,235.0,,2.0,402.0,,4.0,,275.0,2.5
+RAJSHAHI/naogaon/porsha/porsha_road.pdf,RAJSHAHI,naogaon,porsha,road,road-ids only,99962,D_WGS_1984,0.26,146,,185,145,45.0,235.0,,2.0,,,4.0,,,
+RAJSHAHI/naogaon/raninagar/raninagar.pdf,RAJSHAHI,naogaon,raninagar,general,base,99962,D_WGS_1984,0.36,185,2.0,91,195,27.0,261.0,,4.0,435.0,,3.0,3.0,184.0,1.6
+RAJSHAHI/naogaon/raninagar/raninagar_road.pdf,RAJSHAHI,naogaon,raninagar,road,road-ids only,99962,D_WGS_1984,0.36,185,2.0,241,195,27.0,261.0,,4.0,,,3.0,3.0,,
+RAJSHAHI/natore/Naldanga/Naldanga.pdf,RAJSHAHI,natore,Naldanga,general,base,75021,D_WGS_1984,0.39,115,4.0,38,143,44.0,260.0,,,322.0,,3.0,3.0,193.0,2.0
+RAJSHAHI/natore/Naldanga/Naldanga_road.pdf,RAJSHAHI,natore,Naldanga,road,road-ids only,75021,D_WGS_1984,0.39,115,4.0,182,143,44.0,260.0,,,,,3.0,3.0,,
+RAJSHAHI/natore/bagatipara/bagatipara.pdf,RAJSHAHI,natore,bagatipara,general,base,74971,D_WGS_1984,0.4,99,,55,169,7.0,524.0,,1.0,622.0,,2.0,11.0,97.0,2.1
+RAJSHAHI/natore/bagatipara/bagatipara_road.pdf,RAJSHAHI,natore,bagatipara,road,road-ids only,74971,D_WGS_1984,0.4,99,,318,169,7.0,524.0,,1.0,,,2.0,11.0,,
+RAJSHAHI/natore/gurudaspur/gurudaspur.pdf,RAJSHAHI,natore,gurudaspur,general,base,99989,D_WGS_1984,0.17,117,1.0,67,188,26.0,241.0,,2.0,611.0,,,,104.0,2.8
+RAJSHAHI/natore/gurudaspur/gurudaspur_road.pdf,RAJSHAHI,natore,gurudaspur,road,road-ids only,99989,D_WGS_1984,0.17,117,1.0,231,188,26.0,241.0,,2.0,,,,,,
+RAJSHAHI/natore/lalpur/lalpur.pdf,RAJSHAHI,natore,lalpur,general,base,99989,D_WGS_1984,0.38,210,,70,271,,683.0,,5.0,949.0,,19.0,19.0,101.0,2.9
+RAJSHAHI/natore/lalpur/lalpur_road.pdf,RAJSHAHI,natore,lalpur,road,road-ids only,99989,D_WGS_1984,0.38,210,,411,271,,683.0,,5.0,,,19.0,19.0,,
+RAJSHAHI/natore/natore-s/natore-s.pdf,RAJSHAHI,natore,natore-s,general,base,100014,D_WGS_1984,0.49,174,,51,233,47.0,593.0,,3.0,655.0,,4.0,3.0,86.0,2.1
+RAJSHAHI/natore/natore-s/natore-s_road.pdf,RAJSHAHI,natore,natore-s,road,road-ids only,100014,D_WGS_1984,0.49,174,,325,233,47.0,593.0,,3.0,,,4.0,3.0,,
+RAJSHAHI/natore/singra/singra.pdf,RAJSHAHI,natore,singra,general,base,149982,D_WGS_1984,0.52,344,9.0,61,342,25.0,495.0,,8.0,1008.0,,,,121.0,2.5
+RAJSHAHI/natore/singra/singra_road.pdf,RAJSHAHI,natore,singra,road,road-ids only,149982,D_WGS_1984,0.52,344,9.0,299,342,25.0,495.0,,8.0,,,,,,
+RAJSHAHI/pabna/atghoria/atghoria.pdf,RAJSHAHI,pabna,atghoria,general,base,100015,D_Everest_Bangladesh,0.39,128,5.0,54,125,15.0,389.0,,8.0,652.0,,18.0,4.0,97.0,2.4
+RAJSHAHI/pabna/atghoria/atghoria_road.pdf,RAJSHAHI,pabna,atghoria,road,road-ids only,100015,D_Everest_Bangladesh,0.39,128,5.0,265,125,15.0,389.0,,8.0,,,18.0,4.0,,
+RAJSHAHI/pabna/bera/bera.pdf,RAJSHAHI,pabna,bera,general,base,125042,D_Everest_Bangladesh,0.36,228,2.0,66,213,,372.0,,17.0,474.0,16.0,2.0,,186.0,2.0
+RAJSHAHI/pabna/bera/bera_road.pdf,RAJSHAHI,pabna,bera,road,road-ids only,125042,D_Everest_Bangladesh,0.36,228,2.0,181,213,,372.0,,17.0,,16.0,2.0,,,
+RAJSHAHI/pabna/bhangura/bhangura.pdf,RAJSHAHI,pabna,bhangura,general,base,100034,D_Everest_Bangladesh,0.25,134,3.0,37,169,31.0,227.0,,3.0,396.0,,13.0,1.0,120.0,1.5
+RAJSHAHI/pabna/bhangura/bhangura_road.pdf,RAJSHAHI,pabna,bhangura,road,road-ids only,100034,D_Everest_Bangladesh,0.25,134,3.0,178,169,31.0,227.0,,3.0,,,13.0,1.0,,
+RAJSHAHI/pabna/chatmohar/chatmohar.pdf,RAJSHAHI,pabna,chatmohar,general,base,100031,D_Everest_Bangladesh,0.2,230,4.0,68,276,56.0,504.0,,5.0,755.0,,16.0,1.0,106.0,1.7
+RAJSHAHI/pabna/chatmohar/chatmohar_road.pdf,RAJSHAHI,pabna,chatmohar,road,road-ids only,100031,D_Everest_Bangladesh,0.2,230,4.0,325,276,56.0,504.0,,5.0,,,16.0,1.0,,
+RAJSHAHI/pabna/faridpur/faridpur.pdf,RAJSHAHI,pabna,faridpur,general,base,75010,D_Everest_Bangladesh,0.2,124,11.0,72,177,25.0,185.0,,2.0,275.0,,38.0,,126.0,2.0
+RAJSHAHI/pabna/faridpur/faridpur_road.pdf,RAJSHAHI,pabna,faridpur,road,road-ids only,75010,D_Everest_Bangladesh,0.2,124,11.0,174,177,25.0,185.0,,2.0,,,38.0,,,
+RAJSHAHI/pabna/ishwardi/ishwardi.pdf,RAJSHAHI,pabna,ishwardi,general,base,125034,D_Everest_Bangladesh,0.25,168,8.0,69,225,13.0,690.0,,21.0,735.0,,12.0,11.0,77.0,3.0
+RAJSHAHI/pabna/ishwardi/ishwardi_road.pdf,RAJSHAHI,pabna,ishwardi,road,road-ids only,125034,D_Everest_Bangladesh,0.25,168,8.0,274,225,13.0,690.0,,21.0,,,12.0,11.0,,
+RAJSHAHI/pabna/pabna-s/pabna-s.pdf,RAJSHAHI,pabna,pabna-s,general,base,125018,D_Everest_Bangladesh,0.19,298,13.0,88,331,,1014.0,,9.0,1257.0,8.0,26.0,,75.0,2.6
+RAJSHAHI/pabna/pabna-s/pabna-s_road.pdf,RAJSHAHI,pabna,pabna-s,road,road-ids only,125018,D_Everest_Bangladesh,0.19,298,13.0,424,331,,1014.0,,9.0,,8.0,26.0,,,
+RAJSHAHI/pabna/santhia/santhia.pdf,RAJSHAHI,pabna,santhia,general,base,100026,D_Everest_Bangladesh,0.41,205,,75,302,9.0,720.0,,7.0,925.0,,27.0,,122.0,2.1
+RAJSHAHI/pabna/santhia/santhia_road.pdf,RAJSHAHI,pabna,santhia,road,road-ids only,100026,D_Everest_Bangladesh,0.41,205,,442,302,9.0,720.0,,7.0,,,27.0,,,
+RAJSHAHI/pabna/sujanagar/sujanagar.pdf,RAJSHAHI,pabna,sujanagar,general,base,100015,D_Everest_Bangladesh,0.33,221,32.0,79,304,77.0,503.0,,5.0,764.0,10.0,,,178.0,1.9
+RAJSHAHI/pabna/sujanagar/sujanagar_road.pdf,RAJSHAHI,pabna,sujanagar,road,road-ids only,100015,D_Everest_Bangladesh,0.33,221,32.0,312,304,77.0,503.0,,5.0,,10.0,,,,
+RAJSHAHI/serajganj/belkuchi/belkuchi.pdf,RAJSHAHI,serajganj,belkuchi,general,base,100014,D_Everest_Bangladesh,0.29,158,8.0,69,261,,328.0,,1.0,349.0,18.0,9.0,,210.0,2.8
+RAJSHAHI/serajganj/belkuchi/belkuchi_road.pdf,RAJSHAHI,serajganj,belkuchi,road,road-ids only,100014,D_Everest_Bangladesh,0.29,158,8.0,224,261,,328.0,,1.0,,18.0,9.0,,,
+RAJSHAHI/serajganj/chowhali/chowhali.pdf,RAJSHAHI,serajganj,chowhali,general,base,125042,D_Everest_Bangladesh,0.48,202,,76,190,,76.0,,,224.0,,,,135.0,1.6
+RAJSHAHI/serajganj/chowhali/chowhali_road.pdf,RAJSHAHI,serajganj,chowhali,road,road-ids only,125042,D_Everest_Bangladesh,0.48,202,,113,190,,76.0,,,,,,,,
+RAJSHAHI/serajganj/kazipur/kazipur.pdf,RAJSHAHI,serajganj,kazipur,general,base,125019,D_Everest_Bangladesh,0.34,219,2.0,76,354,9.0,563.0,,10.0,558.0,20.0,3.0,,157.0,2.2
+RAJSHAHI/serajganj/kazipur/kazipur_road.pdf,RAJSHAHI,serajganj,kazipur,road,road-ids only,125019,D_Everest_Bangladesh,0.34,219,2.0,279,354,9.0,563.0,,10.0,,20.0,3.0,,,
+RAJSHAHI/serajganj/raiganj/raiganj.pdf,RAJSHAHI,serajganj,raiganj,general,base,100014,D_Everest_Bangladesh,0.51,240,,50,323,,441.0,,11.0,866.0,10.0,12.0,,96.0,3.2
+RAJSHAHI/serajganj/raiganj/raiganj_road.pdf,RAJSHAHI,serajganj,raiganj,road,road-ids only,100014,D_Everest_Bangladesh,0.51,240,,328,323,,441.0,,11.0,,10.0,12.0,,,
+RAJSHAHI/serajganj/serajganj-s/serajganj-s.pdf,RAJSHAHI,serajganj,serajganj-s,general,base,125046,D_Everest_Bangladesh,0.12,269,15.0,112,342,,565.0,,10.0,624.0,,,,116.0,2.2
+RAJSHAHI/serajganj/serajganj-s/serajganj-s_road.pdf,RAJSHAHI,serajganj,serajganj-s,road,road-ids only,125046,D_Everest_Bangladesh,0.12,269,15.0,296,342,,565.0,,10.0,,,,,,
+RAJSHAHI/serajganj/ullapara/ullapara.pdf,RAJSHAHI,serajganj,ullapara,general,base,125018,D_Everest_Bangladesh,0.21,266,,99,472,13.0,568.0,,4.0,989.0,1.0,16.0,,81.0,3.5
+RAJSHAHI/serajganj/ullapara/ullapara_road.pdf,RAJSHAHI,serajganj,ullapara,road,road-ids only,125018,D_Everest_Bangladesh,0.21,266,,403,472,13.0,568.0,,4.0,,1.0,16.0,,,
+RANGPUR/dinajpur/birampur/birampur.pdf,RANGPUR,dinajpur,birampur,general,base,100007,D_WGS_1984,0.19,224,,45,203,,251.0,no vector settlements (rasterised),,,,6.0,9.0,178.0,1.9
+RANGPUR/dinajpur/birampur/birampur_road.pdf,RANGPUR,dinajpur,birampur,road,road-ids only,100007,D_WGS_1984,0.19,224,,211,203,,251.0,,,,,6.0,9.0,,
+RANGPUR/dinajpur/birganj/birganj.pdf,RANGPUR,dinajpur,birganj,general,base,100014,D_WGS_1984,0.28,253,,101,438,10.0,358.0,no vector settlements (rasterised),,,,,,113.0,2.2
+RANGPUR/dinajpur/birganj/birganj_road.pdf,RANGPUR,dinajpur,birganj,road,road-ids only,100014,D_WGS_1984,0.28,253,,356,438,10.0,358.0,,,,,,,,
+RANGPUR/dinajpur/birol/birol.pdf,RANGPUR,dinajpur,birol,general,base,100017,D_WGS_1984,0.24,260,2.0,90,426,,471.0,no vector settlements (rasterised),,,,,26.0,124.0,2.4
+RANGPUR/dinajpur/birol/birol_road.pdf,RANGPUR,dinajpur,birol,road,road-ids only,100017,D_WGS_1984,0.24,260,2.0,392,426,,471.0,,,,,,26.0,,
+RANGPUR/dinajpur/bochaganj/bochaganj.pdf,RANGPUR,dinajpur,bochaganj,general,base,100015,D_WGS_1984,0.46,189,,58,255,21.0,321.0,,2.0,569.0,,3.0,13.0,99.0,2.4
+RANGPUR/dinajpur/bochaganj/bochaganj_road.pdf,RANGPUR,dinajpur,bochaganj,road,road-ids only,100015,D_WGS_1984,0.46,189,,276,255,21.0,321.0,,2.0,,,3.0,13.0,,
+RANGPUR/dinajpur/chirirbandar/chirirbandar.pdf,RANGPUR,dinajpur,chirirbandar,general,base,125048,D_WGS_1984,0.48,230,10.0,104,418,12.0,336.0,,2.0,1391.0,,,2.0,174.0,2.6
+RANGPUR/dinajpur/chirirbandar/chirirbandar_road.pdf,RANGPUR,dinajpur,chirirbandar,road,road-ids only,125048,D_WGS_1984,0.48,230,10.0,309,418,12.0,336.0,,2.0,,,,2.0,,
+RANGPUR/dinajpur/dinajpur-s/dinajpur-s.pdf,RANGPUR,dinajpur,dinajpur-s,general,base,125018,D_WGS_1984,0.49,267,,88,384,32.0,665.0,,,1335.0,,,5.0,127.0,2.8
+RANGPUR/dinajpur/dinajpur-s/dinajpur-s_road.pdf,RANGPUR,dinajpur,dinajpur-s,road,road-ids only,125018,D_WGS_1984,0.49,267,,384,384,32.0,665.0,,,,,,5.0,,
+RANGPUR/dinajpur/fulbari/fulbari.pdf,RANGPUR,dinajpur,fulbari,general,base,100006,D_WGS_1984,0.38,223,,66,203,,242.0,,3.0,643.0,,7.0,6.0,205.0,1.9
+RANGPUR/dinajpur/fulbari/fulbari_road.pdf,RANGPUR,dinajpur,fulbari,road,road-ids only,100006,D_WGS_1984,0.38,223,,196,203,,242.0,,3.0,,,7.0,6.0,,
+RANGPUR/dinajpur/ghoraghat/ghoraghat.pdf,RANGPUR,dinajpur,ghoraghat,general,base,75019,D_WGS_1984,0.37,160,,50,118,,234.0,,11.0,608.0,19.0,4.0,,141.0,1.7
+RANGPUR/dinajpur/ghoraghat/ghoraghat_road.pdf,RANGPUR,dinajpur,ghoraghat,road,road-ids only,75019,D_WGS_1984,0.37,160,,200,118,,234.0,,11.0,,19.0,4.0,,,
+RANGPUR/dinajpur/hakimpur/hakimpur.pdf,RANGPUR,dinajpur,hakimpur,general,base,75019,D_WGS_1984,0.36,96,,39,151,17.0,114.0,,,270.0,,,5.0,107.0,1.5
+RANGPUR/dinajpur/hakimpur/hakimpur_road.pdf,RANGPUR,dinajpur,hakimpur,road,road-ids only,75019,D_WGS_1984,0.36,96,,97,151,17.0,114.0,,,,,,5.0,,
+RANGPUR/dinajpur/kaharol/kaharol.pdf,RANGPUR,dinajpur,kaharol,general,base,75017,D_WGS_1984,0.2,187,3.0,83,220,15.0,265.0,,11.0,659.0,21.0,2.0,,198.0,1.8
+RANGPUR/dinajpur/kaharol/kaharol_road.pdf,RANGPUR,dinajpur,kaharol,road,road-ids only,75017,D_WGS_1984,0.2,187,3.0,304,220,15.0,265.0,,11.0,,21.0,2.0,,,
+RANGPUR/dinajpur/khanshama/khanshama.pdf,RANGPUR,dinajpur,khanshama,general,base,100013,D_WGS_1984,0.29,132,,67,299,10.0,279.0,,4.0,732.0,19.0,2.0,,144.0,2.2
+RANGPUR/dinajpur/khanshama/khanshama_road.pdf,RANGPUR,dinajpur,khanshama,road,road-ids only,100013,D_WGS_1984,0.29,132,,241,299,10.0,279.0,,4.0,,19.0,2.0,,,
+RANGPUR/dinajpur/nawabganj/nawabganj.pdf,RANGPUR,dinajpur,nawabganj,general,base,99970,D_WGS_1984,0.11,285,,62,250,,393.0,no vector settlements (rasterised),,,,,,150.0,1.9
+RANGPUR/dinajpur/nawabganj/nawabganj_road.pdf,RANGPUR,dinajpur,nawabganj,road,road-ids only,99970,D_WGS_1984,0.11,285,,311,250,,393.0,,,,,,,,
+RANGPUR/dinajpur/parbatipur/parbatipur.pdf,RANGPUR,dinajpur,parbatipur,general,base,124984,D_WGS_1984,0.31,263,,99,459,,363.0,,5.0,1141.0,,25.0,38.0,146.0,2.4
+RANGPUR/dinajpur/parbatipur/parbatipur_road.pdf,RANGPUR,dinajpur,parbatipur,road,road-ids only,124984,D_WGS_1984,0.31,263,,305,459,,363.0,,5.0,,,25.0,38.0,,
+RANGPUR/gaibandha/fulchari/fulchari.pdf,RANGPUR,gaibandha,fulchari,general,base,125029,D_WGS_1984,0.44,279,5.0,49,199,,209.0,,25.0,586.0,,,1.0,94.0,2.8
+RANGPUR/gaibandha/fulchari/fulchari_road.pdf,RANGPUR,gaibandha,fulchari,road,road-ids only,125029,D_WGS_1984,0.44,279,5.0,174,199,,209.0,,25.0,,,,1.0,,
+RANGPUR/gaibandha/gaibandha-s/gaibandha-s.pdf,RANGPUR,gaibandha,gaibandha-s,general,base,125020,D_WGS_1984,0.18,490,,100,495,,234.0,,5.0,1585.0,18.0,14.0,17.0,98.0,2.4
+RANGPUR/gaibandha/gaibandha-s/gaibandha-s_road.pdf,RANGPUR,gaibandha,gaibandha-s,road,road-ids only,125020,D_WGS_1984,0.18,490,,260,495,,234.0,,5.0,,18.0,14.0,17.0,,
+RANGPUR/gaibandha/gobindaganj/gobindaganj.pdf,RANGPUR,gaibandha,gobindaganj,general,base,125019,D_WGS_1984,0.31,611,7.0,77,673,,777.0,,2.0,2320.0,,3.0,6.0,79.0,2.4
+RANGPUR/gaibandha/gobindaganj/gobindaganj_road.pdf,RANGPUR,gaibandha,gobindaganj,road,road-ids only,125019,D_WGS_1984,0.31,611,7.0,531,673,,777.0,,2.0,,,3.0,6.0,,
+RANGPUR/gaibandha/palashbari/palashbari.pdf,RANGPUR,gaibandha,palashbari,general,base,99997,D_WGS_1984,0.25,438,2.0,69,441,3.0,319.0,,1.0,1127.0,,5.0,,87.0,2.3
+RANGPUR/gaibandha/palashbari/palashbari_road.pdf,RANGPUR,gaibandha,palashbari,road,road-ids only,99997,D_WGS_1984,0.25,438,2.0,295,441,3.0,319.0,,1.0,,,5.0,,,
+RANGPUR/gaibandha/sadullapur/sadullapur.pdf,RANGPUR,gaibandha,sadullapur,general,base,100034,D_WGS_1984,0.35,430,,57,397,7.0,243.0,,2.0,1268.0,,39.0,7.0,96.0,2.4
+RANGPUR/gaibandha/sadullapur/sadullapur_road.pdf,RANGPUR,gaibandha,sadullapur,road,road-ids only,100034,D_WGS_1984,0.35,430,,218,397,7.0,243.0,,2.0,,,39.0,7.0,,
+RANGPUR/gaibandha/saghata/saghata.pdf,RANGPUR,gaibandha,saghata,general,base,100034,D_WGS_1984,0.36,360,8.0,61,377,7.0,397.0,,5.0,1095.0,25.0,5.0,33.0,82.0,2.1
+RANGPUR/gaibandha/saghata/saghata_road.pdf,RANGPUR,gaibandha,saghata,road,road-ids only,100034,D_WGS_1984,0.36,360,8.0,322,377,7.0,397.0,,5.0,,25.0,5.0,33.0,,
+RANGPUR/gaibandha/sundarganj/sundarganj.pdf,RANGPUR,gaibandha,sundarganj,general,base,125019,D_WGS_1984,0.17,400,7.0,99,500,,301.0,,5.0,1644.0,55.0,,8.0,90.0,2.1
+RANGPUR/gaibandha/sundarganj/sundarganj_road.pdf,RANGPUR,gaibandha,sundarganj,road,road-ids only,125019,D_WGS_1984,0.17,400,7.0,287,500,,301.0,,5.0,,55.0,,8.0,,
+RANGPUR/kurigram/bhurungamari/bhurungamari.pdf,RANGPUR,kurigram,bhurungamari,general,base,100014,D_WGS_1984,0.29,247,,58,158,,207.0,,2.0,1147.0,12.0,13.0,,94.0,2.2
+RANGPUR/kurigram/bhurungamari/bhurungamari_road.pdf,RANGPUR,kurigram,bhurungamari,road,road-ids only,100014,D_WGS_1984,0.29,247,,176,158,,207.0,,2.0,,12.0,13.0,,,
+RANGPUR/kurigram/chilmari/chilmari.pdf,RANGPUR,kurigram,chilmari,general,base,100035,D_WGS_1984,0.38,187,27.0,53,107,,150.0,,2.0,301.0,36.0,27.0,2.0,165.0,2.0
+RANGPUR/kurigram/chilmari/chilmari_road.pdf,RANGPUR,kurigram,chilmari,road,road-ids only,100035,D_WGS_1984,0.38,187,27.0,147,107,,150.0,,2.0,,36.0,27.0,2.0,,
+RANGPUR/kurigram/fulbari/fulbari.pdf,RANGPUR,kurigram,fulbari,general,base,100014,D_WGS_1984,0.5,242,2.0,63,198,,230.0,,3.0,727.0,6.0,16.0,,132.0,1.3
+RANGPUR/kurigram/fulbari/fulbari_road.pdf,RANGPUR,kurigram,fulbari,road,road-ids only,100014,D_WGS_1984,0.5,242,2.0,210,199,,230.0,,3.0,,6.0,16.0,,,
+RANGPUR/kurigram/kurigram-s/kurigram-s.pdf,RANGPUR,kurigram,kurigram-s,general,base,100014,D_WGS_1984,0.31,353,21.0,82,205,55.0,283.0,,2.0,762.0,,40.0,13.0,188.0,1.9
+RANGPUR/kurigram/kurigram-s/kurigram-s_road.pdf,RANGPUR,kurigram,kurigram-s,road,road-ids only,100014,D_WGS_1984,0.31,353,21.0,233,205,55.0,283.0,,2.0,,,40.0,13.0,,
+RANGPUR/kurigram/nageswari/nageswari.pdf,RANGPUR,kurigram,nageswari,general,base,125017,D_WGS_1984,0.2,402,15.0,100,344,,219.0,,1.0,1409.0,7.0,13.0,,128.0,2.2
+RANGPUR/kurigram/nageswari/nageswari_road.pdf,RANGPUR,kurigram,nageswari,road,road-ids only,125017,D_WGS_1984,0.2,402,15.0,236,344,,219.0,,1.0,,7.0,13.0,,,
+RANGPUR/kurigram/rajarhat/rajarhat.pdf,RANGPUR,kurigram,rajarhat,general,base,100015,D_WGS_1984,0.38,259,14.0,95,236,24.0,267.0,,2.0,322.0,4.0,15.0,15.0,176.0,0.8
+RANGPUR/kurigram/rajarhat/rajarhat_road.pdf,RANGPUR,kurigram,rajarhat,road,road-ids only,100015,D_WGS_1984,0.38,259,14.0,237,236,24.0,267.0,,2.0,,4.0,15.0,15.0,,
+RANGPUR/kurigram/rajibpur/rajibpur.pdf,RANGPUR,kurigram,rajibpur,general,base,75011,D_WGS_1984,0.17,167,,51,78,8.0,105.0,,2.0,183.0,7.0,6.0,,188.0,2.0
+RANGPUR/kurigram/rajibpur/rajibpur_road.pdf,RANGPUR,kurigram,rajibpur,road,road-ids only,75011,D_WGS_1984,0.17,167,,128,78,8.0,105.0,,2.0,,7.0,6.0,,,
+RANGPUR/kurigram/rowmari/rowmari.pdf,RANGPUR,kurigram,rowmari,general,base,100037,D_WGS_1984,0.34,135,11.0,44,191,23.0,201.0,,6.0,490.0,11.0,5.0,,217.0,2.3
+RANGPUR/kurigram/rowmari/rowmari_road.pdf,RANGPUR,kurigram,rowmari,road,road-ids only,100037,D_WGS_1984,0.34,135,11.0,193,191,23.0,201.0,,6.0,,11.0,5.0,,,
+RANGPUR/kurigram/ulipur/ulipur.pdf,RANGPUR,kurigram,ulipur,general,base,125017,D_WGS_1984,0.39,415,19.0,100,369,,274.0,,45.0,1396.0,40.0,36.0,,205.0,2.3
+RANGPUR/kurigram/ulipur/ulipur_road.pdf,RANGPUR,kurigram,ulipur,road,road-ids only,125017,D_WGS_1984,0.39,415,19.0,282,369,,274.0,,45.0,,40.0,36.0,,,
+RANGPUR/lalmonirhat/aditmari/aditmari.pdf,RANGPUR,lalmonirhat,aditmari,general,base,100014,D_Everest_Bangladesh,0.51,305,1.0,56,213,,248.0,,3.0,758.0,3.0,8.0,10.0,114.0,0.9
+RANGPUR/lalmonirhat/aditmari/aditmari_road.pdf,RANGPUR,lalmonirhat,aditmari,road,road-ids only,100014,D_Everest_Bangladesh,0.51,305,1.0,228,213,,248.0,,3.0,,3.0,8.0,10.0,,
+RANGPUR/lalmonirhat/hatibandha/hatibandha.pdf,RANGPUR,lalmonirhat,hatibandha,general,base,125015,D_Everest_Bangladesh,0.3,217,18.0,56,301,,374.0,,5.0,940.0,21.0,7.0,28.0,123.0,2.6
+RANGPUR/lalmonirhat/hatibandha/hatibandha_road.pdf,RANGPUR,lalmonirhat,hatibandha,road,road-ids only,125015,D_Everest_Bangladesh,0.3,217,18.0,230,301,,374.0,,5.0,,21.0,7.0,28.0,,
+RANGPUR/lalmonirhat/kaliganj/kaliganj.pdf,RANGPUR,lalmonirhat,kaliganj,general,base,100014,D_Everest_Bangladesh,0.23,234,12.0,54,330,5.0,258.0,,1.0,964.0,4.0,11.0,34.0,150.0,0.7
+RANGPUR/lalmonirhat/kaliganj/kaliganj_road.pdf,RANGPUR,lalmonirhat,kaliganj,road,road-ids only,100014,D_Everest_Bangladesh,0.23,234,12.0,223,330,5.0,258.0,,1.0,,4.0,11.0,34.0,,
+RANGPUR/lalmonirhat/lalmonirhat-s/lalmonirhat-s.pdf,RANGPUR,lalmonirhat,lalmonirhat-s,general,base,100014,D_Everest_Bangladesh,0.28,321,,72,253,,315.0,,14.0,1032.0,,27.0,23.0,135.0,1.5
+RANGPUR/lalmonirhat/lalmonirhat-s/lalmonirhat-s_road.pdf,RANGPUR,lalmonirhat,lalmonirhat-s,road,road-ids only,100014,D_Everest_Bangladesh,0.28,321,,267,253,,315.0,,14.0,,,27.0,23.0,,
+RANGPUR/lalmonirhat/patgram/patgram.pdf,RANGPUR,lalmonirhat,patgram,general,base,125019,D_Everest_Bangladesh,0.24,231,,45,234,5.0,315.0,,5.0,1334.0,8.0,3.0,19.0,144.0,3.2
+RANGPUR/lalmonirhat/patgram/patgram_road.pdf,RANGPUR,lalmonirhat,patgram,road,road-ids only,125019,D_Everest_Bangladesh,0.24,231,,264,234,5.0,315.0,,5.0,,8.0,3.0,19.0,,
+RANGPUR/nilphamari/dimla/dimla.pdf,RANGPUR,nilphamari,dimla,general,base,99962,D_Everest_Bangladesh,0.25,100,20.0,71,143,,286.0,no vector settlements (rasterised),,,,,,92.0,1.5
+RANGPUR/nilphamari/dimla/dimla_road.pdf,RANGPUR,nilphamari,dimla,road,road-ids only,99962,D_Everest_Bangladesh,0.25,100,20.0,276,143,,286.0,,,,,,,,
+RANGPUR/nilphamari/domar/domar.pdf,RANGPUR,nilphamari,domar,general,base,125019,D_Everest_Bangladesh,0.33,87,10.0,63,98,,192.0,no vector settlements (rasterised),,,,,15.0,83.0,3.2
+RANGPUR/nilphamari/domar/domar_road.pdf,RANGPUR,nilphamari,domar,road,road-ids only,125019,D_Everest_Bangladesh,0.33,87,10.0,196,98,,192.0,,,,,,15.0,,
+RANGPUR/nilphamari/jaldhaka/jaldhaka.pdf,RANGPUR,nilphamari,jaldhaka,general,base,99962,D_Everest_Bangladesh,0.39,129,15.0,76,121,64.0,250.0,,6.0,976.0,,33.0,,93.0,2.0
+RANGPUR/nilphamari/jaldhaka/jaldhaka_road.pdf,RANGPUR,nilphamari,jaldhaka,road,road-ids only,99962,D_Everest_Bangladesh,0.39,129,15.0,263,121,64.0,250.0,,6.0,,,33.0,,,
+RANGPUR/nilphamari/kishoreganj/kishoreganj.pdf,RANGPUR,nilphamari,kishoreganj,general,base,99962,D_Everest_Bangladesh,0.43,90,,75,129,12.0,265.0,,1.0,467.0,,13.0,,119.0,2.3
+RANGPUR/nilphamari/kishoreganj/kishoreganj_road.pdf,RANGPUR,nilphamari,kishoreganj,road,road-ids only,99962,D_Everest_Bangladesh,0.43,90,,247,129,12.0,265.0,,1.0,,,13.0,,,
+RANGPUR/nilphamari/nilphamari-s/nilphamari-s.pdf,RANGPUR,nilphamari,nilphamari-s,general,base,124953,D_Everest_Bangladesh,0.23,176,6.0,96,117,18.0,456.0,,1.0,1451.0,,16.0,26.0,112.0,2.4
+RANGPUR/nilphamari/nilphamari-s/nilphamari-s_road.pdf,RANGPUR,nilphamari,nilphamari-s,road,road-ids only,124953,D_Everest_Bangladesh,0.23,176,6.0,338,117,18.0,456.0,,1.0,,,16.0,26.0,,
+RANGPUR/nilphamari/sayedpur/sayedpur.pdf,RANGPUR,nilphamari,sayedpur,general,base,74971,D_Everest_Bangladesh,0.3,73,,50,93,,242.0,,2.0,284.0,,6.0,7.0,106.0,2.0
+RANGPUR/nilphamari/sayedpur/sayedpur_road.pdf,RANGPUR,nilphamari,sayedpur,road,road-ids only,74971,D_Everest_Bangladesh,0.3,73,,190,93,,242.0,,2.0,,,6.0,7.0,,
+RANGPUR/panchagarh/atwari/atwari.pdf,RANGPUR,panchagarh,atwari,general,base,100015,D_WGS_1984,0.25,125,18.0,61,260,12.0,345.0,,1.0,674.0,,,8.0,76.0,2.4
+RANGPUR/panchagarh/atwari/atwari_road.pdf,RANGPUR,panchagarh,atwari,road,road-ids only,100015,D_WGS_1984,0.25,125,18.0,309,260,12.0,345.0,,1.0,,,,8.0,,
+RANGPUR/panchagarh/boda/boda.pdf,RANGPUR,panchagarh,boda,general,base,125018,D_WGS_1984,0.29,259,6.0,85,337,24.0,451.0,,1.0,1816.0,,2.0,1.0,140.0,2.4
+RANGPUR/panchagarh/boda/boda_road.pdf,RANGPUR,panchagarh,boda,road,road-ids only,125018,D_WGS_1984,0.29,259,6.0,340,337,24.0,451.0,,1.0,,,2.0,1.0,,
+RANGPUR/panchagarh/debiganj/debiganj.pdf,RANGPUR,panchagarh,debiganj,general,base,125042,D_WGS_1984,0.37,209,1.0,72,281,,421.0,no vector settlements (rasterised),,,,,,132.0,1.8
+RANGPUR/panchagarh/debiganj/debiganj_road.pdf,RANGPUR,panchagarh,debiganj,road,road-ids only,125042,D_WGS_1984,0.37,209,1.0,316,281,,421.0,,,,,,,,
+RANGPUR/panchagarh/panchagarh-s/panchagarh-s.pdf,RANGPUR,panchagarh,panchagarh-s,general,base,125019,D_WGS_1984,0.41,190,,97,316,18.0,589.0,,12.0,1206.0,,,5.0,122.0,2.8
+RANGPUR/panchagarh/panchagarh-s/panchagarh-s_road.pdf,RANGPUR,panchagarh,panchagarh-s,road,road-ids only,125019,D_WGS_1984,0.41,190,,391,316,18.0,589.0,,12.0,,,,5.0,,
+RANGPUR/panchagarh/tetulia/tetulia.pdf,RANGPUR,panchagarh,tetulia,general,base,100034,D_WGS_1984,0.43,55,13.0,61,181,39.0,364.0,,2.0,380.0,,2.0,,,
+RANGPUR/panchagarh/tetulia/tetulia_road.pdf,RANGPUR,panchagarh,tetulia,road,road-ids only,100034,D_WGS_1984,0.43,55,13.0,282,181,39.0,364.0,,2.0,,,2.0,,,
+RANGPUR/rangpur/badarganj/badarganj.pdf,RANGPUR,rangpur,badarganj,general,base,124953,D_Everest_Bangladesh,0.54,124,4.0,106,387,25.0,270.0,,5.0,822.0,,8.0,,126.0,2.4
+RANGPUR/rangpur/badarganj/badarganj_road.pdf,RANGPUR,rangpur,badarganj,road,road-ids only,124953,D_Everest_Bangladesh,0.54,124,4.0,247,387,25.0,270.0,,5.0,,,8.0,,,
+RANGPUR/rangpur/gangachara/gangachara.pdf,RANGPUR,rangpur,gangachara,general,base,99963,D_Everest_Bangladesh,0.48,180,7.0,99,385,,479.0,,1.0,499.0,,,,140.0,2.3
+RANGPUR/rangpur/gangachara/gangachara_road.pdf,RANGPUR,rangpur,gangachara,road,road-ids only,99963,D_Everest_Bangladesh,0.48,180,7.0,335,385,,479.0,,1.0,,,,,,
+RANGPUR/rangpur/kaunia/kaunia.pdf,RANGPUR,rangpur,kaunia,general,base,74971,D_Everest_Bangladesh,0.39,148,,60,222,,296.0,,1.0,881.0,3.0,5.0,,210.0,1.5
+RANGPUR/rangpur/kaunia/kaunia_road.pdf,RANGPUR,rangpur,kaunia,road,road-ids only,74971,D_Everest_Bangladesh,0.39,148,,251,222,,296.0,,1.0,,3.0,5.0,,,
+RANGPUR/rangpur/mithapukur/mithapukur.pdf,RANGPUR,rangpur,mithapukur,general,base,124952,D_Everest_Adj_1937,0.26,337,,130,521,18.0,698.0,no vector settlements (rasterised),4.0,,,17.0,,180.0,2.3
+RANGPUR/rangpur/mithapukur/mithapukur_road.pdf,RANGPUR,rangpur,mithapukur,road,road-ids only,124952,D_Everest_Adj_1937,0.26,337,,494,521,18.0,698.0,,4.0,,,17.0,,,
+RANGPUR/rangpur/pirgacha/pirgacha.pdf,RANGPUR,rangpur,pirgacha,general,base,99962,D_Everest_Adj_1937,0.28,226,6.0,78,354,,378.0,,9.0,1726.0,21.0,33.0,21.0,99.0,1.8
+RANGPUR/rangpur/pirgacha/pirgacha_road.pdf,RANGPUR,rangpur,pirgacha,road,road-ids only,99962,D_Everest_Adj_1937,0.28,226,6.0,332,354,,378.0,,9.0,,21.0,33.0,21.0,,
+RANGPUR/rangpur/pirganj/pirganj.pdf,RANGPUR,rangpur,pirganj,general,base,124953,D_Everest_Adj_1937,0.33,320,,72,509,,503.0,no vector settlements (rasterised),,,,10.0,,187.0,2.7
+RANGPUR/rangpur/pirganj/pirganj_road.pdf,RANGPUR,rangpur,pirganj,road,road-ids only,124953,D_Everest_Adj_1937,0.33,320,,398,509,,503.0,,,,,10.0,,,
+RANGPUR/rangpur/rangpur-s/rangpur-s.pdf,RANGPUR,rangpur,rangpur-s,general,base,99961,D_Everest_Adj_1937,0.38,247,2.0,89,474,11.0,638.0,,,1379.0,,10.0,17.0,117.0,2.3
+RANGPUR/rangpur/rangpur-s/rangpur-s_road.pdf,RANGPUR,rangpur,rangpur-s,road,road-ids only,99961,D_Everest_Adj_1937,0.38,247,2.0,407,474,11.0,638.0,,,,,10.0,17.0,,
+RANGPUR/rangpur/taraganj/taraganj.pdf,RANGPUR,rangpur,taraganj,general,base,74971,D_Everest_Bangladesh,0.29,71,,75,208,9.0,183.0,,2.0,393.0,,4.0,,117.0,1.7
+RANGPUR/rangpur/taraganj/taraganj_road.pdf,RANGPUR,rangpur,taraganj,road,road-ids only,74971,D_Everest_Bangladesh,0.29,71,,195,208,9.0,183.0,,2.0,,,4.0,,,
+RANGPUR/thakurgaon/baliadangi/baliadangi.pdf,RANGPUR,thakurgaon,baliadangi,general,base,124952,D_Everest_Bangladesh,0.26,102,,89,302,8.0,281.0,,2.0,766.0,,2.0,,83.0,2.6
+RANGPUR/thakurgaon/baliadangi/baliadangi_road.pdf,RANGPUR,thakurgaon,baliadangi,road,road-ids only,124952,D_Everest_Bangladesh,0.26,102,,254,302,8.0,281.0,,2.0,,,2.0,,,
+RANGPUR/thakurgaon/haripur/haripur.pdf,RANGPUR,thakurgaon,haripur,general,base,100014,D_Everest_Adj_1937,0.42,93,6.0,44,195,12.0,263.0,,13.0,277.0,,11.0,,119.0,2.5
+RANGPUR/thakurgaon/haripur/haripur_road.pdf,RANGPUR,thakurgaon,haripur,road,road-ids only,100014,D_Everest_Adj_1937,0.42,93,6.0,212,195,12.0,263.0,,13.0,,,11.0,,,
+RANGPUR/thakurgaon/pirganj/pirganj.pdf,RANGPUR,thakurgaon,pirganj,general,base,125019,D_Everest_Adj_1937,0.17,178,,79,317,8.0,309.0,no vector settlements (rasterised),8.0,,,30.0,1.0,105.0,2.3
+RANGPUR/thakurgaon/pirganj/pirganj_road.pdf,RANGPUR,thakurgaon,pirganj,road,road-ids only,125019,D_Everest_Adj_1937,0.17,178,,258,317,8.0,309.0,,8.0,,,30.0,1.0,,
+RANGPUR/thakurgaon/ranisankail/ranisankail.pdf,RANGPUR,thakurgaon,ranisankail,general,base,100016,D_Everest_Adj_1937,0.34,189,1.0,69,285,40.0,404.0,,2.0,621.0,,8.0,,132.0,2.6
+RANGPUR/thakurgaon/ranisankail/ranisankail_road.pdf,RANGPUR,thakurgaon,ranisankail,road,road-ids only,100016,D_Everest_Adj_1937,0.34,189,1.0,311,285,40.0,404.0,,2.0,,,8.0,,,
+RANGPUR/thakurgaon/thakurgaon-s/thakurgaon-s.pdf,RANGPUR,thakurgaon,thakurgaon-s,general,base,149943,D_Everest_Adj_1937,0.48,255,3.0,106,611,19.0,830.0,,2.0,2225.0,,1.0,1.0,90.0,2.2
+RANGPUR/thakurgaon/thakurgaon-s/thakurgaon-s_road.pdf,RANGPUR,thakurgaon,thakurgaon-s,road,road-ids only,149943,D_Everest_Adj_1937,0.48,255,3.0,585,611,19.0,830.0,,2.0,,,1.0,1.0,,
+SYLHET/habiganj/azmiriganj/azmiriganj.pdf,SYLHET,habiganj,azmiriganj,general,base,99975,D_WGS_1984,0.41,141,4.0,31,129,,130.0,,8.0,109.0,,17.0,,141.0,2.2
+SYLHET/habiganj/azmiriganj/azmiriganj_road.pdf,SYLHET,habiganj,azmiriganj,road,road-ids only,99975,D_WGS_1984,0.41,141,4.0,108,129,,130.0,,8.0,,,17.0,,,
+SYLHET/habiganj/bahubal/bahubal.pdf,SYLHET,habiganj,bahubal,general,base,100013,D_WGS_1984,0.26,217,,45,219,82.0,279.0,,3.0,507.0,,5.0,15.0,236.0,2.4
+SYLHET/habiganj/bahubal/bahubal_road.pdf,SYLHET,habiganj,bahubal,road,road-ids only,100013,D_WGS_1984,0.26,217,,213,219,82.0,279.0,,3.0,,,5.0,15.0,,
+SYLHET/habiganj/baniachong/baniachong.pdf,SYLHET,habiganj,baniachong,general,base,150022,D_WGS_1984,0.23,360,,67,234,,321.0,,,441.0,,,,95.0,2.8
+SYLHET/habiganj/baniachong/baniachong_road.pdf,SYLHET,habiganj,baniachong,road,road-ids only,150022,D_WGS_1984,0.23,360,,216,234,,321.0,,,,,,,,
+SYLHET/habiganj/chunarughat/chunarughat.pdf,SYLHET,habiganj,chunarughat,general,base,125013,D_Everest_Bangladesh,0.13,244,18.0,64,331,40.0,441.0,no vector settlements (rasterised),,,,,20.0,133.0,2.4
+SYLHET/habiganj/chunarughat/chunarughat_road.pdf,SYLHET,habiganj,chunarughat,road,road-ids only,125013,D_Everest_Bangladesh,0.13,244,18.0,258,331,40.0,441.0,,,,,,20.0,,
+SYLHET/habiganj/habiganj-s/habiganj-s.pdf,SYLHET,habiganj,habiganj-s,general,base,100012,D_Everest_Bangladesh,0.33,238,21.0,58,314,36.0,360.0,,,450.0,,4.0,25.0,135.0,2.3
+SYLHET/habiganj/habiganj-s/habiganj-s_road.pdf,SYLHET,habiganj,habiganj-s,road,road-ids only,100012,D_Everest_Bangladesh,0.33,238,21.0,225,314,36.0,360.0,,,,,4.0,25.0,,
+SYLHET/habiganj/lakhai/lakhai.pdf,SYLHET,habiganj,lakhai,general,base,100007,D_Everest_Bangladesh,0.32,132,,53,213,52.0,149.0,,5.0,117.0,,11.0,,135.0,2.3
+SYLHET/habiganj/lakhai/lakhai_road.pdf,SYLHET,habiganj,lakhai,road,road-ids only,100007,D_Everest_Bangladesh,0.32,132,,141,213,52.0,149.0,,5.0,,,11.0,,,
+SYLHET/habiganj/madhabpur/madhabpur.pdf,SYLHET,habiganj,madhabpur,general,base,125009,D_Everest_Bangladesh,0.39,276,,57,263,,381.0,no vector settlements (rasterised),,,,1.0,26.0,160.0,2.4
+SYLHET/habiganj/madhabpur/madhabpur_road.pdf,SYLHET,habiganj,madhabpur,road,road-ids only,125009,D_Everest_Bangladesh,0.39,276,,240,263,,381.0,,,,,1.0,26.0,,
+SYLHET/habiganj/nabiganj/nabiganj.pdf,SYLHET,habiganj,nabiganj,general,base,125008,D_Everest_Bangladesh,0.46,336,4.0,84,370,73.0,498.0,,,761.0,,12.0,,137.0,2.4
+SYLHET/habiganj/nabiganj/nabiganj_road.pdf,SYLHET,habiganj,nabiganj,road,road-ids only,125008,D_Everest_Bangladesh,0.46,336,4.0,309,370,73.0,498.0,,,,,12.0,,,
+SYLHET/moulvibazar/barlekha/barlekha.pdf,SYLHET,moulvibazar,barlekha,general,base,124953,D_Everest_Bangladesh,0.46,224,3.0,53,216,,387.0,no vector settlements (rasterised),2.0,,,35.0,23.0,109.0,2.6
+SYLHET/moulvibazar/barlekha/barlekha_road.pdf,SYLHET,moulvibazar,barlekha,road,road-ids only,124953,D_Everest_Bangladesh,0.46,224,3.0,233,216,,387.0,,2.0,,,35.0,23.0,,
+SYLHET/moulvibazar/juri/juri.pdf,SYLHET,moulvibazar,juri,general,base,125016,D_Everest_Bangladesh,0.26,133,1.0,39,128,,271.0,,1.0,683.0,,8.0,3.0,141.0,1.6
+SYLHET/moulvibazar/juri/juri_road.pdf,SYLHET,moulvibazar,juri,road,road-ids only,125016,D_Everest_Bangladesh,0.26,133,1.0,165,128,,271.0,,1.0,,,8.0,3.0,,
+SYLHET/moulvibazar/kamalganj/kamalganj.pdf,SYLHET,moulvibazar,kamalganj,general,base,125014,D_Everest_Bangladesh,0.27,206,,56,238,,352.0,no vector settlements (rasterised),,,,,12.0,81.0,2.5
+SYLHET/moulvibazar/kamalganj/kamalganj_road.pdf,SYLHET,moulvibazar,kamalganj,road,road-ids only,125014,D_Everest_Bangladesh,0.27,206,,226,238,,352.0,,,,,,12.0,,
+SYLHET/moulvibazar/kulaura/kulaura.pdf,SYLHET,moulvibazar,kulaura,general,base,125013,D_Everest_Bangladesh,0.21,237,9.0,69,294,,620.0,no vector settlements (rasterised),,,,,8.0,166.0,1.6
+SYLHET/moulvibazar/kulaura/kulaura_road.pdf,SYLHET,moulvibazar,kulaura,road,road-ids only,125013,D_Everest_Bangladesh,0.21,237,9.0,353,294,,620.0,,,,,,8.0,,
+SYLHET/moulvibazar/moulvibazar-s/moulvibazar-s.pdf,SYLHET,moulvibazar,moulvibazar-s,general,base,100012,D_Everest_Bangladesh,0.35,298,18.0,76,432,,430.0,no vector settlements (rasterised),,,,71.0,,121.0,2.1
+SYLHET/moulvibazar/moulvibazar-s/moulvibazar-s_road.pdf,SYLHET,moulvibazar,moulvibazar-s,road,road-ids only,100012,D_Everest_Bangladesh,0.35,298,18.0,331,432,,430.0,,,,,71.0,,,
+SYLHET/moulvibazar/rajnagar/rajnagar.pdf,SYLHET,moulvibazar,rajnagar,general,base,100010,D_Everest_Bangladesh,0.25,213,,66,237,88.0,240.0,,2.0,778.0,,22.0,,143.0,1.9
+SYLHET/moulvibazar/rajnagar/rajnagar_road.pdf,SYLHET,moulvibazar,rajnagar,road,road-ids only,100010,D_Everest_Bangladesh,0.25,213,,201,237,88.0,240.0,,2.0,,,22.0,,,
+SYLHET/moulvibazar/sreemangal/sreemangal.pdf,SYLHET,moulvibazar,sreemangal,general,base,125014,D_Everest_Bangladesh,0.42,188,9.0,67,104,,361.0,,1.0,622.0,,2.0,2.0,123.0,2.2
+SYLHET/moulvibazar/sreemangal/sreemangal_road.pdf,SYLHET,moulvibazar,sreemangal,road,road-ids only,125014,D_Everest_Bangladesh,0.42,188,9.0,244,104,,361.0,,1.0,,,2.0,2.0,,
+SYLHET/sunamganj/biswamvarpur/biswamvarpur.pdf,SYLHET,sunamganj,biswamvarpur,general,base,75010,D_Everest_Bangladesh,0.34,128,5.0,47,185,,192.0,,6.0,527.0,,15.0,,397.0,1.9
+SYLHET/sunamganj/biswamvarpur/biswamvarpur_road.pdf,SYLHET,sunamganj,biswamvarpur,road,road-ids only,75010,D_Everest_Bangladesh,0.34,128,5.0,164,185,,192.0,,6.0,,,15.0,,,
+SYLHET/sunamganj/chatak/chatak.pdf,SYLHET,sunamganj,chatak,general,base,150020,D_Everest_Bangladesh,0.4,390,,76,343,,297.0,no vector settlements (rasterised),,,,,1.0,261.0,2.7
+SYLHET/sunamganj/chatak/chatak_road.pdf,SYLHET,sunamganj,chatak,road,road-ids only,150020,D_Everest_Bangladesh,0.4,390,,191,343,,297.0,,,,,,1.0,,
+SYLHET/sunamganj/dakhin sunamganj/dakhin sunamganj.pdf,SYLHET,sunamganj,dakhin sunamganj,general,base,100014,D_Everest_Bangladesh,0.47,223,,38,205,35.0,217.0,,5.0,308.0,,31.0,,175.0,1.5
+SYLHET/sunamganj/dakhin sunamganj/dakhin sunamganj_road.pdf,SYLHET,sunamganj,dakhin sunamganj,road,road-ids only,100014,D_Everest_Bangladesh,0.47,223,,169,205,35.0,217.0,,5.0,,,31.0,,,
+SYLHET/sunamganj/derai/derai.pdf,SYLHET,sunamganj,derai,general,base,125017,D_Everest_Bangladesh,0.09,235,,51,328,,229.0,,17.0,399.0,,60.0,,158.0,2.3
+SYLHET/sunamganj/derai/derai_road.pdf,SYLHET,sunamganj,derai,road,road-ids only,125017,D_Everest_Bangladesh,0.09,235,,174,328,,229.0,,17.0,,,60.0,,,
+SYLHET/sunamganj/dharmapasha/dharmapasha.pdf,SYLHET,sunamganj,dharmapasha,general,base,150019,D_Everest_Bangladesh,0.24,263,11.0,56,334,,147.0,,14.0,518.0,,55.0,,306.0,2.6
+SYLHET/sunamganj/dharmapasha/dharmapasha_road.pdf,SYLHET,sunamganj,dharmapasha,road,road-ids only,150019,D_Everest_Bangladesh,0.24,263,11.0,134,334,,147.0,,14.0,,,55.0,,,
+SYLHET/sunamganj/doarabazar/doarabazar.pdf,SYLHET,sunamganj,doarabazar,general,base,100034,D_Everest_Bangladesh,0.34,207,11.0,63,191,,214.0,,5.0,987.0,,20.0,,239.0,2.3
+SYLHET/sunamganj/doarabazar/doarabazar_road.pdf,SYLHET,sunamganj,doarabazar,road,road-ids only,100034,D_Everest_Bangladesh,0.34,207,11.0,196,191,,214.0,,5.0,,,20.0,,,
+SYLHET/sunamganj/jagannathpur/jagannathpur.pdf,SYLHET,sunamganj,jagannathpur,general,base,100015,D_Everest_Bangladesh,0.19,305,,63,300,,277.0,,11.0,724.0,,40.0,,238.0,1.9
+SYLHET/sunamganj/jagannathpur/jagannathpur_road.pdf,SYLHET,sunamganj,jagannathpur,road,road-ids only,100015,D_Everest_Bangladesh,0.19,305,,221,300,,277.0,,11.0,,,40.0,,,
+SYLHET/sunamganj/jamalganj/jamalganj.pdf,SYLHET,sunamganj,jamalganj,general,base,100011,D_Everest_Bangladesh,0.36,146,6.0,42,204,,191.0,,6.0,243.0,,55.0,,306.0,1.7
+SYLHET/sunamganj/jamalganj/jamalganj_road.pdf,SYLHET,sunamganj,jamalganj,road,road-ids only,100011,D_Everest_Bangladesh,0.36,146,6.0,116,204,,191.0,,6.0,,,55.0,,,
+SYLHET/sunamganj/sulla/sulla.pdf,SYLHET,sunamganj,sulla,general,base,100011,D_Everest_Bangladesh,0.37,104,,34,148,15.0,98.0,,8.0,209.0,,30.0,,210.0,2.1
+SYLHET/sunamganj/sulla/sulla_road.pdf,SYLHET,sunamganj,sulla,road,road-ids only,100011,D_Everest_Bangladesh,0.37,104,,83,148,15.0,98.0,,8.0,,,30.0,,,
+SYLHET/sunamganj/sunamganj-s/sunamganj-s.pdf,SYLHET,sunamganj,sunamganj-s,general,base,125017,D_Everest_Bangladesh,0.21,190,1.0,46,276,118.0,294.0,,5.0,629.0,,29.0,,234.0,2.0
+SYLHET/sunamganj/sunamganj-s/sunamganj-s_road.pdf,SYLHET,sunamganj,sunamganj-s,road,road-ids only,125017,D_Everest_Bangladesh,0.21,190,1.0,187,276,118.0,294.0,,5.0,,,29.0,,,
+SYLHET/sunamganj/tahirpur/tahirpur.pdf,SYLHET,sunamganj,tahirpur,general,base,100016,D_Everest_Bangladesh,0.17,179,6.0,41,219,60.0,145.0,boundary differs >400 m from open reference (see docs/METHOD.md),8.0,425.0,,53.0,,463.0,2.1
+SYLHET/sunamganj/tahirpur/tahirpur_road.pdf,SYLHET,sunamganj,tahirpur,road,road-ids only,100016,D_Everest_Bangladesh,0.17,179,6.0,135,219,60.0,145.0,,8.0,,,53.0,,,
+SYLHET/sylhet/Osmaninagar/Osmaninagar.pdf,SYLHET,sylhet,Osmaninagar,general,base,100014,D_WGS_1984,0.4,94,1.0,72,327,32.0,499.0,boundary differs >400 m from open reference (see docs/METHOD.md),2.0,634.0,,30.0,,508.0,2.4
+SYLHET/sylhet/Osmaninagar/Osmaninagar_road.pdf,SYLHET,sylhet,Osmaninagar,road,road-ids only,100014,D_WGS_1984,0.4,94,1.0,247,327,32.0,499.0,,2.0,,,30.0,,,
+SYLHET/sylhet/balaganj/balaganj.pdf,SYLHET,sylhet,balaganj,general,base,99964,D_WGS_1984,0.49,153,15.0,82,201,24.0,195.0,,2.0,374.0,,14.0,,345.0,2.2
+SYLHET/sylhet/balaganj/balaganj_road.pdf,SYLHET,sylhet,balaganj,road,road-ids only,99964,D_WGS_1984,0.49,153,15.0,177,201,24.0,195.0,,2.0,,,14.0,,,
+SYLHET/sylhet/beanibazar/beanibazar.pdf,SYLHET,sylhet,beanibazar,general,base,75010,D_WGS_1984,0.35,226,71.0,90,270,81.0,517.0,no vector settlements (rasterised),,,,,,73.0,1.9
+SYLHET/sylhet/beanibazar/beanibazar_road.pdf,SYLHET,sylhet,beanibazar,road,road-ids only,75010,D_WGS_1984,0.35,226,71.0,365,270,81.0,517.0,,,,,,,,
+SYLHET/sylhet/biswanath/biswanath.pdf,SYLHET,sylhet,biswanath,general,base,75007,D_WGS_1984,0.26,216,,65,276,44.0,442.0,,6.0,611.0,,65.0,9.0,135.0,2.0
+SYLHET/sylhet/biswanath/biswanath_road.pdf,SYLHET,sylhet,biswanath,road,road-ids only,75007,D_WGS_1984,0.26,216,,318,276,44.0,442.0,,6.0,,,65.0,9.0,,
+SYLHET/sylhet/companiganj/companiganj.pdf,SYLHET,sylhet,companiganj,general,base,100011,D_WGS_1984,0.2,139,,50,206,53.0,181.0,,5.0,321.0,,212.0,,133.0,2.7
+SYLHET/sylhet/companiganj/companiganj_road.pdf,SYLHET,sylhet,companiganj,road,road-ids only,100011,D_WGS_1984,0.2,139,,144,206,53.0,181.0,,5.0,,,212.0,,,
+SYLHET/sylhet/dakshin surma/dakshin surma.pdf,SYLHET,sylhet,dakshin surma,general,base,75009,D_WGS_1984,0.5,186,,57,256,39.0,581.0,,4.0,528.0,,,2.0,143.0,1.5
+SYLHET/sylhet/dakshin surma/dakshin surma_road.pdf,SYLHET,sylhet,dakshin surma,road,road-ids only,75009,D_WGS_1984,0.5,186,,321,256,39.0,581.0,,4.0,,,,2.0,,
+SYLHET/sylhet/fenchuganj/fenchuganj.pdf,SYLHET,sylhet,fenchuganj,general,base,74973,D_Everest_Bangladesh,0.44,81,4.0,60,138,57.0,220.0,no vector settlements (rasterised),,,,27.0,,139.0,1.3
+SYLHET/sylhet/fenchuganj/fenchuganj_road.pdf,SYLHET,sylhet,fenchuganj,road,road-ids only,74973,D_Everest_Bangladesh,0.44,81,4.0,154,138,57.0,220.0,,,,,27.0,,,
+SYLHET/sylhet/golapganj/golapganj.pdf,SYLHET,sylhet,golapganj,general,base,100012,D_Everest_Bangladesh,0.28,196,12.0,78,440,66.0,697.0,,5.0,775.0,,65.0,,79.0,1.7
+SYLHET/sylhet/golapganj/golapganj_road.pdf,SYLHET,sylhet,golapganj,road,road-ids only,100012,D_Everest_Bangladesh,0.28,196,12.0,295,440,66.0,697.0,,5.0,775.0,,65.0,,,
+SYLHET/sylhet/gowainghat/gowainghat.pdf,SYLHET,sylhet,gowainghat,general,base,124964,D_Everest_Bangladesh,0.43,216,22.0,73,280,,333.0,no vector settlements (rasterised),,,,,,128.0,2.3
+SYLHET/sylhet/gowainghat/gowainghat_road.pdf,SYLHET,sylhet,gowainghat,road,road-ids only,124964,D_Everest_Bangladesh,0.43,216,22.0,208,280,,333.0,,,,,,,,
+SYLHET/sylhet/jointiapur/jointiapur.pdf,SYLHET,sylhet,jointiapur,general,base,100012,D_Everest_Bangladesh,0.37,135,12.0,35,160,,258.0,no vector settlements (rasterised),,,,,,99.0,2.0
+SYLHET/sylhet/jointiapur/jointiapur_road.pdf,SYLHET,sylhet,jointiapur,road,road-ids only,100012,D_Everest_Bangladesh,0.37,135,12.0,170,160,,258.0,,,,,,,,
+SYLHET/sylhet/kanaighat/kanaighat.pdf,SYLHET,sylhet,kanaighat,general,base,124954,D_Everest_Bangladesh,0.2,274,15.0,77,224,78.0,446.0,no vector settlements (rasterised),5.0,,,56.0,,103.0,2.3
+SYLHET/sylhet/kanaighat/kanaighat_road.pdf,SYLHET,sylhet,kanaighat,road,road-ids only,124954,D_Everest_Bangladesh,0.2,274,15.0,264,224,78.0,446.0,,5.0,,,56.0,,,
+SYLHET/sylhet/sylhet-s/sylhet-s.pdf,SYLHET,sylhet,sylhet-s,general,base,99963,D_Everest_Bangladesh,0.39,198,7.0,67,247,57.0,639.0,no vector settlements (rasterised),,,,,1.0,153.0,1.8
+SYLHET/sylhet/sylhet-s/sylhet-s_road.pdf,SYLHET,sylhet,sylhet-s,road,road-ids only,99963,D_Everest_Bangladesh,0.39,198,7.0,291,247,57.0,639.0,,,,,,1.0,,
+SYLHET/sylhet/zakiganj/zakiganj.pdf,SYLHET,sylhet,zakiganj,general,base,99963,D_Everest_Bangladesh,0.37,200,,74,288,92.0,399.0,,4.0,511.0,,21.0,,98.0,1.8
+SYLHET/sylhet/zakiganj/zakiganj_road.pdf,SYLHET,sylhet,zakiganj,road,road-ids only,99963,D_Everest_Bangladesh,0.37,200,,261,288,92.0,399.0,,4.0,,,21.0,,,
