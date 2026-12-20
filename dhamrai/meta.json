@@ -298,5 +298,364 @@
    "union_hq_inside": 1,
    "upazila_hq": false
   }
+ ],
+ "classes": [
+  {
+   "key": "b_upazila",
+   "label": "Upazila / district boundary",
+   "group": "Administrative boundary",
+   "n": 763,
+   "swatch": [
+    998.0,
+    152.7,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "b_union",
+   "label": "Union Boundary",
+   "group": "Administrative boundary",
+   "n": 808,
+   "swatch": [
+    998.0,
+    165.2,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "hq_upazila",
+   "label": "Upazila HQ",
+   "group": "Administrative headquarters",
+   "n": 1,
+   "swatch": [
+    998.0,
+    223.5,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "hq_union",
+   "label": "Union HQ",
+   "group": "Administrative headquarters",
+   "n": 16,
+   "swatch": [
+    998.0,
+    236.9,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_national",
+   "label": "National Highways",
+   "group": "Physical infrastructure",
+   "n": 2,
+   "swatch": [
+    998.0,
+    271.8,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_zila",
+   "label": "Zila Road",
+   "group": "Physical infrastructure",
+   "n": 4,
+   "swatch": [
+    998.0,
+    298.2,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_upz_p",
+   "label": "Upazila Road (Pucca)",
+   "group": "Physical infrastructure",
+   "n": 71,
+   "swatch": [
+    998.0,
+    311.6,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_upz_k",
+   "label": "Upazila Road (Katcha)",
+   "group": "Physical infrastructure",
+   "n": 15,
+   "swatch": [
+    998.0,
+    326.0,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_un_p",
+   "label": "Union Road (Pucca)",
+   "group": "Physical infrastructure",
+   "n": 48,
+   "swatch": [
+    998.0,
+    340.2,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_un_k",
+   "label": "Union Road (Katcha)",
+   "group": "Physical infrastructure",
+   "n": 11,
+   "swatch": [
+    998.0,
+    353.6,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_va_p",
+   "label": "Village Road A (Pucca)",
+   "group": "Physical infrastructure",
+   "n": 383,
+   "swatch": [
+    998.0,
+    368.0,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_va_k",
+   "label": "Village Road A (Katcha)",
+   "group": "Physical infrastructure",
+   "n": 1192,
+   "swatch": [
+    998.0,
+    382.2,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_vb_p",
+   "label": "Village Road B (Pucca)",
+   "group": "Physical infrastructure",
+   "n": 174,
+   "swatch": [
+    998.0,
+    395.6,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "rd_vb_k",
+   "label": "Village Road B (Katcha)",
+   "group": "Physical infrastructure",
+   "n": 1365,
+   "swatch": [
+    998.0,
+    409.3,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "river_wide",
+   "label": "Wide river",
+   "group": "Natural features",
+   "n": 8,
+   "swatch": [
+    998.0,
+    465.9,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "river_small",
+   "label": "Small river / khal",
+   "group": "Natural features",
+   "n": 6,
+   "swatch": [
+    998.0,
+    478.2,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "growth",
+   "label": "Growth centre",
+   "group": "Socio-economic",
+   "n": 6,
+   "swatch": [
+    998.0,
+    540.8,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "market",
+   "label": "Rural market",
+   "group": "Socio-economic",
+   "n": 33,
+   "swatch": [
+    998.0,
+    551.9,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "police",
+   "label": "Police Station",
+   "group": "Socio-economic",
+   "n": 1,
+   "swatch": [
+    998.0,
+    562.7,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "uhc",
+   "label": "Upazila health complex",
+   "group": "Socio-economic",
+   "n": 1,
+   "swatch": [
+    998.0,
+    573.5,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "clinic",
+   "label": "Community clinic",
+   "group": "Socio-economic",
+   "n": 39,
+   "swatch": [
+    998.0,
+    592.9,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "post",
+   "label": "Post Office",
+   "group": "Socio-economic",
+   "n": 1,
+   "swatch": [
+    998.0,
+    603.0,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "college",
+   "label": "College",
+   "group": "Socio-economic",
+   "n": 3,
+   "swatch": [
+    998.0,
+    613.1,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "high",
+   "label": "High school",
+   "group": "Socio-economic",
+   "n": 4,
+   "swatch": [
+    998.0,
+    623.1,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "primary",
+   "label": "Primary school",
+   "group": "Socio-economic",
+   "n": 208,
+   "swatch": [
+    998.0,
+    633.9,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "madrasa",
+   "label": "Madrasa",
+   "group": "Socio-economic",
+   "n": 8,
+   "swatch": [
+    998.0,
+    644.3,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "ashrayan",
+   "label": "Ashrayan / Abasan",
+   "group": "Socio-economic",
+   "n": 1,
+   "swatch": [
+    998.0,
+    664.9,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "settlement",
+   "label": "Settlement",
+   "group": "Socio-economic",
+   "n": 2322,
+   "swatch": [
+    998.0,
+    678.1,
+    54.0,
+    14
+   ]
+  },
+  {
+   "key": "lbl_union",
+   "label": "Union & upazila names",
+   "group": "Labels",
+   "n": 109,
+   "swatch": null
+  },
+  {
+   "key": "lbl_nbr",
+   "label": "Neighbouring upazila names",
+   "group": "Labels",
+   "n": 220,
+   "swatch": null
+  },
+  {
+   "key": "lbl_place",
+   "label": "Bazar, hat & place names",
+   "group": "Labels",
+   "n": 546,
+   "swatch": null
+  }
  ]
 }
