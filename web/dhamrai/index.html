@@ -2,259 +2,272 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dhamrai Upazila: layered LGED map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhamrai Upazila map · LGED</title>
 <style>
-  :root { --panel: 310px; --ink: #1d2733; --muted: #5d6b7a; --line: #d9dee4; --accent: #0b6bcb; }
+  :root { --panel: 330px; --ink: #1d2733; --muted: #66727f; --line: #e1e5ea; --accent: #0b6bcb; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+  html, body { margin: 0; height: 100%; font: 13px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
   body { display: grid; grid-template-columns: var(--panel) 1fr; grid-template-rows: 100%; }
-  aside { border-right: 1px solid var(--line); overflow-y: auto; background: #fbfcfd; }
-  aside header { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
-  aside h1 { font-size: 16px; margin: 0 0 2px; }
+  a { color: var(--accent); }
+
+  aside { border-right: 1px solid var(--line); overflow-y: auto; background: #fbfcfd; display: flex; flex-direction: column; min-height: 0; }
+  aside header { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 2; }
+  aside h1 { font-size: 17px; margin: 0 0 1px; letter-spacing: -.01em; }
   aside .sub { color: var(--muted); font-size: 12px; }
-  aside a { color: var(--accent); }
-  section { padding: 10px 16px 12px; border-bottom: 1px solid var(--line); }
-  section h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
-  section h2 button { font-size: 11px; text-transform: none; letter-spacing: 0; }
-  .grp { font-size: 11px; color: var(--muted); margin: 8px 0 2px; }
-  label.row { display: flex; gap: 7px; align-items: center; padding: 2px 0; cursor: pointer; }
-  label.row input { margin: 0; }
-  .unions { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
-  .unions label.row span { flex: 1; }
-  .unions label.row small { color: var(--muted); }
-  button, select { font: inherit; font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); background: #fff; border-radius: 5px; cursor: pointer; color: var(--ink); }
-  button:hover { border-color: #aab4bf; }
-  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
-  .opts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
-  input[type=color] { width: 28px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 4px; }
-  main { position: relative; overflow: hidden; background: #e9ecef; touch-action: none; cursor: grab; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 4px; }
+  .bar b { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .link { border: 0; background: none; color: var(--accent); padding: 2px 4px; cursor: pointer; font: inherit; font-size: 12px; }
+  .link:hover { text-decoration: underline; }
+
+  details.grp { border-bottom: 1px solid var(--line); }
+  details.grp > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 8px 16px; cursor: pointer; font-weight: 600; font-size: 12.5px; user-select: none; }
+  details.grp > summary::-webkit-details-marker { display: none; }
+  details.grp > summary::before { content: ""; width: 6px; height: 6px; border-right: 1.6px solid #8795a3; border-bottom: 1.6px solid #8795a3; transform: rotate(-45deg); transition: transform .12s; margin-right: 2px; }
+  details.grp[open] > summary::before { transform: rotate(45deg); }
+  details.grp > summary span { flex: 1; }
+  .rows { padding: 0 16px 8px 36px; }
+  label.row { display: flex; align-items: center; gap: 9px; padding: 3px 0; cursor: pointer; min-height: 24px; }
+  label.row input { margin: 0; flex: none; }
+  label.row .sw { flex: none; width: 54px; height: 14px; overflow: hidden; display: block; }
+  label.row .aa { flex: none; width: 54px; text-align: center; font-weight: 700; line-height: 14px; }
+  label.row .t { flex: 1; }
+  label.row.off .sw, label.row.off .aa { opacity: .3; }
+  label.row.off .t { color: var(--muted); }
+
+  .dl { padding: 12px 16px; border-top: 1px solid var(--line); background: #fff; margin-top: auto; position: sticky; bottom: 0; }
+  .dl b { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 7px; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  button.b { font: inherit; font-size: 12.5px; padding: 6px 11px; border: 1px solid #c9d1d9; background: #fff; border-radius: 6px; cursor: pointer; color: var(--ink); }
+  button.b:hover { border-color: #8da0b3; background: #f6f9fc; }
+  button.b.pri { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.b.pri:hover { background: #0958a6; }
+  .dl .small { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
+  .dl .small.links { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .dl .small a { white-space: nowrap; }
+  @media (hover: none) { #foot #ll { display: none; } }
+
+  main { position: relative; overflow: hidden; background: #fff; touch-action: none; cursor: grab; }
   main.dragging { cursor: grabbing; }
-  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #fff; }
-  #zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; }
-  #zoom button { width: 32px; height: 32px; font-size: 16px; padding: 0; }
-  #readout { position: absolute; left: 12px; bottom: 10px; background: rgba(255,255,255,.92); border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; pointer-events: none; }
-  #tip { position: absolute; background: #fff; border: 1px solid #aab4bf; border-radius: 6px; padding: 6px 9px; box-shadow: 0 2px 8px rgba(0,0,0,.15); pointer-events: none; display: none; font-size: 12px; white-space: nowrap; }
-  #loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
-  .note { color: var(--muted); font-size: 11.5px; }
-  .hit path { fill: transparent; stroke: none; cursor: pointer; }
-  .hit.outlines path { stroke: #d6336c; stroke-width: .6; vector-effect: non-scaling-stroke; }
-  .hit path.hover { fill: rgba(11,107,203,.12); }
-  @media (max-width: 760px) { body { grid-template-columns: 1fr; grid-template-rows: 55% 45%; } aside { order: 2; border-right: 0; border-top: 1px solid var(--line); } }
+  #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ctl { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .grpbtn { display: flex; flex-direction: column; background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.3); overflow: hidden; }
+  .grpbtn button { width: 36px; height: 36px; border: 0; background: #fff; font-size: 20px; line-height: 1; color: #444; cursor: pointer; padding: 0; }
+  .grpbtn button + button { border-top: 1px solid #e6e6e6; }
+  .grpbtn button:hover { background: #f2f4f6; color: #000; }
+  .compass { width: 36px; height: 36px; background: #fff; border-radius: 50%; box-shadow: 0 1px 4px rgba(0,0,0,.3); display: grid; place-items: center; cursor: default; }
+  #scale { position: absolute; left: 12px; bottom: 12px; font-size: 11px; color: #222; pointer-events: none; }
+  #scale div { border: 2px solid #333; border-top: 0; height: 7px; margin-top: 2px; background: rgba(255,255,255,.55); }
+  #scale span { text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; font-weight: 600; }
+  #foot { position: absolute; right: 0; bottom: 0; background: rgba(255,255,255,.85); padding: 2px 8px; font-size: 11px; color: #555; border-top-left-radius: 6px; max-width: 100%; text-align: right; }
+  #foot #ll { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-right: 10px; }
+  #loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); background: #fff; }
+  #tog { display: none; }
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; }
+    aside { position: fixed; inset: 0; z-index: 20; transform: translateX(-100%); transition: transform .2s; width: min(92vw, 360px); box-shadow: 0 0 20px rgba(0,0,0,.3); }
+    body.open aside { transform: none; }
+    #tog { display: block; position: absolute; left: 12px; top: 12px; z-index: 5; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  }
 </style>
 </head>
 <body>
-<aside>
+<aside id="panel">
   <header>
-    <h1 id="ttl">Dhamrai Upazila</h1>
-    <div class="sub">LGED upazila map, every layer separated and georeferenced. <a href="../">National map</a></div>
+    <h1>Dhamrai Upazila</h1>
+    <div class="sub">Dhaka district · LGED upazila map, 1:100,000 · <a href="../">all Bangladesh</a></div>
   </header>
-  <section>
-    <h2>Map layers <span><button id="allOn">All</button> <button id="allOff">None</button></span></h2>
-    <div id="layers"></div>
-  </section>
-  <section>
-    <h2>Unions <span><button id="hlNone">Clear</button></span></h2>
-    <div class="note">Tick to highlight. Polygons are digitised from the map's union boundaries.</div>
-    <div class="unions" id="unions"></div>
-    <div class="opts">
-      <label class="row"><input type="color" id="hlColor" value="#ffd43b"> colour</label>
-      <label class="row"><input type="checkbox" id="dim"> dim the rest</label>
-      <label class="row"><input type="checkbox" id="outl"> show polygons</label>
-    </div>
-  </section>
-  <section>
-    <h2>Download</h2>
+  <div class="bar"><b>Map layers</b><span><button class="link" id="allOn">Show all</button><button class="link" id="allOff">Hide all</button></span></div>
+  <div id="layers"></div>
+  <div class="dl">
+    <b>Download this map</b>
     <div class="btns">
-      <button id="dlSvg">SVG (vector)</button>
-      <button id="dlPng">PNG 300 dpi</button>
-      <button id="dlView">PNG of view</button>
+      <button class="b pri" id="dlPng">PNG · print quality</button>
+      <button class="b" id="dlSvg">SVG · vector</button>
+      <button class="b" id="dlView">PNG · what I see</button>
     </div>
-    <div class="note" style="margin-top:6px">Exports keep the layers and highlights you have on.</div>
-    <div class="btns" style="margin-top:8px">
-      <a href="unions.geojson" download="dhamrai_unions.geojson"><button>Unions GeoJSON</button></a>
-      <a href="data.geojson" download="dhamrai_features.geojson"><button>All features GeoJSON</button></a>
-      <a href="source.pdf" download="dhamrai_lged.pdf"><button>Original PDF</button></a>
-    </div>
-  </section>
-  <section class="note" id="about"></section>
+    <div class="small">Downloads include only the layers that are ticked.</div>
+    <div class="small links"><a href="unions.geojson" download="dhamrai_unions.geojson">Unions (GeoJSON)</a><a href="data.geojson" download="dhamrai_features.geojson">All features (GeoJSON)</a><a href="source.pdf" download="dhamrai_lged.pdf">Original PDF</a></div>
+  </div>
 </aside>
 <main id="main">
   <div id="stage"></div>
   <div id="loading">Loading map…</div>
-  <div id="zoom"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button><button id="zfit" title="Fit page">⤢</button></div>
-  <div id="readout">move over the map</div>
-  <div id="tip"></div>
+  <button class="b" id="tog">☰ Layers</button>
+  <div class="ctl">
+    <div class="grpbtn"><button id="zin" title="Zoom in" aria-label="Zoom in">+</button><button id="zout" title="Zoom out" aria-label="Zoom out">−</button></div>
+    <div class="grpbtn"><button id="zfit" title="Show whole upazila" aria-label="Show whole upazila"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#444" stroke-width="1.8" stroke-linecap="round"><path d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5"/></svg></button></div>
+    <div class="compass" title="North is up" aria-label="North is up"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 3.5 17.2 14H13Z" fill="#d93025"/><path d="M13 3.5 8.8 14H13Z" fill="#f28b82"/><path d="M13 22.5 8.8 14H17.2Z" fill="#9aa0a6"/><text x="13" y="9" font-size="0" /></svg></div>
+  </div>
+  <div id="scale"><span id="scaleTxt"></span><div id="scaleBar"></div></div>
+  <div id="foot"><span id="ll"></span>Map: LGED upazila map, 1:100,000</div>
 </main>
 <script>
 (async function () {
-  const NS = 'http://www.w3.org/2000/svg';
   const $ = id => document.getElementById(id);
-  const [meta, svgText, unions] = await Promise.all([
+  const [meta, svgText] = await Promise.all([
     fetch('meta.json').then(r => r.json()),
     fetch('layers.svg').then(r => r.text()),
-    fetch('unions.geojson').then(r => r.json()),
   ]);
   $('stage').innerHTML = svgText;
   $('loading').remove();
   const svg = $('stage').querySelector('svg');
   svg.removeAttribute('width'); svg.removeAttribute('height');
   svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  const [PW, PH] = meta.page;
+  const NS = 'http://www.w3.org/2000/svg';
+  const main = $('main');
+  const mapG = svg.getElementById('map');
   window.svg = svg; window.meta = meta;
 
-  // ---------- georeference (quadratic, fitted in the build; error in meta.georef.fit_err_m)
+  // ---------- extent of the map itself (all layers, limited to the data frame)
+  const bb = mapG.getBBox(), [fx0, fy0, fx1, fy1] = meta.frame;
+  const X0 = Math.max(bb.x, fx0), Y0 = Math.max(bb.y, fy0), X1 = Math.min(bb.x + bb.width, fx1), Y1 = Math.min(bb.y + bb.height, fy1);
+  const EXT = { x: X0, y: Y0, w: X1 - X0, h: Y1 - Y0 };
   const G = meta.georef;
   const q = (c, x, y) => c[0] + c[1]*x + c[2]*y + c[3]*x*x + c[4]*x*y + c[5]*y*y;
   const toLL = (x, y) => [q(G.fwd_lon, x, y), q(G.fwd_lat, x, y)];
-  const toSvg = (lon, lat) => [q(G.inv_x, lon, lat), q(G.inv_y, lon, lat)];
-  window.toLL = toLL; window.toSvg = toSvg;
-  const [fx0, fy0, fx1, fy1] = meta.frame;
+  window.toLL = toLL; window.toSvg = (lon, lat) => [q(G.inv_x, lon, lat), q(G.inv_y, lon, lat)];
 
-  // ---------- layers panel (layers with the same friendly name share one switch)
-  const byName = new Map();
-  for (const L of meta.layers) {
-    if (!byName.has(L.name)) byName.set(L.name, { name: L.name, group: L.group, ids: [] });
-    byName.get(L.name).ids.push(L.id);
+  // ---------- layer panel: one row per legend class, with the legend's own symbol
+  const sheet = document.createElement('style'); document.head.append(sheet);
+  const hidden = new Set();
+  const applyHidden = () => { sheet.textContent = [...hidden].map(k => `[data-c="${k}"]{display:none}`).join('\n'); };
+  const rows = [];
+  const groups = [];
+  for (const c of meta.classes) {
+    let g = groups.find(g => g.name === c.group);
+    if (!g) groups.push(g = { name: c.group, items: [] });
+    g.items.push(c);
   }
-  const groups = {};
-  for (const e of byName.values()) (groups[e.group] ||= []).push(e);
-  const order = ['Administrative', 'Physical infrastructure', 'Socio-economic', 'Natural & land', 'Labels', 'Map furniture'];
-  const boxes = [];
-  for (const g of order.filter(g => groups[g]).concat(Object.keys(groups).filter(g => !order.includes(g)))) {
-    const h = document.createElement('div'); h.className = 'grp'; h.textContent = g; $('layers').append(h);
-    for (const e of groups[g]) {
+  const GNAME = { 'Administrative boundary': 'Administrative boundaries', 'Administrative headquarters': 'Administrative headquarters',
+    'Physical infrastructure': 'Roads & infrastructure', 'Natural features': 'Rivers & water', 'Socio-economic': 'Settlements & facilities', 'Labels': 'Place names' };
+  for (const g of groups) {
+    const d = document.createElement('details'); d.className = 'grp'; d.open = true;
+    const s = document.createElement('summary');
+    const gcb = document.createElement('input'); gcb.type = 'checkbox'; gcb.checked = true;
+    gcb.onclick = e => e.stopPropagation();
+    const nm = document.createElement('span'); nm.textContent = GNAME[g.name] || g.name;
+    s.append(gcb, nm); d.append(s);
+    const wrap = document.createElement('div'); wrap.className = 'rows'; d.append(wrap);
+    g.cbs = [];
+    for (const c of g.items) {
       const lab = document.createElement('label'); lab.className = 'row';
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true;
-      cb.onchange = () => e.ids.forEach(id => { const el = svg.getElementById(id); if (el) el.style.display = cb.checked ? '' : 'none'; });
-      lab.append(cb, document.createTextNode(e.name)); $('layers').append(lab); boxes.push(cb);
+      let sw;
+      if (c.swatch) {
+        const [x, y, w, h] = c.swatch;
+        sw = document.createElementNS(NS, 'svg'); sw.setAttribute('class', 'sw'); sw.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+        const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#sw_' + c.key); sw.append(u);
+      } else {
+        sw = document.createElement('span'); sw.className = 'aa'; sw.textContent = 'Aa';
+        sw.style.fontSize = c.key === 'lbl_union' ? '14px' : c.key === 'lbl_nbr' ? '11px' : '10px';
+        if (c.key === 'lbl_place') sw.style.fontWeight = '400';
+      }
+      const t = document.createElement('span'); t.className = 't'; t.textContent = c.label;
+      lab.append(cb, sw, t); wrap.append(lab);
+      const set = on => { cb.checked = on; lab.classList.toggle('off', !on); on ? hidden.delete(c.key) : hidden.add(c.key); };
+      c.set = set; g.cbs.push(cb);
+      cb.onchange = () => { set(cb.checked); applyHidden(); sync(g); };
     }
+    g.gcb = gcb;
+    gcb.onchange = () => { g.items.forEach(c => c.set(gcb.checked)); applyHidden(); sync(g); };
+    $('layers').append(d);
   }
-  $('allOn').onclick = () => boxes.forEach(b => { b.checked = true; b.onchange(); });
-  $('allOff').onclick = () => boxes.forEach(b => { b.checked = false; b.onchange(); });
-
-  // ---------- union overlays: highlight fill (under the map content), dim mask, hit/outline layer (top)
-  const ringD = ring => 'M' + ring.map(([lo, la]) => toSvg(lo, la).map(v => v.toFixed(2)).join(' ')).join('L') + 'Z';
-  const geomD = g => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map(p => p.map(ringD).join('')).join('');
-  const firstMap = svg.getElementById('L_OC2') || svg.querySelector('g[id^=L_]');
-  const hlG = document.createElementNS(NS, 'g'); hlG.id = 'U_highlight';
-  firstMap.parentNode.insertBefore(hlG, firstMap);
-  const furn = svg.getElementById('L_OC16') || svg.getElementById('L_OC17');
-  const dimP = document.createElementNS(NS, 'path'); dimP.id = 'U_dim';
-  dimP.setAttribute('fill', '#ffffff'); dimP.setAttribute('fill-opacity', '0.7'); dimP.setAttribute('fill-rule', 'evenodd');
-  furn ? furn.parentNode.insertBefore(dimP, furn) : svg.append(dimP);
-  const hitG = document.createElementNS(NS, 'g'); hitG.id = 'U_hit'; hitG.setAttribute('class', 'hit'); svg.append(hitG);
-
-  const U = unions.features.map(f => ({ ...f.properties, d: geomD(f.geometry), on: false }));
-  for (const u of U) {
-    u.fill = document.createElementNS(NS, 'path'); u.fill.setAttribute('d', u.d); u.fill.style.display = 'none';
-    hlG.append(u.fill);
-    u.hit = document.createElementNS(NS, 'path'); u.hit.setAttribute('d', u.d); hitG.append(u.hit);
-    const lab = document.createElement('label'); lab.className = 'row';
-    u.cb = document.createElement('input'); u.cb.type = 'checkbox';
-    u.cb.onchange = () => { u.on = u.cb.checked; paint(); };
-    const s = document.createElement('span'); s.textContent = u.name;
-    lab.append(u.cb, s); $('unions').append(lab);
-    lab.ondblclick = e => { e.preventDefault(); zoomTo(u.hit.getBBox()); };
-    u.hit.addEventListener('mouseenter', () => u.hit.classList.add('hover'));
-    u.hit.addEventListener('mouseleave', () => { u.hit.classList.remove('hover'); $('tip').style.display = 'none'; });
-    u.hit.addEventListener('mousemove', ev => showTip(ev, `<b>${u.name}</b> union<br>${u.area_km2.toFixed(2)} km²${u.upazila_hq ? '<br>upazila HQ' : ''}<br><span class="note">click to highlight</span>`));
-    u.hit.addEventListener('click', () => { if (moved) return; u.cb.checked = !u.cb.checked; u.cb.onchange(); });
+  function sync(g) {
+    const n = g.cbs.filter(b => b.checked).length;
+    g.gcb.checked = n === g.cbs.length; g.gcb.indeterminate = n > 0 && n < g.cbs.length;
   }
-  const frameD = `M${fx0} ${fy0}H${fx1}V${fy1}H${fx0}Z`;
-  function paint() {
-    const col = $('hlColor').value;
-    let any = false, holes = '';
-    for (const u of U) {
-      u.fill.style.display = u.on ? '' : 'none';
-      u.fill.setAttribute('fill', col);
-      if (u.on) { any = true; holes += u.d; }
-    }
-    dimP.setAttribute('d', $('dim').checked && any ? frameD + holes : '');
-    hitG.setAttribute('class', 'hit' + ($('outl').checked ? ' outlines' : ''));
-  }
-  $('hlColor').oninput = paint; $('dim').onchange = paint; $('outl').onchange = paint;
-  $('hlNone').onclick = () => { U.forEach(u => { u.on = u.cb.checked = false; }); paint(); };
-  paint();
+  const all = on => { groups.forEach(g => { g.items.forEach(c => c.set(on)); sync(g); }); applyHidden(); };
+  $('allOn').onclick = () => all(true); $('allOff').onclick = () => all(false);
 
-  // ---------- pan / zoom by viewBox (the map stays vector at every zoom)
-  const main = $('main');
-  let vb = { x: 0, y: 0, w: PW, h: PH };
+  // ---------- pan / zoom through the viewBox (the map is vector: crisp at every zoom)
+  let vb = { x: 0, y: 0, w: 1, h: 1 };
   const setVB = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
-  function fit() { vb = { x: 0, y: 0, w: PW, h: PH }; setVB(); }
-  function unitsPerPx() { const r = main.getBoundingClientRect(); return Math.max(vb.w / r.width, vb.h / r.height); }
+  const rect = () => main.getBoundingClientRect();
+  const pxPerUnit = () => { const r = rect(); return Math.min(r.width / vb.w, r.height / vb.h); };
+  const unitsPerPx = () => 1 / pxPerUnit();
+  function fitBox() {            // the view that shows the whole upazila with a margin
+    const r = rect(), pad = 0.06, w = EXT.w * (1 + 2 * pad), h = EXT.h * (1 + 2 * pad);
+    const k = Math.min(r.width / w, r.height / h);
+    const vw = r.width / k, vh = r.height / k;
+    return { x: EXT.x + EXT.w / 2 - vw / 2, y: EXT.y + EXT.h / 2 - vh / 2, w: vw, h: vh };
+  }
+  let FIT = fitBox();
+  function clamp() {             // keep the upazila in view
+    const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+    const nx = Math.min(Math.max(cx, EXT.x), EXT.x + EXT.w), ny = Math.min(Math.max(cy, EXT.y), EXT.y + EXT.h);
+    vb.x += nx - cx; vb.y += ny - cy;
+  }
+  function render() { clamp(); setVB(); scaleBar(); }
+  function fit() { FIT = fitBox(); vb = { ...FIT }; render(); }
   function toUser(cx, cy) { const p = svg.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(svg.getScreenCTM().inverse()); }
   function zoomAt(cx, cy, k) {
     const nw = vb.w / k;
-    if (nw > PW * 1.5 || nw < PW / 60) return;
+    if (nw > FIT.w * 1.25 || nw < FIT.w / 90) return;
     const p = toUser(cx, cy);
-    vb = { x: p.x - (p.x - vb.x) / k, y: p.y - (p.y - vb.y) / k, w: nw, h: vb.h / k }; setVB();
+    vb = { x: p.x - (p.x - vb.x) / k, y: p.y - (p.y - vb.y) / k, w: nw, h: vb.h / k }; render();
   }
-  function zoomTo(b) {
-    const pad = 0.15; vb = { x: b.x - b.width * pad, y: b.y - b.height * pad, w: b.width * (1 + 2 * pad), h: b.height * (1 + 2 * pad) }; setVB();
-  }
-  window.zoomTo = zoomTo;
   fit();
-  main.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015))); }, { passive: false });
-  const ptrs = new Map(); let moved = false, pinch0 = null;
-  main.addEventListener('pointerdown', e => { if (e.target.closest('#zoom')) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = false; main.classList.add('dragging'); });
-  window.addEventListener('pointerup', e => { ptrs.delete(e.pointerId); pinch0 = null; if (!ptrs.size) main.classList.remove('dragging'); });
-  window.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); pinch0 = null; });
+  window.addEventListener('resize', () => { const k = vb.w / FIT.w, c = [vb.x + vb.w / 2, vb.y + vb.h / 2]; FIT = fitBox(); vb = { w: FIT.w * k, h: FIT.h * k, x: c[0] - FIT.w * k / 2, y: c[1] - FIT.h * k / 2 }; render(); });
+  main.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.002))); }, { passive: false });
+  const ptrs = new Map(); let pinch0 = null;
+  main.addEventListener('pointerdown', e => { if (e.target.closest('.ctl, #tog')) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]); main.classList.add('dragging'); main.setPointerCapture?.(e.pointerId); });
+  const up = e => { ptrs.delete(e.pointerId); pinch0 = null; if (!ptrs.size) main.classList.remove('dragging'); };
+  main.addEventListener('pointerup', up); main.addEventListener('pointercancel', up);
   main.addEventListener('pointermove', e => {
     readout(e);
     if (!ptrs.has(e.pointerId)) return;
     const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
-    if (ptrs.size === 1) {
-      const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-      const u = unitsPerPx(); vb.x -= dx * u; vb.y -= dy * u; setVB();
-    } else if (ptrs.size === 2) {
-      const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (ptrs.size === 1) { const u = unitsPerPx(); vb.x -= (e.clientX - prev[0]) * u; vb.y -= (e.clientY - prev[1]) * u; render(); }
+    else if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
       if (pinch0) zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch0);
-      pinch0 = d; moved = true;
+      pinch0 = d;
     }
   });
-  main.addEventListener('dblclick', e => zoomAt(e.clientX, e.clientY, 2));
-  $('zin').onclick = () => { const r = main.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.6); };
-  $('zout').onclick = () => { const r = main.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.6); };
-  $('zfit').onclick = fit;
+  main.addEventListener('dblclick', e => { if (!e.target.closest('.ctl')) zoomAt(e.clientX, e.clientY, 2); });
+  const mid = k => { const r = rect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, k); };
+  $('zin').onclick = () => mid(1.6); $('zout').onclick = () => mid(1 / 1.6); $('zfit').onclick = fit;
+  $('tog').onclick = e => { e.stopPropagation(); document.body.classList.toggle('open'); };
+  main.addEventListener('click', () => document.body.classList.remove('open'));
 
-  // ---------- coordinate readout
-  const dms = (v, p, n) => { const a = Math.abs(v), d = Math.floor(a), m = Math.floor((a - d) * 60), s = ((a - d) * 60 - m) * 60; return `${d}°${String(m).padStart(2, '0')}′${s.toFixed(1).padStart(4, '0')}″${v >= 0 ? p : n}`; };
+  // ---------- scale bar (metres on the ground at the current zoom; 1 pt on the 1:100,000 sheet = m_per_pt m)
+  function scaleBar() {
+    const mpp = meta.m_per_pt * unitsPerPx();               // metres per screen pixel
+    const target = mpp * 110, pow = Math.pow(10, Math.floor(Math.log10(target)));
+    const nice = [1, 2, 5, 10].map(f => f * pow).reverse().find(v => v <= target);
+    $('scaleBar').style.width = (nice / mpp) + 'px';
+    $('scaleTxt').textContent = nice >= 1000 ? (nice / 1000) + ' km' : nice + ' m';
+  }
+
+  // ---------- coordinates under the cursor
   function readout(e) {
-    const p = toUser(e.clientX, e.clientY);
-    if (p.x < fx0 || p.x > fx1 || p.y < fy0 || p.y > fy1) { $('readout').textContent = 'outside the map frame'; return; }
-    const [lon, lat] = toLL(p.x, p.y);
-    $('readout').textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}   ${dms(lat, 'N', 'S')} ${dms(lon, 'E', 'W')}   WGS 84`;
+    const p = toUser(e.clientX, e.clientY), [lon, lat] = toLL(p.x, p.y);
+    $('ll').textContent = `${lat.toFixed(5)}°N  ${lon.toFixed(5)}°E`;
   }
-  function showTip(ev, html) {
-    const t = $('tip'), r = main.getBoundingClientRect();
-    t.innerHTML = html; t.style.display = 'block';
-    t.style.left = (ev.clientX - r.left + 14) + 'px'; t.style.top = (ev.clientY - r.top + 14) + 'px';
-  }
+  main.addEventListener('pointerleave', () => { $('ll').textContent = ''; });
 
-  // ---------- export
-  function exportSvg(full) {
+  // ---------- export: only what is switched on, cropped to the map (no legend, frame or margins)
+  function exportSvg(view) {
     const c = svg.cloneNode(true);
-    c.querySelectorAll('[style*="display: none"]').forEach(n => n.remove());
-    c.querySelector('#U_hit')?.remove();
-    if ($('outl').checked) {            // drawn polygons go into the export as plain outlines
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('fill', 'none'); g.setAttribute('stroke', '#d6336c'); g.setAttribute('stroke-width', '0.6');
-      U.forEach(u => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', u.d); g.append(p); });
-      c.append(g);
-    }
-    const v = full ? { x: 0, y: 0, w: PW, h: PH } : vb;
+    c.querySelectorAll('[id^="sw_"]').forEach(n => n.remove());
+    hidden.forEach(k => c.querySelectorAll(`[data-c="${k}"]`).forEach(n => n.remove()));
+    c.querySelectorAll('[data-c]').forEach(n => n.removeAttribute('data-c'));
+    const pad = EXT.w * 0.02;
+    const v = view ? { ...vb } : { x: EXT.x - pad, y: EXT.y - pad, w: EXT.w + 2 * pad, h: EXT.h + 2 * pad };
     c.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`);
     c.setAttribute('width', v.w + 'pt'); c.setAttribute('height', v.h + 'pt');
     c.removeAttribute('style'); c.removeAttribute('preserveAspectRatio');
+    const bg = document.createElementNS(NS, 'rect');
+    bg.setAttribute('x', v.x); bg.setAttribute('y', v.y); bg.setAttribute('width', v.w); bg.setAttribute('height', v.h); bg.setAttribute('fill', '#fff');
+    c.insertBefore(bg, c.querySelector('defs').nextSibling);
     return [new XMLSerializer().serializeToString(c), v];
   }
   function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
-  async function toPng(full, dpi, name) {
-    const [s, v] = exportSvg(full);
-    const k = dpi / 72, W = Math.round(v.w * k), H = Math.round(v.h * k);
-    const img = new Image(); img.decoding = 'sync';
+  async function png(view, widthPx, name) {
+    const [s, v] = exportSvg(view);
+    const W = Math.round(widthPx), H = Math.round(widthPx * v.h / v.w);
+    const img = new Image();
     const url = URL.createObjectURL(new Blob([s], { type: 'image/svg+xml' }));
     await new Promise((ok, bad) => { img.onload = ok; img.onerror = bad; img.src = url; });
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -262,17 +275,11 @@
     URL.revokeObjectURL(url);
     cv.toBlob(b => save(b, name), 'image/png');
   }
-  $('dlSvg').onclick = () => save(new Blob([exportSvg(true)[0]], { type: 'image/svg+xml' }), 'dhamrai_map.svg');
-  $('dlPng').onclick = () => toPng(true, 300, 'dhamrai_map_300dpi.png');
-  $('dlView').onclick = () => { const r = main.getBoundingClientRect(); toPng(false, 72 * 2 * r.width / vb.w, 'dhamrai_view.png'); };
-  window.exportSvg = exportSvg;
-
-  // ---------- about
-  $('ttl').textContent = 'Dhamrai Upazila, Dhaka';
-  $('about').innerHTML = `<b>Source:</b> LGED GIS Unit upazila map (${meta.source}), scale ${meta.scale}. The map is drawn from the PDF's own vectors, so colours, line styles, symbols and legend are the originals.<br>
-    <b>Georeference:</b> from the PDF's GeoPDF tags (Everest 1937 / Bangladesh LCC), shifted to WGS 84; page-to-WGS 84 fit error ${(G.fit_err_m * 100).toFixed(1)} cm.<br>
-    <b>Digitised:</b> ${U.length} union polygons (${U.reduce((a, u) => a + u.area_km2, 0).toFixed(1)} km²); ${Object.entries(meta.counts).map(([k, v]) => v + ' ' + k.replace('_', ' ')).join(', ')}.<br>
-    Double-click a union name to zoom to it.`;
+  const pageW = () => EXT.w * 1.04;                                    // pt
+  $('dlPng').onclick = () => png(false, pageW() * 300 / 72, 'dhamrai_map_300dpi.png');
+  $('dlSvg').onclick = () => save(new Blob([exportSvg(false)[0]], { type: 'image/svg+xml' }), 'dhamrai_map.svg');
+  $('dlView').onclick = () => png(true, rect().width * 2, 'dhamrai_view.png');
+  window.exportSvg = exportSvg; window.EXT = EXT; window.hidden = hidden;
 })();
 </script>
 </body>
