@@ -84,3 +84,14 @@ Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built sit
 Source PDFs: the `lged-pdfs` branch (1,091 files, 615 MB).
 
 Coverage: 473 of 474 upazila maps; 16 rural upazilas and 46 city thanas have no LGED map (see `docs/MISSING.md`).
+
+## Upazila page (pilot: Dhamrai, `/dhamrai/`)
+
+A zoomable map of one upazila, drawn from its GeoPDF. Features appear and resize with zoom.
+
+```
+python scripts/build_upazila_page.py   dhamrai.pdf web/dhamrai   # classified SVG, unions, GeoJSON
+python scripts/build_upazila_vector.py web/dhamrai               # map.json, all the page needs
+```
+
+The zoom at which each class appears is the `FROM` table in `web/dhamrai/index.html`.

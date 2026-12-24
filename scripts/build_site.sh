@@ -12,6 +12,7 @@ rm -rf "$SITE/tiles"; mkdir -p "$SITE/lib"
 ${TIPPECANOE:-tippecanoe} -q -P -e "$SITE/tiles" -Z0 -z13 -r1 --no-tile-compression --drop-densest-as-needed --coalesce-densest-as-needed \
   --detect-shared-borders --hilbert -f "$WORK"/geojson/*.geojsonl
 cp "$REPO/web/index.html" "$WORK/places.json" "$SITE/"
+mkdir -p "$SITE/dhamrai"; cp "$REPO/web/dhamrai/index.html" "$REPO/web/dhamrai/map.json" "$SITE/dhamrai/"   # upazila page
 cp "$MLIB/maplibre-gl.js" "$MLIB/maplibre-gl.css" "$SITE/lib/"
 cp -r "$FONTS" "$SITE/fonts"; touch "$SITE/.nojekyll"
 du -sh "$SITE"; find "$SITE/tiles" -name '*.pbf' | wc -l
