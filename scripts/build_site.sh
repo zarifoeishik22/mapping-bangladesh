@@ -12,7 +12,9 @@ rm -rf "$SITE/tiles"; mkdir -p "$SITE/lib"
 ${TIPPECANOE:-tippecanoe} -q -P -e "$SITE/tiles" -Z0 -z13 -r1 --no-tile-compression --drop-densest-as-needed --coalesce-densest-as-needed \
   --detect-shared-borders --hilbert -f "$WORK"/geojson/*.geojsonl
 cp "$REPO/web/index.html" "$WORK/places.json" "$SITE/"
-mkdir -p "$SITE/dhamrai"; cp -r "$REPO/web/dhamrai/index.html" "$REPO/web/dhamrai/map.json" "$REPO/web/dhamrai/fonts" "$SITE/dhamrai/"   # upazila page
+mkdir -p "$SITE/dhamrai" "$SITE/upazila"; cp "$REPO/web/dhamrai/index.html" "$SITE/dhamrai/"   # old pilot address, redirects
+cp -r "$REPO/web/upazila/index.html" "$REPO/web/upazila/fonts" "$SITE/upazila/"
+rm -rf "$SITE/upazila/data"; python3 "$REPO/scripts/build_upazilas.py" "${PDFS:?set PDFS to the folder of LGED PDFs}" "$WORK/partition.pkl" "$SITE/upazila/data"
 cp "$MLIB/maplibre-gl.js" "$MLIB/maplibre-gl.css" "$SITE/lib/"
 cp -r "$FONTS" "$SITE/fonts"; touch "$SITE/.nojekyll"
 du -sh "$SITE"; find "$SITE/tiles" -name '*.pbf' | wc -l

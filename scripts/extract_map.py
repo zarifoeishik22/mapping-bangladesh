@@ -140,9 +140,9 @@ def fam(layer):
         return "road"
     if "hor" in n.split() or n.startswith(("hor", "wbd", "waterbod", "wb")) or n.startswith("rdm hor"):
         return "water"
-    if n.startswith(("riv", "khal", "canal", "smallriver")):
+    if "riv" in n or n.startswith(("khal", "khl", "canal", "smallriver")):    # also sad_riv, dakriv, rdm_riv
         return "river"
-    if n.startswith("emb"):
+    if "emb" in n or n.startswith("em_"):
         return "emb"
     if n.startswith(("rly", "railway")):
         return "rly"
@@ -150,7 +150,7 @@ def fam(layer):
         return "set"
     if n.startswith("graticule"):
         return "graticule"
-    if n.startswith("chr"):
+    if "chr" in n or n.startswith("char"):
         return "chr"
     return n or "other"
 
@@ -451,7 +451,12 @@ def extract(doc):
                 for pg in build_polygons(x):
                     out["settlements"].append((pg, dict(layer=lay)))
                 continue
-            if f in ("river", "chr") and fcol == CHAR_FILL:
+            if f.startswith("dpe") and b[2] - b[0] < 8 and b[3] - b[1] < 8:
+                # a few sheets mark schools with a plain dot instead of a lettered symbol
+                out["points"].append((Point((b[0] + b[2]) / 2, (b[1] + b[3]) / 2),
+                                      dict(fclass="education_unspecified", note="school dot", layer=lay)))
+                continue
+            if f in ("river", "chr") and (fcol == CHAR_FILL or fcol in ((0.88, 0.88, 0.88), (0.9, 0.9, 0.9))):
                 for pg in build_polygons(x):
                     out["chars"].append((pg, dict(layer=lay)))
                 continue

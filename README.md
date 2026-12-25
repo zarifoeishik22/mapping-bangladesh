@@ -85,15 +85,19 @@ Source PDFs: the `lged-pdfs` branch (1,091 files, 615 MB).
 
 Coverage: 473 of 474 upazila maps; 16 rural upazilas and 46 city thanas have no LGED map (see `docs/MISSING.md`).
 
-## Upazila page (pilot: Dhamrai, `/dhamrai/`)
+## Upazila pages (`/upazila/?u=division/district/upazila`)
 
-A zoomable map of one upazila, drawn from its GeoPDF. Features appear and resize with zoom.
+One zoomable map per LGED upazila sheet, drawn from its GeoPDF. Features appear and resize with zoom.
+`web/upazila/index.html` is the only page; it loads `data/<id>.json.gz`, and with no `?u=` lists every upazila.
 
 ```
-python scripts/build_upazila_page.py   dhamrai.pdf web/dhamrai   # classified SVG, unions, GeoJSON
-python scripts/build_upazila_vector.py web/dhamrai               # map.json, all the page needs
+pip install pymupdf shapely geopandas pyproj pandas opencv-python-headless
+python scripts/build_upazilas.py PDF_ROOT partition.pkl SITE/upazila/data     # partition: see "Web map"
 ```
 
-The page has its own map style (colours, line weights, symbols) in `web/dhamrai/index.html`; the zoom at which
-each class appears is the `FROM` table there. Type is Anek Latin (SIL OFL, `web/dhamrai/fonts/OFL.txt`); the
-map's glyph files come from `scripts/build_glyphs.py`.
+`data/report.json` records, per sheet, the feature counts and any warning. The page has its own map style
+(colours, line weights, symbols); the zoom at which each class appears is the `FROM` table in the page.
+Type is Anek Latin (SIL OFL, `web/upazila/fonts/OFL.txt`); glyph files come from `scripts/build_glyphs.py`.
+
+`build_upazila_page.py` and `build_upazila_vector.py` are the earlier single-sheet route (it keeps the printed
+LGED styling); the pages above do not use them.

@@ -42,6 +42,7 @@ input[type=search],select{width:100%;padding:7px 9px;border:1px solid #c9c6ba;bo
 <aside>
   <h1>Mapping Bangladesh</h1>
   <div class="sub">One seamless map digitised from 474 LGED upazila GeoPDFs. First draft.</div>
+  <div style="margin:8px 0 2px"><a href="upazila/" style="color:#64427F;font-weight:600">Detailed upazila maps →</a></div>
   <label class="f" for="q">Find a division, district or upazila</label>
   <input type="search" id="q" list="places" placeholder="e.g. Monohardi, Sylhet, Khulna" autocomplete="off">
   <datalist id="places"></datalist>
@@ -226,6 +227,10 @@ map.on('click', e => {
     if (!up) return;
     html = `<b>${esc(up.properties.name)} upazila</b>${esc(up.properties.d)} district, ${esc(up.properties.v)} division${up.properties.m !== 'own boundary' ? '<br><i>outline: reference fallback</i>' : ''}`;
   }
+  const u = fs.length ? {d: fs[0].properties.d, name: fs[0].properties.u} : null;
+  const area = u || (a => a && {d: a.properties.d, name: a.properties.name})(map.querySourceFeatures('lged', {sourceLayer:'upazila'}).find(f => pointIn(e.lngLat, f)));
+  const id = area && UPAZILA_PAGES.get(slug(area.d) + '/' + slug(area.name));
+  if (id) html += `<br><a href="upazila/?u=${id}">Open upazila map →</a>`;
   new maplibregl.Popup({closeButton:false, maxWidth:'260px'}).setLngLat(e.lngLat).setHTML(html).addTo(map);
 });
 function pointIn(ll, f) {
@@ -234,6 +239,9 @@ function pointIn(ll, f) {
     const [xi, yi] = r[i], [xj, yj] = r[j];
     if ((yi > ll.lat) !== (yj > ll.lat) && ll.lng < (xj-xi)*(ll.lat-yi)/(yj-yi)+xi) inside = !inside; } return inside; });
 }
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const UPAZILA_PAGES = new Map();                       // "district/upazila" -> page id
+fetch('upazila/data/upazilas.json').then(r => r.ok ? r.json() : []).then(l => l.forEach(u => UPAZILA_PAGES.set(u.id.split('/').slice(1).join('/'), u.id))).catch(() => {});
 map.on('mousemove', e => { const f = map.queryRenderedFeatures([[e.point.x-4,e.point.y-4],[e.point.x+4,e.point.y+4]], {layers:['points']}); map.getCanvas().style.cursor = f.length ? 'pointer' : ''; });
 
 /* ---------- export ---------- */
