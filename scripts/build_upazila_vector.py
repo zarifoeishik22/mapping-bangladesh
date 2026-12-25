@@ -4,7 +4,7 @@
 
 Geometry, colours and symbol shapes all come from the PDF's own drawing (via layers.svg):
   lines    roads (dashed ones stitched back into continuous lines), boundaries, small rivers
-  areas    settlements, wide rivers
+  areas    settlements, wide rivers, the upazila itself and the mask around it
   points   one per map symbol, with the symbol's own glyph artwork as the icon
   labels   union, bazar and place names, anchored to their symbol where there is one
 Text outside the upazila (neighbouring upazila names, "To ..." road destinations) is dropped.
@@ -209,6 +209,17 @@ def main(outdir):
         else:
             add('label', {'type': 'Point', 'coordinates': ll(cx, cy)}, c=cls, t=t, anchored=0, anchor='center')
         kept.append(t)
+
+    # the upazila as one shape (tint) and everything around it (mask), from the union polygons
+    U = [shape(f['geometry']) for f in unions['features']]
+    inside = unary_union([g.buffer(0.0015) for g in U]).buffer(-0.0015)        # closes slivers up to ~300 m
+    parts = [Polygon(g.exterior) for g in shapely.get_parts(inside)]
+    inside = unary_union(parts).simplify(0.00005)
+    w, s_, e, n_ = inside.bounds
+    for c, g in (('inside', inside), ('outside', box(w - 3, s_ - 3, e + 3, n_ + 3).difference(inside))):
+        for part in shapely.get_parts(g):
+            add('area', {'type': 'Polygon', 'coordinates': [[[round(x, 6), round(y, 6)] for x, y in r.coords]
+                for r in [part.exterior, *part.interiors]]}, c=c)
 
     lon = [p[0] for f in unions['features'] for p in shapely.get_coordinates(shape(f['geometry']))]
     lat = [p[1] for f in unions['features'] for p in shapely.get_coordinates(shape(f['geometry']))]

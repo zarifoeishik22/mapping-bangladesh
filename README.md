@@ -94,4 +94,6 @@ python scripts/build_upazila_page.py   dhamrai.pdf web/dhamrai   # classified SV
 python scripts/build_upazila_vector.py web/dhamrai               # map.json, all the page needs
 ```
 
-The zoom at which each class appears is the `FROM` table in `web/dhamrai/index.html`.
+The page has its own map style (colours, line weights, symbols) in `web/dhamrai/index.html`; the zoom at which
+each class appears is the `FROM` table there. Type is Anek Latin (SIL OFL, `web/dhamrai/fonts/OFL.txt`); the
+map's glyph files come from `scripts/build_glyphs.py`.
