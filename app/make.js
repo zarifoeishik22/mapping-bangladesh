@@ -159,7 +159,7 @@ function chips() {
   $('chosen').innerHTML = S.picked.map((p, i) => `<li><span>${esc(nameOf(p))}</span><button data-i="${i}" aria-label="Remove ${esc(nameOf(p))}">×</button></li>`).join('') + (S.picked.length > 1 ? '<li><button class="all">Clear all</button></li>' : '');
   $('q').placeholder = { division: 'Find a division…', district: 'Find a district…', upazila: 'Find an upazila…', union: 'Find a union or municipality…' }[S.level];
   const z = S.level === 'union' && map.getZoom() < 9;
-  $('pickhint').textContent = S.picked.length ? `${Math.round(areaKm2(cut?.geometry || { type: 'MultiPolygon', coordinates: [] })).toLocaleString('en-US')} km² chosen. Click the map to add or remove more.` : z ? 'Search, or zoom in and click a union on the map.' : `Nothing cut yet: the whole view is used. Search, or click ${S.level === 'upazila' ? 'an upazila' : 'a ' + S.level} on the map.`;
+  $('pickhint').textContent = S.picked.length ? `${Math.round(areaKm2(cut?.geometry || { type: 'MultiPolygon', coordinates: [] })).toLocaleString('en-US')} km² chosen. Click the map to add or remove more.` : z ? 'Search, or click the map. Zoom in to see the unions.' : `Nothing cut yet: the whole view is used. Search, or click ${S.level === 'upazila' ? 'an upazila' : 'a ' + S.level} on the map.`;
 }
 const toggle = p => { const i = S.picked.findIndex(q => q.kind === p.kind && q.id === p.id); if (i >= 0) S.picked.splice(i, 1); else S.picked.push(p); return recut(); };
 $('chosen').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.className === 'all') S.picked = []; else S.picked.splice(+b.dataset.i, 1); recut(); };
@@ -170,6 +170,19 @@ function under(pt) {
   const v = f.properties[key]; if (S.level === 'district') { const d = UPAZILA.get(v)?.district; return d ? { kind: 'district', id: d } : null; }
   return { kind: S.level, id: v };
 }
+
+// Zoomed out, the tiles carry no upazila or union shapes yet: look the click up in the area files instead.
+const holds = (g, [x, y]) => { let odd = false; for (const p of g.type === 'Polygon' ? [g.coordinates] : g.coordinates) for (const r of p) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) odd = !odd; return odd; };
+async function lookUp(ll) {
+  for (const u of UPAZILA.values()) {
+    const [a, b, c, d] = u.bbox; if (ll[0] < a || ll[0] > c || ll[1] < b || ll[1] > d) continue;
+    const f = await file(u.id).catch(() => null); if (!f || !holds(f.g, ll)) continue;
+    if (S.level === 'district') return { kind: 'district', id: u.district }; if (S.level === 'upazila') return { kind: 'upazila', id: u.id };
+    const part = f.parts.find(q => holds(q.g, ll)); return part ? { kind: 'union', id: part.id } : null;
+  }
+  return null;
+}
+const tooFar = () => S.level !== 'division' && map.getZoom() < (S.level === 'union' ? 9 : 7);
 
 // ---------- drawing, for cutting shapes and for people's own features
 let pts = [];
@@ -196,9 +209,9 @@ function finish() {
   pick(null); mine(); keep(); $('mine').lastElementChild?.querySelector('input[type=text]')?.select();
 }
 const at = ev => [+ev.lngLat.lng.toFixed(6), +ev.lngLat.lat.toFixed(6)];
-map.on('click', ev => {
+map.on('click', async ev => {
   if (tool) { pts.push(at(ev)); if (['circle', 'point', 'text'].includes(tool) || (tool === 'rect' && pts.length === 2)) finish(); else sketch(); return; }
-  if (tab !== 'area') return; const p = under(ev.point); if (p) toggle(p);
+  if (tab !== 'area') return; const p = tooFar() ? await lookUp(at(ev)) : under(ev.point); if (p) toggle(p);
 });
 map.on('dblclick', ev => { if (['poly', 'line', 'area'].includes(tool)) { ev.preventDefault(); if (pts.length > 1 && String(pts[pts.length - 1]) === String(pts[pts.length - 2])) pts.pop(); finish(); } });
 let hot; map.on('mousemove', async ev => {
@@ -254,7 +267,8 @@ const EDGES = { b_upazila: 1, b_district: 1, b_division: 1 }; let osmSeen = fals
 function within(all) {                                      // the upazilas on show: those in the cut, or in the whole frame
   const got = new Set();
   if (all) {
-    const el = $('map'), w = el.offsetWidth, h = el.offsetHeight;
+    const el = $('map'), w = el.offsetWidth, h = el.offsetHeight, v = map.getBounds();
+    UPAZILA.forEach(u => { const x = (u.bbox[0] + u.bbox[2]) / 2, y = (u.bbox[1] + u.bbox[3]) / 2; if (x > v.getWest() && x < v.getEast() && y > v.getSouth() && y < v.getNorth()) got.add(u.id); });
     for (let i = 1; i < 14; i++) for (let j = 1; j < 14; j++) { const f = map.queryRenderedFeatures([w * i / 14, h * j / 14], { layers: ['here'] })[0]; if (f) got.add(f.properties.id); }
     return [...got].map(id => UPAZILA.get(id)).filter(Boolean);
   }
@@ -280,6 +294,7 @@ function scan() {
   {                                                         // which admin outlines really run through or around what is shown
     const ups = within(!shape), dis = new Set(ups.map(u => u.district)), div = new Set(ups.map(u => u.division)), has = k => S.picked.some(p => p.kind === k);
     if (ups.length > 1 || has('upazila')) found.add('b_upazila'); if (dis.size > 1 || has('district')) found.add('b_district'); if (div.size > 1 || has('division')) found.add('b_division');
+    if (map.getZoom() < 7) found.delete('b_upazila');
     for (const k in EDGES) if (S.off.includes(k)) found.delete(k);
   }
   if (osm !== osmSeen) { osmSeen = osm; credit(); }
