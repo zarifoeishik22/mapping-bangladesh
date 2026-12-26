@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCFBF7">
+<title>Make a map · Mapping Bangladesh</title>
+<meta name="description" content="Cut Bangladesh to any upazila, union, district or your own shape, add a title, legend, scale and north arrow, and export the map.">
+<link rel="stylesheet" href="../lib/maplibre-gl.css">
+<link rel="stylesheet" href="../app/make.css">
+</head>
+<body>
+<aside id="side" aria-label="Map settings">
+  <header>
+    <a class="crumb" href="../">← Mapping Bangladesh</a>
+    <h1>Make a map</h1>
+    <nav role="tablist" id="tabs">
+      <button role="tab" data-tab="area">Area</button><button role="tab" data-tab="layers">Layers</button><button role="tab" data-tab="page">Page</button><button role="tab" data-tab="draw">Draw</button>
+    </nav>
+  </header>
+
+  <section id="t-area" role="tabpanel">
+    <h2>What to cut out</h2>
+    <div class="seg" id="level" role="radiogroup" aria-label="Level"><button data-v="division">Division</button><button data-v="district">District</button><button data-v="upazila">Upazila</button><button data-v="union">Union</button></div>
+    <div class="find"><input id="q" type="search" autocomplete="off" aria-label="Find an area"><ul id="hits"></ul></div>
+    <p class="hint" id="pickhint"></p>
+    <div class="seg" id="shape" role="group" aria-label="Draw your own shape"><button data-v="rect">Rectangle</button><button data-v="poly">Free shape</button><button data-v="circle">Circle</button></div>
+    <div id="circlebox" class="row2" hidden><label>Radius, km <input id="radius" type="number" min="0.1" max="200" step="0.1" value="5"></label></div>
+    <ul id="chosen" class="chips"></ul>
+    <h2>Around it</h2>
+    <div class="cards" id="around" role="radiogroup" aria-label="Surroundings">
+      <button data-v="none"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><path d="M18 11l12-5 13 6 2 12-11 10-14-3-6-10z" fill="#DDEBCB" stroke="#64427F" stroke-width="1.6"/></svg>Nothing</button>
+      <button data-v="faded"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#F6F4EF"/><path d="M0 14l18-3M43 12l17-8M34 34l3 6M14 21L0 27" stroke="#D6D0DC" stroke-width="1.4"/><path d="M18 11l12-5 13 6 2 12-11 10-14-3-6-10z" fill="#DDEBCB" stroke="#64427F" stroke-width="1.6"/></svg>Faded</button>
+      <button data-v="full"><svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#E6EFD9"/><path d="M0 14l18-3M43 12l17-8M34 34l3 6M14 21L0 27" stroke="#937AAE" stroke-width="1.4"/><path d="M18 11l12-5 13 6 2 12-11 10-14-3-6-10z" fill="#DDEBCB" stroke="#64427F" stroke-width="1.6"/></svg>Everything</button>
+    </div>
+    <div class="line"><span>Outline</span><input type="color" id="outColour" aria-label="Outline colour"><input type="range" id="outWidth" min="0" max="6" step="0.5" aria-label="Outline thickness"></div>
+  </section>
+
+  <section id="t-layers" role="tabpanel" hidden>
+    <h2>Base map</h2>
+    <div class="seg" id="base" role="radiogroup" aria-label="Base map"><button data-v="lged">LGED</button><button data-v="osm">OpenStreetMap</button><button data-v="plain">None</button></div>
+    <h2>Quick start</h2>
+    <div class="pills" id="presets"><button data-v="all">Everything</button><button data-v="admin">Boundaries and names</button><button data-v="roads">Roads</button><button data-v="services">Schools and health</button><button data-v="outline">Outline only</button></div>
+    <h2>Detail</h2>
+    <div class="seg" id="detail" role="radiogroup" aria-label="Detail"><button data-v="1">Bold</button><button data-v="1.4">Normal</button><button data-v="2">Fine</button><button data-v="2.8">Finest</button></div>
+    <p class="hint">Finer shows more roads and places, in smaller type.</p>
+    <div id="layers"></div>
+  </section>
+
+  <section id="t-page" role="tabpanel" hidden>
+    <h2>Words</h2>
+    <label class="f">Title <input id="title" type="text" maxlength="120"></label>
+    <label class="f">Subtitle <input id="subtitle" type="text" maxlength="160"></label>
+    <label class="f">Source line <input id="credit" type="text" maxlength="260"></label>
+    <div class="line"><span>Title size</span><input type="range" id="titleSize" min="12" max="40" step="1" aria-label="Title size"><select id="titleAlign" aria-label="Title position"><option value="left">Left</option><option value="center">Centre</option></select></div>
+    <h2>Paper</h2>
+    <div class="line"><select id="paper" aria-label="Paper size"></select><div class="seg small" id="portrait" role="radiogroup" aria-label="Orientation"><button data-v="false">Wide</button><button data-v="true">Tall</button></div></div>
+    <div class="line"><span>Map scale</span><select id="setScale" aria-label="Map scale"></select><button class="pill" id="fit">Fit area</button></div>
+    <h2>Map parts</h2>
+    <p class="hint">Drag them on the page to move them.</p>
+    <div id="parts"></div>
+    <h2>Legend</h2>
+    <label class="f">Heading <input id="legendTitle" type="text" maxlength="60"></label>
+    <div class="line"><select id="legendAt" aria-label="Legend position"><option value="map">On the map</option><option value="side">Beside the map</option></select><select id="legendCols" aria-label="Legend columns"><option value="1">1 column</option><option value="2">2 columns</option><option value="3">3 columns</option></select></div>
+    <div class="line"><span>Size</span><input type="range" id="legendSize" min="0.7" max="1.6" step="0.1" aria-label="Legend size"></div>
+    <p class="hint">It lists what is on the map right now. Type to rename, untick to leave out.</p>
+    <ul id="legendItems"></ul>
+  </section>
+
+  <section id="t-draw" role="tabpanel" hidden>
+    <h2>Add your own</h2>
+    <div class="tools" id="tools"><button data-v="point">Point</button><button data-v="line">Line</button><button data-v="area">Area</button><button data-v="text">Text</button></div>
+    <p class="hint" id="drawhint">Pick one, then click on the map.</p>
+    <ul id="mine"></ul>
+  </section>
+
+  <footer>
+    <div class="line"><select id="format" aria-label="File type"><option value="png">PNG picture</option><option value="pdf">PDF</option><option value="jpg">JPG picture</option></select><select id="dpi" aria-label="Quality"><option value="150">Screen, 150 dpi</option><option value="300">Print, 300 dpi</option></select></div>
+    <button id="export" class="big">Export map</button>
+    <p class="hint" id="status" role="status"></p>
+  </footer>
+</aside>
+<main id="desk">
+  <div id="paperbox"><div id="hole"><div id="map"></div></div><canvas id="ink"></canvas><div id="grips"></div></div>
+  <p id="peek" hidden>Neighbours show faintly while you choose. They leave the finished map.</p>
+</main>
+<button id="toggle" aria-label="Show or hide settings">Settings</button>
+<div id="account"></div>
+<script src="../config.js"></script>
+<script src="../lib/maplibre-gl.js"></script>
+<script src="../lib/clipper.js"></script>
+<script type="module" src="../app/make.js"></script>
+</body>
+</html>
