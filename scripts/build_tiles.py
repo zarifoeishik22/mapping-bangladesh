@@ -1,15 +1,15 @@
 """Stitch every upazila sheet into one national vector tile set.
 
-    python build_tiles.py UPAZILA_DATA PARTITION.pkl SITE
+    python build_tiles.py UPAZILA_DATA PARTITION.pkl AREAS.pkl SITE
 
 UPAZILA_DATA is the output of build_upazilas.py.  Each sheet is trimmed to its own territory (the partition
 cell) so neighbours do not draw on top of each other, and upazila / district / division outlines are drawn once
-from the partition.  Writes SITE/tiles/{z}/{x}/{y}.pbf and SITE/places.json (search list and notes).
+from the partition.  AREAS.pkl (build_areas.py) adds the union areas and the upazilas without an LGED map.  Writes SITE/tiles/{z}/{x}/{y}.pbf and SITE/places.json (search list and notes).
 """
 import sys, os, re, json, gzip, math, pickle, shutil, subprocess, tempfile, collections
 import multiprocessing as mp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import numpy as np, cv2, shapely, geopandas as gpd
+import numpy as np, cv2, shapely, shapely.ops, geopandas as gpd
 from shapely.geometry import shape, mapping
 import build_upazilas as U
 
@@ -64,7 +64,7 @@ def blank(shapes, clip, step=0.004):
 
 
 def sheet(job):
-    path, clip, border = job
+    path, clip, border, ground = job
     d = json.loads(gzip.decompress(open(path, 'rb').read()))
     shapely.prepare(clip)
     out, shapes = [], []
@@ -89,6 +89,8 @@ def sheet(job):
             g = shapely.make_valid(g).intersection(clip)
         if c == 'b_international':      # some sheets use that line style far inland
             g = g.intersection(border)
+            shapes += [('intl', shapely.to_wkb(q)) for q in shapely.get_parts(g) if q.geom_type == 'LineString' and not q.is_empty]
+            continue
         want = 'LineString' if k == 'line' else 'Polygon'
         for q in shapely.get_parts(g):
             if q.geom_type != want or q.is_empty:
@@ -101,8 +103,36 @@ def sheet(job):
                 out.append(line('area', z, mapping(coords(q)), c=c))
             if not c.startswith('b_'):
                 shapes.append(q)
-    out += [line('nodata', 4, mapping(coords(q))) for q in blank(shapes, clip)]
+    out += [('intl', s[1]) for s in shapes if type(s) is tuple]
+    out += [line('nodata', 4, mapping(coords(q))) for b in blank([s for s in shapes if type(s) is not tuple], clip)
+            for q in shapely.get_parts(shapely.make_valid(b).intersection(ground)) if q.geom_type == 'Polygon']
     return out
+
+
+def frontier(lines, regions):
+    """One clean international boundary: the country's own outline wherever the sheets mark the frontier next to it.
+    (The line on each sheet is drawn by hand and strays up to a few km from the outline used everywhere else.)"""
+    m = lambda g: gpd.GeoSeries(g, crs=4326).to_crs(32646).values
+    near = shapely.union_all([g.buffer(3000) for g in shapely.simplify(m(lines), 100)])
+    country = shapely.union_all(m(list(regions.geometry))).buffer(60).buffer(-60)
+    edge = max(shapely.get_parts(country), key=lambda p: p.area).exterior
+    on = [(edge.project(shapely.Point(p.coords[0])), edge.project(shapely.Point(p.coords[-1])))
+          for p in shapely.get_parts(shapely.line_merge(edge.intersection(near))) if p.length > 1500]
+    on = sorted((a, b) if a <= b else (a, b + edge.length) for a, b in on)
+    runs = []
+    for a, b in on:                                                    # short gaps between sheets are closed
+        if runs and a - runs[-1][1] < 25000:
+            runs[-1][1] = max(runs[-1][1], b)
+        else:
+            runs.append([a, b])
+    if len(runs) > 1 and runs[0][0] + edge.length - runs[-1][1] < 25000:
+        runs[0][0] = runs.pop()[0] - edge.length
+    twice = shapely.LineString(list(edge.coords)[:-1] + list(edge.coords) )
+    out = []
+    for a, b in runs:
+        a, b = (a + edge.length, b + edge.length) if a < 0 else (a, b)
+        out.append(shapely.ops.substring(twice, a, b))
+    return gpd.GeoSeries(out, crs=32646).to_crs(4326).values, sum(g.length for g in out) / 1000
 
 
 def territories(data, partition):
@@ -158,8 +188,10 @@ def dissolve(admin, col):
 
 
 def main():
-    data, partition, site = sys.argv[1:4]
+    data, partition, areas, site = sys.argv[1:5]
     clips, admin, nodata = territories(data, partition)
+    extra = pickle.load(open(areas, 'rb'))
+    admin, intl = extra['admin'], []
     work = tempfile.mkdtemp()
     files = {}
 
@@ -171,10 +203,18 @@ def main():
     # the country's outer edge, about 5 km either side
     land = shapely.union_all(list(admin.geometry) + list(nodata)).buffer(0.003)
     border = shapely.union_all([p.exterior for p in shapely.get_parts(land)]).simplify(0.005).buffer(0.05)
+    ground = dict(zip(admin.id, admin.geometry))                       # hatching stops at the shore
     with mp.Pool() as pool:
-        for rows in pool.imap_unordered(sheet, [(path, clip, border) for path, clip in clips.values()], chunksize=2):
+        for rows in pool.imap_unordered(sheet, [(path, clip, border, ground.get(i, clip)) for i, (path, clip) in clips.items()], chunksize=2):
             for row in rows:
-                put(*row)
+                if row[0] == 'intl':
+                    intl.append(shapely.from_wkb(row[1]))
+                else:
+                    put(*row)
+    edge, km = frontier(intl, extra['regions']['division'])
+    for g in edge:
+        put(*line('line', LINE_Z['b_international'], mapping(coords(g)), c='b_international'))
+    print('international boundary: %d pieces, %.0f km' % (len(edge), km), flush=True)
 
     box4 = lambda g: [round(v, 4) for v in g.bounds]
     notes = {}
@@ -189,8 +229,17 @@ def main():
         put(*line('upazila', 7, mapping(r.geometry), id=r.id))
         places.append(dict(kind='upazila', id=r.id, name=r.name, district=r.district, division=r.division,
                            bbox=box4(r.geometry), notes=notes[r.id]))
+    for r in extra['lost'].itertuples():
+        put(*line('upazila', 7, mapping(coords(r.geometry)), id=r.id))
+        places.append(dict(kind='upazila', id=r.id, name=r.name, district=r.district, division=r.division, bbox=box4(r.geometry), nomap=r.nomap,
+                           notes=['LGED publishes no map for this %s. Switch the base map to OpenStreetMap to see it.' % ('city thana' if r.nomap == 'thana' else 'upazila')]))
+    for r in extra['unions'].itertuples():
+        put(*line('union', 9, mapping(coords(r.geometry)), id=r.uid))
+    for lines in extra['bridges'].values():
+        for g in lines:
+            put(*line('line', LINE_Z['b_union'], mapping(g), c='b_union'))
     for col, z in (('district', 4), ('division', 0)):
-        for name, r in dissolve(admin, col).iterrows():
+        for name, r in extra['regions'][col].iterrows():
             put(*line(col, z, mapping(r.geometry), name=name))
             big = max(shapely.get_parts(r.geometry), key=lambda p: p.area)
             put(*line('admin_label', 6 if col == 'district' else 4, mapping(big.representative_point()), k=col, name=name))
@@ -204,10 +253,12 @@ def main():
     by_zoom = json.dumps({'*': ['any'] + [['all', ['==', 'z', z], ['>=', '$zoom', z]] for z in range(14)]})
     common = [tip, '-q', '-f', '-Z4', '-z13', '-r1', '-pf', '--drop-densest-as-needed', '-M', '900000', '-j', by_zoom]
     named = lambda *names: [a for n in names if n in files for a in ('-L', '%s:%s' % (n, os.path.join(work, n + '.geojsonl')))]
-    borders = named('upazila', 'district', 'division', 'nodata')
+    borders = named('upazila', 'district', 'division', 'union', 'nodata')
     rest = named('area', 'line', 'point', 'label', 'admin_label')
-    subprocess.run(common + ['--detect-shared-borders', '-o', f'{work}/admin.mbtiles'] + borders, check=True)
-    subprocess.run(common + ['--no-tiny-polygon-reduction', '-o', f'{work}/detail.mbtiles'] + rest, check=True)
+    both = [subprocess.Popen(common + ['--detect-shared-borders', '-o', f'{work}/admin.mbtiles'] + borders),
+            subprocess.Popen(common + ['--no-tiny-polygon-reduction', '-o', f'{work}/detail.mbtiles'] + rest)]
+    if any([p.wait() for p in both]):
+        sys.exit('tippecanoe failed')
     tiles = os.path.join(site, 'tiles')
     shutil.rmtree(tiles, ignore_errors=True)
     subprocess.run([os.environ.get('TILEJOIN', 'tile-join'), '-q', '-f', '-pk', '-pC', '-e', tiles,

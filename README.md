@@ -8,6 +8,11 @@ Built so a web map-maker can turn layers on/off and export clean maps.
 upazila maps. Zoom in to any upazila for its full detail; search by upazila, district or division; toggle layers.
 What is missing: [`docs/MISSING.md`](docs/MISSING.md).
 
+**Make a map:** https://zarifoeishik22.github.io/mapping-bangladesh/make/ - cut to any division, district, upazila,
+union or your own shape, with nothing, a faded view or everything around it. Choose layers and base map (LGED,
+OpenStreetMap or none), type a title, add legend, north arrow, scale, graticule and locator map, draw your own points,
+lines, areas and words, and export PNG, JPG or PDF up to A3 at 300 dpi. Sign-in: [`docs/LOGIN.md`](docs/LOGIN.md).
+
 ## Get the data
 
 `data/shapefiles/<DIVISION>.zip` - one zip per division, 11 layers each. Unzip and add to ArcGIS / QGIS.
@@ -65,10 +70,23 @@ Needs `pymupdf shapely pyproj geopandas pyogrio numpy pandas`.
 
 Source maps are (c) Local Government Engineering Department, Bangladesh. Confirm redistribution terms with LGED
 before making the data public. The open reference used for validation is not included.
+Outlines for upazilas without an LGED map: geoBoundaries, CC BY 4.0. Base map and "More places": (c) OpenStreetMap
+contributors, ODbL 1.0; anyone may ask for that data, and `build_osm.py` plus the Geofabrik extract reproduces it.
+No GADM data is used.
 
 ## Web map
 
-One page, `web/index.html` (MapLibre GL, own style, Anek Latin type under SIL OFL, no outside servers).
+Two pages: the map (`web/index.html`) and the map maker (`web/make/index.html`). MapLibre GL, own style, Anek type
+under SIL OFL, no outside servers except Supabase once sign-in is switched on. Shared code is in `web/app/`:
+
+| file | what |
+|---|---|
+| `style.js` | colours, zoom levels, symbols, layers and legend, for both pages and both base maps |
+| `make.js`, `make.css` | the map maker |
+| `clip.js` | joins the chosen areas and makes the mask around them (clipper-lib, Boost licence) |
+| `page.js` | draws the page in millimetres, the same way for the preview and the export; writes PNG and PDF |
+| `account.js`, `../config.js` | sign-in |
+
 `scripts/build_site.sh` builds the whole site:
 
 1. `build_outlines.py` - one outline per upazila map from its own boundary lines (421 of 474 maps).
@@ -76,15 +94,24 @@ One page, `web/index.html` (MapLibre GL, own style, Anek Latin type under SIL OF
    (coast, hill tracts; 52) use the geoBoundaries ADM3 outline (CC BY 4.0). Areas no map covers are "no data".
 3. `build_upazilas.py` - one compact data file per sheet, straight from its GeoPDF. Where a sheet keeps wide rivers,
    settlements, sandbars, forest or hills as a picture, they are traced from it.
-4. `build_tiles.py` - trim each sheet to its own territory, draw upazila, district and division outlines once, hatch
+4. `build_unions.py` - closed union areas from the union lines on the sheets. Gaps up to 750 m are closed at their
+   narrowest point. 3,859 of 4,423 unions stand alone (87 %); the rest share an area with a neighbour, because the
+   sheet draws no line between them, and carry both names. 60 municipalities are ringed by a municipal line.
+5. `build_areas.py` - the areas people can cut to. Adds the 62 upazilas and city thanas without an LGED map from
+   geoBoundaries, so that districts are whole.
+6. `build_tiles.py` - trim each sheet to its own territory, draw upazila, district and division outlines once, hatch
    large areas where a sheet draws nothing, and make vector tiles z4-13 with tippecanoe. Zoom levels are applied by a
    filter because tippecanoe 2.49 keeps one feature per tile when features carry their own minzoom.
+   The international boundary follows the country outline wherever the sheets mark the frontier.
+7. `build_osm.py` - the OpenStreetMap base map (z5-13) from a Geofabrik extract. Buildings are left out for size.
+
+`build_gis.py` writes everything into one ArcGIS geodatabase. It is not part of the site.
 
 `?u=division/district/upazila` opens the map on that upazila; the older `/upazila/` and `/dhamrai/` addresses redirect.
 The upazila name in the panel follows the middle of the view. Hatched areas have no LGED map (see `docs/MISSING.md`:
 16 rural upazilas and 46 city thanas) or nothing drawn on the sheet (southern Sundarbans).
 
-Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site (about 170 MB of tiles).
+Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site (about 340 MB).
 Source PDFs: the `lged-pdfs` branch (1,091 files, 615 MB).
 
 `build_upazila_vector.py` + `build_upazila_page.py` are the earlier route that keeps LGED's own colours and line
