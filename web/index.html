@@ -122,7 +122,7 @@
 
   // ---------- the site's own map style
   const C = {
-    outside: '#EEEBE4', land: '#FCFBF7', village: '#E4EAD7', water: '#A9D6EA', stream: '#90C7E0',
+    outside: '#EEEBE4', land: '#FCFBF7', village: '#F3E0D5', water: '#A9D6EA', stream: '#90C7E0',
     bUnion: '#937AAE', intl: '#3B3340', bank: '#B08A66', rail: '#5F5F6B', char: '#F0E5C6', forest: '#D2E5C0', hill: '#E9E0D2', bUpazila: '#64427F', wash: '#9467BD',
     national: ['#FFAB3D', '#B9650C'], zila: ['#FFD45C', '#BF8E15'], regional: ['#FFC04A', '#B87A0E'], upz: ['#F79B85', '#C6624C'], un: ['#FFFFFF', '#8793AA'], vill: '#A89E90',
   };
@@ -302,7 +302,7 @@
     else if (c === 'char') d.innerHTML = art(`<ellipse cx="15" cy="10" rx="11" ry="5.5" fill="${C.char}" stroke="#DCCB9A"/>`);
     else if (c === 'river_wide') d.innerHTML = art(`<path d="M4 13C9 4 13 6 16 10s8 5 11-3" fill="none" stroke="${C.water}" stroke-width="5.5" stroke-linecap="round"/>`);
     else if (c === 'river_small') d.innerHTML = art(`<path d="M4 13C9 4 13 6 16 10s8 5 11-3" fill="none" stroke="${C.stream}" stroke-width="1.8" stroke-linecap="round"/>`);
-    else if (c === 'settlement') d.innerHTML = art(`<path d="M5 14L8 6l8-2 4 3 6-1 1 8-7 3-9-2z" fill="${C.village}" stroke="#C9D3B6"/>`);
+    else if (c === 'settlement') d.innerHTML = art(`<path d="M5 14L8 6l8-2 4 3 6-1 1 8-7 3-9-2z" fill="${C.village}" stroke="#DDBFAE"/>`);
     else {
       const t = { lbl_union: ['AB', 600, '#57417A', 12], lbl_upazila: ['Ab', 700, '#1D2130', 15], lbl_place: ['Ab', 500, '#4C515C', 12], lbl_region: ['AB', 700, '#35214A', 12] }[c];
       d.textContent = t[0]; Object.assign(d.style, { fontWeight: t[1], color: t[2], fontSize: t[3] + 'px', letterSpacing: c === 'lbl_union' ? '.1em' : '0' });
