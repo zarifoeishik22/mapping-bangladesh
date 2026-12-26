@@ -4,8 +4,8 @@ LGED upazila maps of Bangladesh, digitised from the official GeoPDFs into ArcGIS
 (vector lines, polygons and points, **WGS 84 / EPSG:4326**) - 474 upazilas, 8 divisions, no tracing by hand.
 Built so a web map-maker can turn layers on/off and export clean maps.
 
-**Live map:** https://zarifoeishik22.github.io/mapping-bangladesh/ - one seamless map of Bangladesh built from all
-LGED upazila maps (first draft). Toggle layers, search any upazila, highlight it, export PNG.
+**Live map:** https://zarifoeishik22.github.io/mapping-bangladesh/ - one map of Bangladesh stitched from all LGED
+upazila maps. Zoom in to any upazila for its full detail; search by upazila, district or division; toggle layers.
 What is missing: [`docs/MISSING.md`](docs/MISSING.md).
 
 ## Get the data
@@ -68,36 +68,25 @@ before making the data public. The open reference used for validation is not inc
 
 ## Web map
 
-How the seamless map is built (`scripts/build_site.sh` runs all of it):
+One page, `web/index.html` (MapLibre GL, own style, Anek Latin type under SIL OFL, no outside servers).
+`scripts/build_site.sh` builds the whole site:
 
-1. `build_outlines.py` - one outline per upazila map: join its upazila-level boundary lines, close gaps,
-   keep the shape that contains the map's upazila HQ (421 of 474 maps).
-2. `build_partition.py` - make the outlines tile the country with no overlaps. Maps whose outline will not
-   close (coast, hill tracts; 52) use the geoBoundaries ADM3 outline (CC BY 4.0) matched by name.
-   Areas no map covers become "no data".
-3. `build_national.py` - cut every layer of every map to its own outline (removes the neighbour-area
-   duplicates), write tile-ready GeoJSON with a zoom level per class.
-4. tippecanoe >= 2.82 (Debian's 2.49 drops features that carry a per-feature minzoom) builds vector tiles z0-13.
-5. `web/index.html` - MapLibre GL viewer, self-hosted with its fonts; no outside servers.
+1. `build_outlines.py` - one outline per upazila map from its own boundary lines (421 of 474 maps).
+2. `build_partition.py` - make the outlines tile the country with no overlaps. Maps whose outline will not close
+   (coast, hill tracts; 52) use the geoBoundaries ADM3 outline (CC BY 4.0). Areas no map covers are "no data".
+3. `build_upazilas.py` - one compact data file per sheet, straight from its GeoPDF. Where a sheet keeps wide rivers,
+   settlements, sandbars, forest or hills as a picture, they are traced from it.
+4. `build_tiles.py` - trim each sheet to its own territory, draw upazila, district and division outlines once, hatch
+   large areas where a sheet draws nothing, and make vector tiles z4-13 with tippecanoe. Zoom levels are applied by a
+   filter because tippecanoe 2.49 keeps one feature per tile when features carry their own minzoom.
 
-Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site (~190 MB).
+`?u=division/district/upazila` opens the map on that upazila; the older `/upazila/` and `/dhamrai/` addresses redirect.
+The upazila name in the panel follows the middle of the view. Hatched areas have no LGED map (see `docs/MISSING.md`:
+16 rural upazilas and 46 city thanas) or nothing drawn on the sheet (southern Sundarbans).
+
+Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site (about 170 MB of tiles).
 Source PDFs: the `lged-pdfs` branch (1,091 files, 615 MB).
 
-Coverage: 473 of 474 upazila maps; 16 rural upazilas and 46 city thanas have no LGED map (see `docs/MISSING.md`).
+`build_upazila_vector.py` + `build_upazila_page.py` are the earlier route that keeps LGED's own colours and line
+styles exactly, as SVG (about 2.5 min per sheet).
 
-## Upazila pages (`/upazila/?u=division/district/upazila`)
-
-One zoomable map per LGED upazila sheet, drawn from its GeoPDF. Features appear and resize with zoom.
-`web/upazila/index.html` is the only page; it loads `data/<id>.json.gz`, and with no `?u=` lists every upazila.
-
-```
-pip install pymupdf shapely geopandas pyproj pandas opencv-python-headless
-python scripts/build_upazilas.py PDF_ROOT partition.pkl SITE/upazila/data     # partition: see "Web map"
-```
-
-`data/report.json` records, per sheet, the feature counts and any warning. The page has its own map style
-(colours, line weights, symbols); the zoom at which each class appears is the `FROM` table in the page.
-Type is Anek Latin (SIL OFL, `web/upazila/fonts/OFL.txt`); glyph files come from `scripts/build_glyphs.py`.
-
-`build_upazila_page.py` and `build_upazila_vector.py` are the earlier single-sheet route (it keeps the printed
-LGED styling); the pages above do not use them.
