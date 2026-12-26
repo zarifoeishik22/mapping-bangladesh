@@ -35,7 +35,8 @@ export function join(geoms) {
   last.AddPaths(merged, C.PolyType.ptSubject, true);
   last.Execute(C.ClipType.ctUnion, tree, C.PolyFillType.pftNonZero, C.PolyFillType.pftNonZero);
   const polys = C.JS.PolyTreeToExPolygons(tree).filter(e => Math.abs(C.Clipper.Area(e.outer)) > 4e4 * K * K * .01);
-  const coords = polys.map(e => [close(e.outer.map(inv)), ...e.holes.filter(h => Math.abs(C.Clipper.Area(h)) > 2e4 * K * K).map(h => close(h.map(inv)))]);
+  // between several areas, a hole under 1 sq km is a mismatch of outlines, not a place somebody left out
+  const coords = polys.map(e => [close(e.outer.map(inv)), ...e.holes.filter(h => Math.abs(C.Clipper.Area(h)) > (geoms.length > 1 ? 1.2e6 : 2e4) * K * K).map(h => close(h.map(inv)))]);
   const geometry = { type: 'MultiPolygon', coordinates: coords };
   const world = [[60, 0], [120, 0], [120, 45], [60, 45], [60, 0]];
   const mask = { type: 'MultiPolygon', coordinates: [[world, ...coords.map(p => p[0])], ...coords.flatMap(p => p.slice(1).map(h => [h]))] };
