@@ -37,13 +37,13 @@
   </section>
 
   <section id="t-layers" role="tabpanel" hidden>
-    <h2>Base map</h2>
-    <div class="seg" id="base" role="radiogroup" aria-label="Base map"><button data-v="lged">LGED</button><button data-v="osm">OpenStreetMap</button><button data-v="plain">None</button></div>
     <h2>Quick start</h2>
-    <div class="pills" id="presets"><button data-v="all">Everything</button><button data-v="admin">Boundaries and names</button><button data-v="roads">Roads</button><button data-v="services">Schools and health</button><button data-v="outline">Outline only</button></div>
-    <h2>Detail</h2>
-    <div class="seg" id="detail" role="radiogroup" aria-label="Detail"><button data-v="1">Bold</button><button data-v="1.4">Normal</button><button data-v="2">Fine</button><button data-v="2.8">Finest</button></div>
-    <p class="hint">Finer shows more roads and places, in smaller type.</p>
+    <div class="pills" id="presets"><button data-v="fit">Suited to this area</button><button data-v="all">Everything</button><button data-v="admin">Boundaries and names</button><button data-v="roads">Roads</button><button data-v="services">Schools and health</button><button data-v="outline">Outline only</button></div>
+    <p class="hint">Whatever you switch on shows on the map, at any scale. Names show where there is room for them.</p>
+    <h2>Drawing size</h2>
+    <div class="seg" id="detail" role="radiogroup" aria-label="Drawing size"><button data-v="1">Bold</button><button data-v="1.4">Normal</button><button data-v="2">Fine</button><button data-v="2.8">Finest</button></div>
+    <div class="line"><span>Symbols</span><input type="range" id="symbols" min="0.5" max="2" step="0.1" aria-label="Symbol size"></div>
+    <label class="row"><span class="t">Tinted land</span><input type="checkbox" class="switch" id="tint"></label>
     <div id="layers"></div>
   </section>
 
@@ -75,8 +75,8 @@
   </section>
 
   <footer>
-    <div class="line"><select id="format" aria-label="File type"><option value="png">PNG picture</option><option value="pdf">PDF</option><option value="jpg">JPG picture</option></select><select id="dpi" aria-label="Quality"><option value="150">Screen, 150 dpi</option><option value="300">Print, 300 dpi</option></select></div>
-    <button id="export" class="big">Export map</button>
+    <div class="line"><select id="format" aria-label="File type"><option value="png">PNG picture</option><option value="jpg">JPG picture</option><option value="pdf">PDF (flat picture)</option></select><select id="dpi" aria-label="Quality"><option value="150">Screen, 150 dpi</option><option value="300">Print, 300 dpi</option></select></div>
+    <button id="export" class="big">Download map</button>
     <p class="hint" id="status" role="status"></p>
   </footer>
 </aside>
