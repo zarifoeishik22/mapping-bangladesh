@@ -35,7 +35,8 @@ def missing(admin, nodata, adm3, adm2):
         if len(kin):
             district, division = kin.district.mode()[0], kin.division.mode()[0]
         else:                                                             # a district with no LGED map at all
-            district, division = title, own.division.iloc[own.distance(home).values.argmin()]
+            district = title
+            division = title if title in set(own.division) else own.division.iloc[own.distance(home).values.argmin()]
         # LGED draws no maps inside the metropolitan areas; those thanas are small
         city = district in ('Dhaka', 'Chittagong', 'Khulna', 'Rajshahi') and r.geometry.area < 75e6
         rows.append(dict(id='%s/%s/%s' % (slug(division), slug(district), slug(r.shapeName)), name=r.shapeName, district=district,

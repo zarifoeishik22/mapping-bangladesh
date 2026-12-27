@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FCFBF7">
 <title>Mapping Bangladesh</title>
-<meta name="description" content="One zoomable map of Bangladesh stitched from LGED upazila maps: boundaries, roads, rivers, settlements, schools, clinics and more.">
+<meta name="description" content="One zoomable map of Bangladesh: boundaries, roads, rivers, settlements, schools, clinics and more.">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
   @font-face { font-family: Anek; font-weight: 400; font-display: swap; src: url(fonts/anek-400.woff2) format("woff2"); }
@@ -45,9 +45,6 @@
   .bar { display: flex; gap: 6px; margin-top: 12px; }
   .pill { border: 1px solid #E2DED4; background: #fff; border-radius: 99px; padding: 3px 12px; font-weight: 500; font-size: 13px; }
   .pill:hover { border-color: var(--accent); color: var(--accent); }
-  .seg { display: flex; background: #F3F1EB; border-radius: 10px; padding: 3px; margin-top: 11px; }
-  .seg button { flex: 1; border: 0; background: none; border-radius: 8px; padding: 4px; font-weight: 500; }
-  .seg button[aria-checked=true] { background: #fff; color: var(--accent); font-weight: 600; box-shadow: 0 1px 3px rgba(35,39,51,.18); }
   #top { position: absolute; z-index: 8; right: 14px; top: 14px; display: flex; gap: 8px; }
   #top a, #top button { border: 0; border-radius: 99px; padding: 9px 17px; font-weight: 600; text-decoration: none; box-shadow: var(--shadow); background: #fff; color: var(--ink); }
   #top a { background: var(--accent); color: #fff; } #top a:hover { background: #55366E; }
@@ -113,14 +110,13 @@
     <div class="sub" id="sub">Zoom in, or search for a place</div>
     <button id="close" title="Hide layers" aria-label="Hide layers"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
     <div class="find"><input id="q" type="search" placeholder="Find a union, upazila or district…" autocomplete="off" aria-label="Find a union, upazila or district"><ul id="hits"></ul></div>
-    <div class="seg" id="base" role="radiogroup" aria-label="Base map"><button role="radio" data-v="lged">LGED</button><button role="radio" data-v="osm">OpenStreetMap</button></div>
     <div class="bar"><button class="pill" id="allOn">Show all</button><button class="pill" id="allOff">Hide all</button><button class="pill" id="home">Whole country</button></div>
   </header>
   <div id="layers"><p id="notes"></p></div>
 </aside>
 <button id="open"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 2l7 3.8-7 3.8-7-3.8z"/><path d="M2 9.4l7 3.8 7-3.8M2 12.6l7 3.8 7-3.8"/></svg>Layers</button>
 <div id="top"><a id="make" href="make/">Make a map</a><span id="account"></span></div>
-<div id="foot"><span id="ll"></span><span>Data: LGED<span class="long"> upazila maps</span> · <span class="long">some outlines: </span>geoBoundaries<span class="long"> (CC BY 4.0)</span> · <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a></span></div>
+<div id="foot"><span id="ll"></span><span>Based on LGED boundaries and roads, and <a href="https://www.openstreetmap.org/copyright" style="color:inherit">© OpenStreetMap contributors</a><span class="long"> · some outlines geoBoundaries, CC BY 4.0</span></span></div>
 <script src="config.js"></script>
 <script src="lib/maplibre-gl.js"></script>
 <script type="module">
@@ -166,9 +162,9 @@ import * as account from './app/account.js';
   // ---------- layer panel (it is also the legend)
   const sw = () => { const i = document.createElement('input'); i.type = 'checkbox'; i.className = 'switch'; i.checked = true; return i; };
   const groups = [], rows = [];
-  for (const [title, items, id] of LEGEND) {
+  for (const [title, items] of LEGEND) {
     const g = { items: items.map(([key, label]) => ({ key, label })) }; groups.push(g);
-    const d = document.createElement('details'); d.open = true; if (id === 'osm') { d.hidden = true; g.box = d; }
+    const d = document.createElement('details'); d.open = true;
     const sum = document.createElement('summary');
     const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = title;
     g.cb = sw(); g.cb.setAttribute('aria-label', 'All ' + title); g.cb.onclick = ev => ev.stopPropagation();
@@ -192,22 +188,11 @@ import * as account from './app/account.js';
     const n = g.items.filter(c => c.cb.checked).length;
     g.cb.checked = n === g.items.length; g.cb.indeterminate = n > 0 && n < g.items.length;
   }
-  // ---------- base map: LGED's own drawing, or OpenStreetMap from our own tiles
-  const byKey = Object.fromEntries(rows.map(r => [r.c.key, r.c])); let base, before = {};
-  function setBase(b) {
-    if (b === base) return;
-    const osm = b === 'osm', first = base === undefined;
-    if (osm) before = Object.fromEntries(Style.GROUND.map(k => [k, byKey[k].cb.checked]));
-    if (!first || osm) Style.GROUND.forEach(k => byKey[k].set(osm ? false : before[k]));
-    Style.OSM_GROUND.forEach(k => byKey[k].set(osm)); if (first) off.forEach(k => { if (!Style.OSM_GROUND.includes(k)) byKey[k].set(false); });
-    groups.forEach(g => { sync(g); if (g.box) g.box.hidden = !osm; }); base = b; zoomState();
-    for (const x of $('base').children) x.setAttribute('aria-checked', x.dataset.v === b);
-  }
-  $('base').onclick = ev => { if (ev.target.dataset.v) setBase(ev.target.dataset.v); };
-  const all = on => { groups.filter(g => !g.box || base === 'osm').forEach(g => { g.items.forEach(c => c.set(on)); sync(g); }); zoomState(); };
+  const all = on => { groups.forEach(g => { g.items.forEach(c => c.set(on)); sync(g); }); zoomState(); };
+  rows.forEach(({ c }) => { if (off.has(c.key)) c.set(false); }); groups.forEach(sync);
   $('allOn').onclick = () => all(true); $('allOff').onclick = () => all(false);
   function zoomState() { const z = map.getZoom(); rows.forEach(({ c, lab }) => lab.classList.toggle('later', c.cb.checked && z < from(c.key))); }
-  map.on('zoom', zoomState); zoomState(); setBase('lged');
+  map.on('zoom', zoomState); zoomState();
 
   // ---------- the panel heading follows the map: name the upazila in the middle of the view
   let shown;
@@ -220,7 +205,7 @@ import * as account from './app/account.js';
     $('crumb').textContent = u ? 'Bangladesh  /  ' + u.division + ' division' : 'Mapping Bangladesh';
     $('title').textContent = u ? u.name : 'Bangladesh';
     $('sub').textContent = u ? u.district + ' district' : 'Zoom in, or search for a place';
-    $('notes').textContent = u ? u.notes.join(' ') : 'Hatched areas have no LGED map. Not an official boundary reference.';
+    $('notes').textContent = u ? u.notes.join(' ') : 'Not an official boundary reference.';
     $('make').href = 'make/' + (u ? '?u=' + encodeURIComponent(u.id) : '');
     document.title = u ? u.name + ' · Mapping Bangladesh' : 'Mapping Bangladesh';
   }
@@ -229,7 +214,7 @@ import * as account from './app/account.js';
   // ---------- search
   const UNIONS = []; let asked;      // the long list of unions is fetched the first time someone searches
   $('q').onfocus = () => { asked ||= fetch('areas/index.json').then(r => r.json()).then(l => { for (const [id, name, k, ...bbox] of l) if (k !== 'x') { const u = UPAZILA.get(id.split('~')[0]); if (u) UNIONS.push({ kind: k === 'm' ? 'town' : 'union', name, district: u.district, up: u.name, bbox }); } show(); }).catch(() => {}); };
-  const KIND = { union: p => 'Union, ' + p.up + ', ' + p.district, town: p => p.up + ', ' + p.district, upazila: p => p.district + ' district' + (p.nomap ? ' (no LGED map)' : ''), district: () => 'District', division: () => 'Division' };
+  const KIND = { union: p => 'Union, ' + p.up + ', ' + p.district, town: p => p.up + ', ' + p.district, upazila: p => p.district + ' district', district: () => 'District', division: () => 'Division' };
   const go = p => { $('q').value = ''; $('hits').innerHTML = ''; if (matchMedia('(max-width: 760px)').matches) document.body.classList.add('closed');
     map.fitBounds(p.bbox, { padding: pad(), duration: 1400 }); };
   let cur = 0, list = [];

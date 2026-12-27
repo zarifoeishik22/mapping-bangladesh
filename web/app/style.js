@@ -5,31 +5,43 @@
 export const C = {
   outside: '#EEEBE4', land: '#FCFBF7', village: '#F3E0D5', water: '#A9D6EA', stream: '#90C7E0',
   bUnion: '#937AAE', intl: '#3B3340', bank: '#B08A66', rail: '#5F5F6B', char: '#F0E5C6', forest: '#D2E5C0', hill: '#E9E0D2', bUpazila: '#64427F', wash: '#9467BD',
+  park: '#DBEACB', works: '#EAE3E9', metro: '#7A5C8E', street: ['#FFFFFF', '#C3BEB3'], path: '#B7AC9B',
   national: ['#FFAB3D', '#B9650C'], zila: ['#FFD45C', '#BF8E15'], regional: ['#FFC04A', '#B87A0E'], upz: ['#F79B85', '#C6624C'], un: ['#FFFFFF', '#8793AA'], vill: '#A89E90',
 };
 
 // ---------- what appears at which zoom: the country first, then more as you go closer
 export const FROM = {
-  rd_regional: 6.5, hq_district: 6.5, railway: 7.5, rd_zila: 8, lbl_upazila: 9.3, hq_upazila: 9.3, rd_upz_p: 9.6, rd_upz_k: 9.6,
-  settlement: 10, b_union: 10.3, b_municipal: 10.3, hq_union: 10.6, growth: 10.6, lbl_union: 10.8, embankment: 11.2,
-  river_small: 11.6, rd_un_p: 11.6, rd_un_k: 11.6, market: 11.8, uhc: 11.8, police: 11.8, college: 11.8, post: 11.8, fwc: 11.8,
-  lbl_place: 12.3,
-  rd_va_p: 12.6, rd_va_k: 12.6, high: 12.8, madrasa: 12.8, mosque: 12.8, clinic: 12.8, ashrayan: 12.8,
-  rd_vb_p: 13.4, rd_vb_k: 13.4, primary: 13.5, school: 13.5,
-  // OpenStreetMap
-  o_station: 9.5, o_ferry: 10.8, o_bus: 11.8, o_hospital: 11.8, o_university: 11.8, o_fire: 12.6, o_temple: 12.8, o_church: 12.8, o_pagoda: 12.8,
-  o_sight: 12.4, o_bank: 13.8, o_rivername: 8.5,
+  rd_regional: 6.5, hq_district: 6.5, b_upazila: 7, railway: 7.5, rd_zila: 8, lbl_river: 8.5, metro: 9, lbl_upazila: 9.3, hq_upazila: 9.3, station: 9.5, rd_upz_p: 9.6, rd_upz_k: 9.6,
+  settlement: 10, b_union: 10.3, b_municipal: 10.3, hq_union: 10.6, growth: 10.6, lbl_union: 10.8, ferry: 10.8, embankment: 11.2,
+  river_small: 11.6, rd_un_p: 11.6, rd_un_k: 11.6, market: 11.8, uhc: 11.8, police: 11.8, college: 11.8, post: 11.8, fwc: 11.8, bus: 11.8, hospital: 11.8, university: 11.8,
+  rd_street: 12, lbl_place: 12.3, sight: 12.4, lbl_road: 12.5,
+  rd_va_p: 12.6, rd_va_k: 12.6, fire: 12.6, high: 12.8, madrasa: 12.8, mosque: 12.8, clinic: 12.8, ashrayan: 12.8, temple: 12.8, church: 12.8, pagoda: 12.8,
+  pond: 13, rd_path: 13, rd_vb_p: 13.4, rd_vb_k: 13.4, primary: 13.5, school: 13.5, bank: 13.8,
+};
+// ---------- the map maker shows whatever is switched on, from any distance.  class -> the zoom from which the ordinary tiles
+// hold every feature of it, and the theme of far/ tiles used below that (the same numbers as in scripts/build_tiles.py)
+export const THEMES = { land: 9, road: 10, lane: 10, khal: 10, pond: 10, point: 10, name: 10 };
+const all = (theme, list) => Object.fromEntries(Object.entries(list).map(([c, z]) => [c, [z, theme]]));
+const FAR = {
+  ...all('land', { river_wide: 10, forest: 10, hill: 10, char: 10, settlement: 10, waterbody: 11, park: 11, works: 11 }), pond: [13, 'pond'], river_small: [11, 'khal'],
+  ...all('road', { rd_regional: 6, rd_zila: 7, railway: 7, metro: 8, rd_upz_p: 9, rd_upz_k: 9, b_union: 10, b_municipal: 10, embankment: 11, rd_un_p: 11, rd_un_k: 11 }),
+  ...all('lane', { rd_va_p: 12, rd_va_k: 12, rd_street: 12, rd_vb_p: 13, rd_vb_k: 13, rd_path: 13 }),
+  ...all('point', { hq_district: 6, airport: 6, hq_upazila: 8, station: 8, ferry: 9, hq_union: 10, growth: 10, bus: 10, market: 11, uhc: 11, police: 11, college: 11, post: 11, fwc: 11, hospital: 11, university: 11, fire: 11,
+    high: 12, madrasa: 12, mosque: 12, clinic: 12, ashrayan: 12, temple: 12, church: 12, pagoda: 12, sight: 12, primary: 13, school: 13, bank: 13 }),
+  ...all('name', { lbl_upazila: 8, lbl_union: 10, lbl_place: 12, river: 8, main: 13, street: 13 }),
 };
 export const from = k => FROM[k] || 0;
 const grow = (...s) => ['interpolate', ['exponential', 1.45], ['zoom'], ...s];
 
 // ---------- roads: size and colour say the class; solid = pucca, dashed = katcha
-const Z = [6, 9, 11, 14, 16];
+const Z = [6, 9, 11, 14, 16], EDGE = { 6: .4, 9: .7, 11: 1.2, 12: .8, 14: 2, 16: 2.6 };          // EDGE: the darker rim, both sides together
 export const ROADS = [   // least important first
+  { c: 'rd_path', z: [13, 16], w: [.7, 2], col: C.path, katcha: true },
   { c: 'rd_vb_p', z: [13.4, 16], w: [.8, 2.4], col: C.vill },
   { c: 'rd_vb_k', z: [13.4, 16], w: [.8, 2.4], col: C.vill, katcha: true },
   { c: 'rd_va_p', z: [12.5, 14, 16], w: [1, 2, 3.8], col: C.vill },
   { c: 'rd_va_k', z: [12.5, 14, 16], w: [1, 2, 3.8], col: C.vill, katcha: true },
+  { c: 'rd_street', z: [12, 14, 16], w: [.6, 2.2, 6], col: C.street, cased: true },
   { c: 'rd_un_k', w: [.3, .5, .9, 3, 6], col: C.un, cased: true, katcha: true },
   { c: 'rd_un_p', w: [.3, .5, .9, 3, 6], col: C.un, cased: true },
   { c: 'rd_upz_k', w: [.3, .5, 1.2, 4, 8], col: C.upz, cased: true, katcha: true },
@@ -62,69 +74,39 @@ export const ICON = {
   hq_union: svg(`<circle cx="12" cy="12" r="5" fill="#fff" stroke="${C.bUpazila}" stroke-width="2.6"/>`),
   hq_district: badge('#3E2A55', stroke('M12 6.4a5.6 5.6 0 1 0 0 11.2a5.6 5.6 0 0 0 0-11.2z', 1.6) + solid('M12 9.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 0 0 0-4.8z')),
   school: badge(EDU, solid('M12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 0 0 0-6.8z')),
-  o_airport: badge('#4A5E86', solid('M12 5.8c.7 0 1 .8 1 1.7v2.7l4.6 2.7v1.5l-4.6-1.4v2.6l1.3 1v1.1L12 17.2l-2.3.5v-1.1l1.3-1V13l-4.6 1.4v-1.5L11 10.2V7.5c0-.9.3-1.7 1-1.7z')),
-  o_station: badge('#4A5E86', solid('M8.3 6.8h7.4a1 1 0 0 1 1 1v6.2a1.4 1.4 0 0 1-1.4 1.4H8.7a1.4 1.4 0 0 1-1.4-1.4V7.8a1 1 0 0 1 1-1z') + `<path d="M8.9 8.6h6.2v2.7H8.9z" fill="#4A5E86"/>` + stroke('M9 17.3l1-1.6M15 17.3l-1-1.6', 1.2)),
-  o_ferry: badge('#2C7FA8', solid('M6.3 12.2l5.7-1.9 5.7 1.9-1.6 3.7H7.9z') + stroke('M9.2 10.6V8.4h5.6v2.2M12 8.2V6.6', 1.3)),
-  o_bus: badge('#4A5E86', solid('M8 7h8a1 1 0 0 1 1 1v7H7V8a1 1 0 0 1 1-1z') + `<path d="M8.3 8.6h7.4v3H8.3z" fill="#4A5E86"/>` + stroke('M8.8 16.3v.6M15.2 16.3v.6', 1.6)),
-  o_hospital: badge('#B93350', solid('M10.4 6.8h3.2v3.6h3.6v3.2h-3.6v3.6h-3.2v-3.6H6.8v-3.2h3.6z')),
-  o_university: badge(EDU, solid('M5.6 9.8L12 6.8l6.4 3L12 12.8z') + stroke('M8.3 11.8v4.4h7.4v-4.4M17.6 10.4v4', 1.3)),
-  o_fire: badge('#C4512D', solid('M12.4 6c.3 2.4 3.6 3.6 3.6 7a4 4 0 0 1-8 0c0-1.5.8-2.6 1.7-3.4c.1 1 .5 1.5 1.1 1.8c-.2-2 .3-4 1.6-5.4z')),
-  o_temple: badge('#B0662B', solid('M12 5.8l1.2 3.2h1.6l1 3h1.2v4.8H7v-4.8h1.2l1-3h1.6z') + `<path d="M11 13.6h2v3.2h-2z" fill="#B0662B"/>`),
-  o_church: badge('#6D6FA3', solid('M11.2 5.8h1.6v1.5h1.5v1.5h-1.5v1.6l3.7 2.5v3.9H7.5v-3.9l3.7-2.5V8.8H9.7V7.3h1.5z')),
-  o_pagoda: badge('#A87D1E', solid('M12 5.6l.9 2.8 3 1.6-1.5.3 2.6 2.7-1.5.2v3.6h-7v-3.6L7 13l2.6-2.7L8.1 10l3-1.6z')),
-  o_sight: badge('#7A5C8E', stroke('M7 16.8h10M8 9.2h8L12 6.6zM8.9 9.6v5.6M12 9.6v5.6M15.1 9.6v5.6', 1.3)),
-  o_bank: badge('#5C6B53', stroke('M7 16.8h10', 1.4) + '<text x="12" y="14.6" font-family="Arial" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">৳</text>'),
+  airport: badge('#4A5E86', solid('M12 5.8c.7 0 1 .8 1 1.7v2.7l4.6 2.7v1.5l-4.6-1.4v2.6l1.3 1v1.1L12 17.2l-2.3.5v-1.1l1.3-1V13l-4.6 1.4v-1.5L11 10.2V7.5c0-.9.3-1.7 1-1.7z')),
+  station: badge('#4A5E86', solid('M8.3 6.8h7.4a1 1 0 0 1 1 1v6.2a1.4 1.4 0 0 1-1.4 1.4H8.7a1.4 1.4 0 0 1-1.4-1.4V7.8a1 1 0 0 1 1-1z') + `<path d="M8.9 8.6h6.2v2.7H8.9z" fill="#4A5E86"/>` + stroke('M9 17.3l1-1.6M15 17.3l-1-1.6', 1.2)),
+  ferry: badge('#2C7FA8', solid('M6.3 12.2l5.7-1.9 5.7 1.9-1.6 3.7H7.9z') + stroke('M9.2 10.6V8.4h5.6v2.2M12 8.2V6.6', 1.3)),
+  bus: badge('#4A5E86', solid('M8 7h8a1 1 0 0 1 1 1v7H7V8a1 1 0 0 1 1-1z') + `<path d="M8.3 8.6h7.4v3H8.3z" fill="#4A5E86"/>` + stroke('M8.8 16.3v.6M15.2 16.3v.6', 1.6)),
+  hospital: badge('#B93350', solid('M10.4 6.8h3.2v3.6h3.6v3.2h-3.6v3.6h-3.2v-3.6H6.8v-3.2h3.6z')),
+  university: badge(EDU, solid('M5.6 9.8L12 6.8l6.4 3L12 12.8z') + stroke('M8.3 11.8v4.4h7.4v-4.4M17.6 10.4v4', 1.3)),
+  fire: badge('#C4512D', solid('M12.4 6c.3 2.4 3.6 3.6 3.6 7a4 4 0 0 1-8 0c0-1.5.8-2.6 1.7-3.4c.1 1 .5 1.5 1.1 1.8c-.2-2 .3-4 1.6-5.4z')),
+  temple: badge('#B0662B', solid('M12 5.8l1.2 3.2h1.6l1 3h1.2v4.8H7v-4.8h1.2l1-3h1.6z') + `<path d="M11 13.6h2v3.2h-2z" fill="#B0662B"/>`),
+  church: badge('#6D6FA3', solid('M11.2 5.8h1.6v1.5h1.5v1.5h-1.5v1.6l3.7 2.5v3.9H7.5v-3.9l3.7-2.5V8.8H9.7V7.3h1.5z')),
+  pagoda: badge('#A87D1E', solid('M12 5.6l.9 2.8 3 1.6-1.5.3 2.6 2.7-1.5.2v3.6h-7v-3.6L7 13l2.6-2.7L8.1 10l3-1.6z')),
+  sight: badge('#7A5C8E', stroke('M7 16.8h10M8 9.2h8L12 6.6zM8.9 9.6v5.6M12 9.6v5.6M15.1 9.6v5.6', 1.3)),
+  bank: badge('#5C6B53', stroke('M7 16.8h10', 1.4) + '<text x="12" y="14.6" font-family="Arial" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">৳</text>'),
   hq_upazila: badge(C.bUpazila, solid('M12 6.4l1.6 3.6 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9-2.9-2.6 3.9-.4z')),
 };
-export const OSM_POINTS = ['o_bank', 'o_sight', 'o_pagoda', 'o_church', 'o_temple', 'o_fire', 'o_university', 'o_bus', 'o_hospital', 'o_ferry', 'o_station', 'o_airport'];
-export const POINTS = ['school', 'primary', 'clinic', 'madrasa', 'high', 'mosque', 'ashrayan', 'post', 'college', 'police', 'fwc', 'uhc', 'market', 'growth', 'hq_union', 'hq_upazila', 'hq_district'];
+export const POINTS = ['bank', 'school', 'primary', 'clinic', 'madrasa', 'sight', 'pagoda', 'church', 'temple', 'high', 'mosque', 'ashrayan', 'post', 'college', 'fire', 'university', 'police', 'fwc', 'bus', 'hospital', 'uhc', 'market', 'growth', 'ferry', 'station', 'airport', 'hq_union', 'hq_upazila', 'hq_district'];   // least important first
 const MUST = new Set(['market', 'growth', 'hq_union', 'hq_upazila', 'hq_district']);   // never hidden by their own names
 
-// ---------- OpenStreetMap: the second base map, from our own tiles
-export const O = {
-  wood: '#C9DFB4', green: '#DBEACB', farm: '#F6F2E2', built: '#EEE9E2', works: '#EAE3E9', wet: '#D3E6DF', water: '#A9D6EA',
-  trunk: ['#F6A85E', '#C9742A'], primary: ['#FACB7C', '#CC9438'], secondary: ['#FCE9A6', '#CDB155'], tertiary: ['#FFFFFF', '#B9B3A6'], minor: ['#FFFFFF', '#CFCABF'], path: '#B7AC9B',
-};
-const OSM_ROADS = [
-  ['minor', 12, [12, 14, 16], [.6, 2.2, 6]], ['tertiary', 10, [10, 12, 14, 16], [.6, 1.6, 4, 8]], ['secondary', 8, [8, 10, 12, 14, 16], [.5, 1.1, 2.4, 5, 9.5]],
-  ['primary', 6, [6, 9, 12, 14, 16], [.5, 1.3, 3, 6, 11]], ['trunk', 5, [5, 7, 9, 12, 14, 16], [.6, 1, 1.8, 3.6, 7, 12.5]],
-];
-function osmBase(add) {
-  const is = c => ['==', ['get', 'c'], c], L = (key, l) => add(key, { source: 'osm', ...l });
-  const round = { 'line-join': 'round', 'line-cap': 'round' };
-  L('o_land', { id: 'o_land', type: 'fill', 'source-layer': 'o_land', paint: { 'fill-antialias': false, 'fill-color': ['match', ['get', 'c'], 'wood', O.wood, 'green', O.green, 'farm', O.farm, 'built', O.built, O.works] } });
-  L('o_water', { id: 'o_waterway', type: 'line', 'source-layer': 'o_waterway', layout: round, paint: { 'line-color': '#9CCDE4',
-    'line-width': ['interpolate', ['exponential', 1.5], ['zoom'], 7, ['match', ['get', 'c'], 'river', .6, .2], 12, ['match', ['get', 'c'], 'river', 1.6, .8], 16, ['match', ['get', 'c'], 'river', 6, 2.4]] } });
-  L('o_water', { id: 'o_water', type: 'fill', 'source-layer': 'o_water', paint: { 'fill-antialias': false, 'fill-color': ['match', ['get', 'c'], 'wet', O.wet, O.water] } });
-  L('o_road', { id: 'o_path', type: 'line', 'source-layer': 'o_road', minzoom: 13, filter: is('path'), paint: { 'line-color': O.path, 'line-width': grow(13, .7, 16, 2), 'line-dasharray': [3, 1.8] } });
-  const w = (z, v, more = 0) => grow(...z.flatMap((q, i) => [q, v[i] + (more && [.4, .7, 1.1, 1.6, 2, 2.4][i + 6 - z.length])]));
-  for (const [c, z0, z, v] of OSM_ROADS) L('o_road', { id: 'o_' + c + '-casing', type: 'line', 'source-layer': 'o_road', minzoom: z0, filter: is(c), layout: round, paint: { 'line-color': O[c][1], 'line-width': w(z, v, 1) } });
-  for (const [c, z0, z, v] of OSM_ROADS) L('o_road', { id: 'o_' + c, type: 'line', 'source-layer': 'o_road', minzoom: z0, filter: is(c), layout: round, paint: { 'line-color': O[c][0], 'line-width': w(z, v) } });
-  L('o_rail', { id: 'o_rail', type: 'line', 'source-layer': 'o_rail', minzoom: 7, layout: round, paint: { 'line-color': ['match', ['get', 'c'], 'metro', '#7A5C8E', C.rail], 'line-width': grow(7, .7, 9, 1.4, 11, 2.2, 16, 5) } });
-  L('o_rail', { id: 'o_rail-ties', type: 'line', 'source-layer': 'o_rail', minzoom: 9, filter: is('rail'), layout: { 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': grow(9, .6, 11, 1, 16, 3), 'line-dasharray': [3, 3] } });
-}
-
-// Names from OpenStreetMap are in English or in Bangla.  MapLibre cannot join Bangla letters, so Bangla names are
+// Some names are in English, some in Bangla.  MapLibre cannot join Bangla letters, so Bangla names are
 // drawn by the browser into small pictures (textImage) and placed as icons.
 const bn = (size, colour, weight = 600) => ['concat', `txt|${size}|${colour}|${weight}|`, ['get', 'b']];
-function osmNames(add) {
-  const halo = { 'text-halo-color': 'rgba(252,251,247,.95)', 'text-halo-width': 1.7 };
-  const both = (key, id, sl, minzoom, filter, o) => {
-    const placed = o.along ? { 'symbol-placement': 'line', 'symbol-spacing': o.along } : {};
-    const sort = o.sort ? { 'symbol-sort-key': ['coalesce', ['get', 'r'], 0] } : {};
-    add(key, { id, type: 'symbol', source: 'osm', 'source-layer': sl, minzoom, filter: ['all', filter, ['has', 'n']],
-      layout: { 'text-field': ['get', 'n'], 'text-font': [o.font], 'text-size': o.size, 'text-max-width': 8, 'text-letter-spacing': o.space || 0, ...placed, ...sort }, paint: { 'text-color': o.colour, ...halo } });
-    add(key, { id: id + '-bn', type: 'symbol', source: 'osm', 'source-layer': sl, minzoom, filter: ['all', filter, ['has', 'b']],
-      layout: { 'icon-image': bn(o.px, o.colour, o.weight || 600), 'icon-rotation-alignment': o.along ? 'map' : 'viewport', 'icon-keep-upright': true, ...placed, ...sort } });
+const HALO = { 'text-halo-color': 'rgba(252,251,247,.95)', 'text-halo-width': 1.8 };
+function names(add) {
+  const both = (key, tile, id, sl, minzoom, o) => {
+    const placed = o.along ? { 'symbol-placement': 'line', 'symbol-spacing': o.along } : { 'symbol-sort-key': ['coalesce', ['get', 'r'], 0] }, is = ['==', ['get', 'c'], tile];
+    if (!o.latin) add(key, { id, type: 'symbol', 'source-layer': sl, minzoom, filter: ['all', is, ['has', 'n']],
+      layout: { 'text-field': ['get', 'n'], 'text-font': [o.font], 'text-size': o.size, 'text-max-width': 8, 'text-letter-spacing': o.space || 0, ...placed }, paint: { 'text-color': o.colour, ...HALO } }, tile);
+    add(key, { id: id + '-bn', type: 'symbol', 'source-layer': sl, minzoom, filter: ['all', is, ['has', 'b']],
+      layout: { 'icon-image': bn(o.px, o.colour, o.weight || 600), 'icon-rotation-alignment': o.along ? 'map' : 'viewport', 'icon-keep-upright': true, ...placed } }, tile);
   };
-  const one = c => ['==', ['get', 'c'], c], any = (...c) => ['in', ['get', 'c'], ['literal', c]];
-  both('o_names', 'o_roadname', 'o_road', 12.5, any('trunk', 'primary', 'secondary', 'tertiary'), { along: 320, font: 'Anek Medium', size: 11.5, px: 13, colour: '#6A5D49', weight: 500 });
-  both('o_names', 'o_streetname', 'o_road', 14.5, one('minor'), { along: 260, font: 'Anek Medium', size: 11, px: 12, colour: '#6A6358', weight: 500 });
-  both('o_rivername', 'o_rivername', 'o_waterway', 8.5, one('river'), { along: 420, font: 'Anek Medium', size: ['interpolate', ['linear'], ['zoom'], 9, 11, 14, 14.5], px: 14, colour: '#2E7598', space: .06, weight: 500 });
-  both('o_names', 'o_hamlet', 'o_place', 13, one('hamlet'), { sort: 1, font: 'Anek Medium', size: 11.5, px: 13, colour: '#5B606B', weight: 500 });
-  both('o_names', 'o_village', 'o_place', 11.5, any('village', 'suburb'), { sort: 1, font: 'Anek Medium', size: 12.5, px: 14, colour: '#454A55', weight: 500 });
-  both('o_names', 'o_town', 'o_place', 8, one('town'), { sort: 1, font: 'Anek SemiBold', size: ['interpolate', ['linear'], ['zoom'], 8, 11.5, 13, 17], px: 16, colour: '#2C3040' });
-  both('o_names', 'o_city', 'o_place', 5, one('city'), { sort: 1, font: 'Anek Bold', size: ['interpolate', ['linear'], ['zoom'], 6, 12, 12, 21], px: 18, colour: '#1D2130', weight: 700 });
+  both('lbl_road', 'main', 'roadname', 'roadname', 12.5, { along: 320, font: 'Anek Medium', size: 11.5, px: 13, colour: '#6A5D49', weight: 500 });
+  both('lbl_road', 'street', 'streetname', 'roadname', 14.5, { along: 260, font: 'Anek Medium', size: 11, px: 12, colour: '#6A6358', weight: 500 });
+  both('lbl_river', 'river', 'rivername', 'rivername', 8.5, { along: 420, font: 'Anek Medium', size: ['interpolate', ['linear'], ['zoom'], 9, 11, 14, 14.5], px: 14, colour: '#2E7598', space: .06, weight: 500 });
+  both('lbl_place', 'lbl_place', 'placename', 'label', 11.8, { latin: true, px: 14, colour: '#454A55', weight: 500 });
 }
 
 // "txt|size|colour|weight|words" -> a crisp picture of the words, in any script
@@ -142,29 +124,47 @@ export function textImage(id) {
   return { image: g.getImageData(0, 0, cv.width, cv.height), pixelRatio: R };
 }
 
+// lines get finer and symbols smaller towards the country view, down to coloured dots
+const thinner = (e, k) => Array.isArray(e) && e[0] === 'interpolate' && e[3] > 6 ? [...e.slice(0, 3), 5, e[4] * k, ...e.slice(3)] : e;
+const HELD = /^(ferry|station|airport)-name$/;                              // names of stations are too long for a small-scale map
+const BIG = new Set(['hq_district', 'hq_upazila', 'airport', 'growth', 'station', 'uhc']);
+export const iconSize = (c, k = 1) => ['interpolate', ['linear'], ['zoom'], ...[[5, .12], [7, .2], [9, .32], [10.5, .47], [12, .66], [14, .94], [16, 1.15]].flatMap(([z, v]) => [z, k * (BIG.has(c) ? Math.min(1.15, v * 1.5) : v)])];
+
 // ---------- map layers, bottom to top.  ids: legend class -> map layer ids
-export function buildLayers() {
+// everywhere: the map maker's version, in which nothing waits for a zoom level and no symbol gives way to another
+export function buildLayers(everywhere = false) {
   const layers = [{ id: 'bg', type: 'background', paint: { 'background-color': C.outside } }];
   const ids = {};                                   // legend class -> map layer ids
-  const add = (c, l) => { if (l.type !== 'background') l.source ||= 't'; if (from(c)) l.minzoom = from(c); layers.push(l); if (c) (ids[c] ||= []).push(l.id); };
+  const keep = (c, l) => { layers.push(l); if (c) (ids[c] ||= []).push(l.id); };
+  const add = (c, l, tile = c) => {
+    if (l.type !== 'background') l.source ||= 't';
+    if (!everywhere) { if (from(c) && !l.minzoom) l.minzoom = from(c); return keep(c, l); }
+    delete l.minzoom; delete l.maxzoom;
+    if (c === 'settlement') l.paint['fill-color'] = ['interpolate', ['linear'], ['zoom'], 6, '#E3B49B', 9, '#E9C5B2', 11.5, C.village];     // small pale patches vanish from afar
+    if (HELD.test(l.id)) l.minzoom = 9.5;
+    if (l.type === 'line') l.paint['line-width'] = thinner(l.paint['line-width'], c.startsWith('b_') ? .35 : .1);
+    if (l.type === 'symbol' && ICON[c]) Object.assign(l.layout, { 'icon-size': iconSize(c), 'icon-allow-overlap': true, 'icon-ignore-placement': true });
+    const f = FAR[tile]; if (!f) return keep(c, l);
+    keep(c, { ...l, id: l.id + '~far', source: 'far-' + f[1], maxzoom: Math.max(f[0], l.minzoom || 0) }); keep(c, { ...l, minzoom: Math.max(f[0], l.minzoom || 0) });
+  };
   const is = c => ['==', ['get', 'c'], c];
   const round = { 'line-join': 'round', 'line-cap': 'round' }, butt = { 'line-join': 'round' };
   const area = (c, colour) => add(c, { id: c, type: 'fill', 'source-layer': 'area', filter: is(c), paint: { 'fill-color': colour, 'fill-antialias': false } });
   const way = (c, id, o) => add(c, { id, type: 'line', 'source-layer': 'line', filter: is(c), ...o });
 
   add(null, { id: 'land', type: 'fill', 'source-layer': 'division', paint: { 'fill-color': C.land } });
-  add('nodata', { id: 'nodata', type: 'fill', 'source-layer': 'nodata', paint: { 'fill-pattern': 'hatch' } });
-  osmBase(add);
-  area('hill', C.hill); area('forest', C.forest); area('settlement', C.village); area('char', C.char); area('waterbody', C.water); area('river_wide', C.water);
+  area('hill', C.hill); area('forest', C.forest); area('park', C.park); area('works', C.works); area('settlement', C.village); area('char', C.char); area('pond', C.water); area('waterbody', C.water); area('river_wide', C.water);
   way('river_small', 'river_small', { layout: round, paint: { 'line-color': C.stream, 'line-width': grow(11, .8, 16, 3) } });
   way('embankment', 'embankment', { layout: butt, paint: { 'line-color': C.bank, 'line-width': grow(11, 1.2, 16, 4) } });
   way('embankment', 'embankment-ticks', { layout: butt, paint: { 'line-color': C.bank, 'line-width': grow(11, 3.5, 16, 10), 'line-dasharray': [.18, 1.1] } });
   way('railway', 'railway', { layout: round, paint: { 'line-color': C.rail, 'line-width': grow(7, .7, 9, 1.4, 11, 2.2, 16, 5) } });
   way('railway', 'railway-ties', { layout: butt, paint: { 'line-color': '#fff', 'line-width': grow(7, .2, 9, .6, 11, 1, 16, 3), 'line-dasharray': [3, 3] } });
 
+  way('metro', 'metro', { layout: round, paint: { 'line-color': C.metro, 'line-width': grow(9, 1.2, 11, 2, 16, 5) } });
+
   const stops = (z, w) => grow(...z.flatMap((v, i) => [v, w[i]]));
   for (const r of ROADS) if (r.cased)
-    way(r.c, r.c + '-casing', { layout: round, paint: { 'line-color': r.col[1], 'line-width': stops(Z, r.w.map((w, i) => w + [.4, .7, 1.2, 2, 2.6][i])) } });
+    way(r.c, r.c + '-casing', { layout: round, paint: { 'line-color': r.col[1], 'line-width': stops(r.z || Z, r.w.map((w, i) => w + EDGE[(r.z || Z)[i]])) } });
   for (const r of ROADS) {
     const width = stops(r.z || Z, r.w);
     if (!r.cased) {
@@ -187,52 +187,47 @@ export function buildLayers() {
   add(null, { id: 'here-union', type: 'fill', 'source-layer': 'union', minzoom: 9, paint: { 'fill-opacity': 0 } });
   add(null, { id: 'here', type: 'fill', 'source-layer': 'upazila', paint: { 'fill-opacity': 0 } });   // tells which upazila is in view
 
-  osmNames(add);
+  names(add);
   const ICON_SIZE = ['interpolate', ['linear'], ['zoom'], 6, .55, 9, .68, 11, .8, 13, .92, 15, 1.08, 17, 1.25];
   for (const c of POINTS) add(c, { id: c, type: 'symbol', 'source-layer': 'point', filter: is(c),
     layout: { 'icon-image': c, 'icon-size': ICON_SIZE, 'icon-allow-overlap': MUST.has(c), 'icon-ignore-placement': MUST.has(c), 'icon-padding': 0 } });
 
-  for (const c of OSM_POINTS) add(c, { id: c, type: 'symbol', source: 'osm', 'source-layer': 'o_poi', filter: is(c),
-    layout: { 'icon-image': c, 'icon-size': ICON_SIZE, 'icon-padding': 0,
-      ...(['o_airport', 'o_station', 'o_ferry'].includes(c) && { 'text-field': ['step', ['zoom'], '', c === 'o_airport' ? 8.5 : 11.5, ['coalesce', ['get', 'n'], '']], 'text-font': ['Anek Medium'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 8 }) },
-    paint: { 'text-color': '#3D4F75', 'text-halo-color': 'rgba(252,251,247,.95)', 'text-halo-width': 1.6 } });
+  for (const c of ['ferry', 'station', 'airport']) add(c, { id: c + '-name', type: 'symbol', 'source-layer': 'point', minzoom: c === 'airport' ? 8.5 : 11.5, filter: ['all', is(c), ['has', 'n']],
+    layout: { 'text-field': ['get', 'n'], 'text-font': ['Anek Medium'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 8 }, paint: { 'text-color': '#3D4F75', ...HALO } });
 
-  const HALO = { 'text-halo-color': 'rgba(252,251,247,.95)', 'text-halo-width': 1.8 };
-  const name = (c, o) => add(c, { id: c, type: 'symbol', 'source-layer': 'label', filter: is(c),
-    layout: { 'text-field': ['get', 't'], 'text-font': [o.font], 'text-size': o.size, 'text-anchor': ['get', 'anchor'], 'text-max-width': 10,
+  const name = (c, o) => add(c, { id: c, type: 'symbol', 'source-layer': 'label', filter: ['all', is(c), ['has', 'n']],
+    layout: { 'text-field': ['get', 'n'], 'symbol-sort-key': ['coalesce', ['get', 'r'], 0], 'text-font': [o.font], 'text-size': o.size, 'text-anchor': ['get', 'anchor'], 'text-max-width': 10,
       'text-letter-spacing': o.space || 0, 'text-transform': o.upper ? 'uppercase' : 'none',
       'text-offset': ['match', ['get', 'anchor'], 'bottom', ['literal', [0, -o.gap]], 'top', ['literal', [0, o.gap]], ['literal', [0, 0]]] },
     paint: { 'text-color': o.colour, ...HALO } });
   name('lbl_place', { font: 'Anek Medium', size: ['interpolate', ['linear'], ['zoom'], 12, 11.5, 16, 15], colour: '#4C515C', gap: .95 });
   name('lbl_union', { font: 'Anek SemiBold', size: ['interpolate', ['linear'], ['zoom'], 11, 11.5, 16, 17], colour: '#57417A', upper: true, space: .12, gap: .75 });
   name('lbl_upazila', { font: 'Anek Bold', size: ['interpolate', ['linear'], ['zoom'], 9, 13, 11, 19, 16, 28], colour: '#1D2130', gap: .75 });
-  const region = (id, kind, o) => add('lbl_region', { id, type: 'symbol', 'source-layer': 'admin_label', filter: ['==', ['get', 'k'], kind], maxzoom: o.to,
+  const region = (id, kind, o) => add(id, { id, type: 'symbol', 'source-layer': 'admin_label', filter: ['==', ['get', 'k'], kind], minzoom: o.from, maxzoom: o.to,
     layout: { 'text-field': ['get', 'name'], 'text-font': [o.font], 'text-size': o.size, 'text-transform': o.upper ? 'uppercase' : 'none', 'text-letter-spacing': o.space || 0 },
     paint: { 'text-color': o.colour, ...HALO } });
-  region('lbl_district', 'district', { to: 9.3, font: 'Anek SemiBold', size: ['interpolate', ['linear'], ['zoom'], 6, 10.5, 9, 15], colour: '#3D2A52' });
-  layers[layers.length - 1].minzoom = 6.8;
-  region('lbl_division', 'division', { to: 6.8, font: 'Anek Bold', size: 14, colour: '#35214A', upper: true, space: .14 });
+  region('lbl_district', 'district', { from: 6.8, to: 9.3, font: 'Anek SemiBold', size: ['interpolate', ['linear'], ['zoom'], 6, 10.5, 9, 15], colour: '#3D2A52' });
+  region('lbl_division', 'division', { from: 0, to: 6.8, font: 'Anek Bold', size: 14, colour: '#35214A', upper: true, space: .14 });
   return { layers, ids };
 }
 
 export const sources = base => ({
   t: { type: 'vector', tiles: [base + 'tiles/{z}/{x}/{y}.pbf'], minzoom: 4, maxzoom: 13, bounds: [87.9, 20.5, 92.8, 26.7] },
-  osm: { type: 'vector', tiles: [base + 'osm/{z}/{x}/{y}.pbf'], minzoom: 5, maxzoom: 13, bounds: [87.9, 20.5, 92.8, 26.7] },
 });
+export const farSources = base => Object.fromEntries(Object.entries(THEMES).map(([t, z]) => ['far-' + t, { type: 'vector', tiles: [`${base}far/${t}/{z}/{x}/{y}.pbf`], minzoom: 4, maxzoom: z, bounds: [87.9, 20.5, 92.8, 26.7] }]));
 
 const uri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 export const picture = s => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = uri(s); });
 export async function addImages(map) {
   map.on('styleimagemissing', ev => { if (!ev.id.startsWith('txt|') || map.hasImage(ev.id)) return; const t = textImage(ev.id); map.addImage(ev.id, t.image, { pixelRatio: t.pixelRatio }); });
   await Promise.all([document.fonts.load('600 16px "Anek Bangla"', '\u0995'), document.fonts.load('500 16px "Anek Bangla"', '\u0995'), document.fonts.load('600 16px Anek'), document.fonts.load('500 16px Anek'), document.fonts.load('700 16px Anek')]);
-  await Promise.all([...POINTS, ...OSM_POINTS].map(async k => map.addImage(k, await picture(ICON[k]), { pixelRatio: 4 })));
-  map.addImage('hatch', await picture('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="#F4F1EA"/><path d="M0 16L16 0M-4 4L4-4M12 20L20 12" stroke="#CFC9BA" stroke-width="1.6"/></svg>'), { pixelRatio: 1 });
+  await Promise.all(POINTS.map(async k => map.addImage(k, await picture(ICON[k]), { pixelRatio: 4 })));
 }
 
 // ---------- legend swatches
 const art = (body) => `<svg width="30" height="20" viewBox="0 0 30 20">${body}</svg>`;
 const seg = (colour, width, dash, cap = 'round') => `<path d="M3 10H27" stroke="${colour}" stroke-width="${width}" stroke-linecap="${cap}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
-const LEGEND_W = { rd_regional: 4.5, rd_national: 5, rd_zila: 4, rd_upz_p: 3.2, rd_upz_k: 3.2, rd_un_p: 2.8, rd_un_k: 2.8, rd_va_p: 2, rd_va_k: 2, rd_vb_p: 1.2, rd_vb_k: 1.2 };
+const LEGEND_W = { rd_regional: 4.5, rd_national: 5, rd_zila: 4, rd_upz_p: 3.2, rd_upz_k: 3.2, rd_un_p: 2.8, rd_un_k: 2.8, rd_va_p: 2, rd_va_k: 2, rd_vb_p: 1.2, rd_vb_k: 1.2, rd_street: 2.4, rd_path: 1.2 };
 export function swatchSVG(c) {
   const d = { innerHTML: '' };
   const r = ROADS.find(r => r.c === c);
@@ -244,7 +239,6 @@ export function swatchSVG(c) {
   }
   else if (c === 'b_district') d.innerHTML = art(seg('#4F3369', 3));
   else if (c === 'b_division') d.innerHTML = art(seg('#35214A', 4.5));
-  else if (c === 'nodata') d.innerHTML = art('<rect x="5" y="4" width="20" height="12" fill="#F4F1EA" stroke="#CFC9BA"/><path d="M7 16l10-12M15 16l10-12" stroke="#CFC9BA" stroke-width="1.4"/>');
   else if (c === 'b_upazila') d.innerHTML = art(`<g opacity=".22">${seg(C.wash, 9)}</g>` + seg(C.bUpazila, 2.2));
   else if (c === 'b_union') d.innerHTML = art(seg(C.bUnion, 1.6, '6 3', 'butt'));
   else if (c === 'b_municipal') d.innerHTML = art(seg(C.bUpazila, 2.2, '.1 5'));
@@ -258,13 +252,13 @@ export function swatchSVG(c) {
   else if (c === 'river_wide') d.innerHTML = art(`<path d="M4 13C9 4 13 6 16 10s8 5 11-3" fill="none" stroke="${C.water}" stroke-width="5.5" stroke-linecap="round"/>`);
   else if (c === 'river_small') d.innerHTML = art(`<path d="M4 13C9 4 13 6 16 10s8 5 11-3" fill="none" stroke="${C.stream}" stroke-width="1.8" stroke-linecap="round"/>`);
   else if (c === 'settlement') d.innerHTML = art(`<path d="M5 14L8 6l8-2 4 3 6-1 1 8-7 3-9-2z" fill="${C.village}" stroke="#DDBFAE"/>`);
-  else if (c === 'o_road') d.innerHTML = art(`<path d="M3 13H27" stroke="${O.trunk[1]}" stroke-width="5"/><path d="M3 13H27" stroke="${O.trunk[0]}" stroke-width="3.4"/><path d="M3 5H27" stroke="${O.tertiary[1]}" stroke-width="3.6"/><path d="M3 5H27" stroke="#fff" stroke-width="2.2"/>`);
-  else if (c === 'o_water') d.innerHTML = art(`<path d="M4 13C9 4 13 6 16 10s8 5 11-3" fill="none" stroke="${O.water}" stroke-width="5.5" stroke-linecap="round"/>`);
-  else if (c === 'o_land') d.innerHTML = art(`<path d="M4 4h11v12H4z" fill="${O.wood}"/><path d="M15 4h11v12H15z" fill="${O.built}"/>`);
-  else if (c === 'o_rail') d.innerHTML = art(seg(C.rail, 4) + seg('#fff', 2, '6 6', 'butt'));
+  else if (c === 'metro') d.innerHTML = art(seg(C.metro, 3.2));
+  else if (c === 'park') d.innerHTML = art(`<path d="M5 14L8 6l8-2 4 3 6-1 1 8-7 3-9-2z" fill="${C.park}" stroke="#BCD3A6"/>`);
+  else if (c === 'works') d.innerHTML = art(`<path d="M5 15V5h8v3h12v7z" fill="${C.works}" stroke="#CDBFCA"/>`);
+  else if (c === 'pond') d.innerHTML = art(`<rect x="7" y="6" width="7" height="8" rx="1" fill="${C.water}"/><rect x="17" y="8" width="6" height="5" rx="1" fill="${C.water}"/>`);
   else {
-    const t = { lbl_union: ['AB', 600, '#57417A', 11], lbl_upazila: ['Ab', 700, '#1D2130', 14], lbl_place: ['Ab', 500, '#4C515C', 12], lbl_region: ['AB', 700, '#35214A', 12],
-      o_names: ['Ab', 600, '#2C3040', 13], o_rivername: ['Ab', 500, '#2E7598', 13] }[c];
+    const t = { lbl_union: ['AB', 600, '#57417A', 11], lbl_upazila: ['Ab', 700, '#1D2130', 14], lbl_place: ['Ab', 500, '#4C515C', 12], lbl_division: ['AB', 700, '#35214A', 12], lbl_district: ['Ab', 600, '#3D2A52', 13],
+      lbl_road: ['Ab', 500, '#6A5D49', 12], lbl_river: ['Ab', 500, '#2E7598', 13] }[c];
     d.innerHTML = art(t ? `<text x="15" y="14.5" text-anchor="middle" font-family="Anek, sans-serif" font-weight="${t[1]}" font-size="${t[3]}" fill="${t[2]}">${t[0]}</text>` : '');
   }
   return d.innerHTML;
@@ -272,16 +266,15 @@ export function swatchSVG(c) {
 export const LEGEND = [
   ['Boundaries', [['b_international', 'International boundary'], ['b_division', 'Division boundary'], ['b_district', 'District boundary'], ['b_upazila', 'Upazila boundary'], ['b_union', 'Union boundary'], ['b_municipal', 'Municipal boundary']]],
   ['Headquarters', [['hq_district', 'District HQ'], ['hq_upazila', 'Upazila HQ'], ['hq_union', 'Union HQ']]],
-  ['Roads', [['rd_national', 'National highway'], ['rd_regional', 'Regional highway'], ['rd_zila', 'Zila road'], ['rd_upz_p', 'Upazila road, pucca'], ['rd_upz_k', 'Upazila road, katcha'], ['rd_un_p', 'Union road, pucca'], ['rd_un_k', 'Union road, katcha'], ['rd_va_p', 'Village road A, pucca'], ['rd_va_k', 'Village road A, katcha'], ['rd_vb_p', 'Village road B, pucca'], ['rd_vb_k', 'Village road B, katcha'], ['railway', 'Railway'], ['embankment', 'Embankment']]],
-  ['Land & water', [['forest', 'Forest'], ['hill', 'Hill'], ['river_wide', 'Wide river'], ['river_small', 'Small river / khal'], ['waterbody', 'Water body'], ['char', 'Char (sandbar)'], ['nodata', 'No LGED map']]],
-  ['Places & services', [['growth', 'Growth centre'], ['market', 'Rural market'], ['police', 'Police station'], ['uhc', 'Upazila health complex'], ['fwc', 'Family welfare centre'], ['clinic', 'Community clinic'], ['post', 'Post office'], ['college', 'College'], ['high', 'High school'], ['primary', 'Primary school'], ['school', 'School (type not marked)'], ['madrasa', 'Madrasa'], ['mosque', 'Mosque'], ['ashrayan', 'Ashrayan / Abasan'], ['settlement', 'Settlement']]],
-  ['OpenStreetMap', [['o_road', 'Roads and paths'], ['o_water', 'Rivers and water'], ['o_land', 'Land use'], ['o_rail', 'Railway'], ['o_names', 'Place and street names']], 'osm'],
-  ['More places', [['o_airport', 'Airport'], ['o_station', 'Railway station'], ['o_ferry', 'Ferry ghat'], ['o_bus', 'Bus station'], ['o_hospital', 'Hospital'], ['o_university', 'University'], ['o_fire', 'Fire station'], ['o_temple', 'Temple'], ['o_church', 'Church'], ['o_pagoda', 'Pagoda'], ['o_sight', 'Monument or museum'], ['o_bank', 'Bank'], ['o_rivername', 'River names']], 'more'],
-  ['Names', [['lbl_region', 'Division & district names'], ['lbl_upazila', 'Upazila names'], ['lbl_union', 'Union names'], ['lbl_place', 'Bazar & place names']]],
+  ['Roads', [['rd_national', 'National highway'], ['rd_regional', 'Regional highway'], ['rd_zila', 'Zila road'], ['rd_upz_p', 'Upazila road, pucca'], ['rd_upz_k', 'Upazila road, katcha'], ['rd_un_p', 'Union road, pucca'], ['rd_un_k', 'Union road, katcha'], ['rd_va_p', 'Village road A, pucca'], ['rd_va_k', 'Village road A, katcha'], ['rd_vb_p', 'Village road B, pucca'], ['rd_vb_k', 'Village road B, katcha'], ['rd_street', 'Town street'], ['rd_path', 'Lane or footpath']]],
+  ['Rail & embankment', [['railway', 'Railway'], ['metro', 'Metro rail'], ['embankment', 'Embankment']]],
+  ['Land', [['settlement', 'Settlement'], ['forest', 'Forest'], ['hill', 'Hill'], ['park', 'Park or open green'], ['works', 'Industrial or commercial area'], ['char', 'Char (sandbar)']]],
+  ['Water', [['river_wide', 'Wide river'], ['river_small', 'Small river / khal'], ['waterbody', 'Water body'], ['pond', 'Pond']]],
+  ['Schools', [['primary', 'Primary school'], ['high', 'High school'], ['college', 'College'], ['university', 'University'], ['madrasa', 'Madrasa'], ['school', 'School (type not marked)']]],
+  ['Health', [['uhc', 'Upazila health complex'], ['hospital', 'Hospital'], ['clinic', 'Community clinic'], ['fwc', 'Family welfare centre']]],
+  ['Markets & services', [['growth', 'Growth centre'], ['market', 'Rural market'], ['police', 'Police station'], ['fire', 'Fire station'], ['post', 'Post office'], ['bank', 'Bank'], ['ashrayan', 'Ashrayan / Abasan']]],
+  ['Worship', [['mosque', 'Mosque'], ['temple', 'Temple'], ['church', 'Church'], ['pagoda', 'Pagoda']]],
+  ['Travel & sights', [['airport', 'Airport'], ['station', 'Railway station'], ['ferry', 'Ferry ghat'], ['bus', 'Bus station'], ['sight', 'Monument or museum']]],
+  ['Names', [['lbl_division', 'Division names'], ['lbl_district', 'District names'], ['lbl_upazila', 'Upazila names'], ['lbl_union', 'Union names'], ['lbl_place', 'Bazar & village names'], ['lbl_river', 'River names'], ['lbl_road', 'Road & street names']]],
 ];
-
-// What the two base maps switch off: with OpenStreetMap underneath, LGED's own ground, roads and names step aside.
-export const GROUND = ['rd_national', 'rd_regional', 'rd_zila', 'rd_upz_p', 'rd_upz_k', 'rd_un_p', 'rd_un_k', 'rd_va_p', 'rd_va_k', 'rd_vb_p', 'rd_vb_k', 'railway', 'embankment',
-  'forest', 'hill', 'river_wide', 'river_small', 'waterbody', 'char', 'nodata', 'settlement', 'lbl_region', 'lbl_upazila', 'lbl_union', 'lbl_place'];
-export const OSM_GROUND = ['o_road', 'o_water', 'o_land', 'o_rail', 'o_names'];
-export const OFF_AT_FIRST = [...OSM_GROUND, 'o_bank'];
+export const OFF_AT_FIRST = ['bank'];

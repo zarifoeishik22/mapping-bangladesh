@@ -11,9 +11,10 @@ python3 "$REPO/scripts/build_outlines.py" "$REPO/data/shp" "$WORK"
 python3 "$REPO/scripts/build_partition.py" "$WORK"
 python3 "$REPO/scripts/build_upazilas.py" "${PDFS:?set PDFS to the folder of LGED PDFs}" "$WORK/partition.pkl" "$WORK/upazila"
 python3 "$REPO/scripts/build_unions.py" "$WORK/upazila" "$WORK/partition.pkl" "$WORK/unions.gpkg"
-python3 "$REPO/scripts/build_areas.py" "$WORK/upazila" "$WORK/partition.pkl" "$WORK/unions.gpkg" "${ADM3:?geoBoundaries BGD ADM3 geojson}" "${ADM2:?geoBoundaries BGD ADM2 geojson}" "$WORK" "$SITE"
-python3 "$REPO/scripts/build_tiles.py" "$WORK/upazila" "$WORK/partition.pkl" "$WORK/areas.pkl" "$SITE"
-python3 "$REPO/scripts/build_osm.py" "${OSM:?folder of the Geofabrik free shapefile extract}" "$SITE"
+A="$WORK/aligned"          # refit the correction only when the sheets or their georeferencing change: align.py fit
+python3 "$REPO/scripts/align.py" apply "$WORK/upazila" "$WORK/partition.pkl" "$WORK/unions.gpkg" "${ADM3:?geoBoundaries BGD ADM3 geojson}" "${ADM2:?geoBoundaries BGD ADM2 geojson}" "$REPO/scripts/align_field.json" "$A"
+python3 "$REPO/scripts/build_areas.py" "$A/upazila" "$A/partition.pkl" "$A/unions.gpkg" "$A/adm3.geojson" "$A/adm2.geojson" "$A" "$SITE"
+python3 "$REPO/scripts/build_tiles.py" "$A/upazila" "$A/partition.pkl" "$A/areas.pkl" "${OSM:?folder of the Geofabrik free shapefile extract}" "$SITE"
 cp "$REPO/web/index.html" "$REPO/web/config.js" "$SITE/"; cp "$REPO/web/make/index.html" "$SITE/make/"
 rm -rf "$SITE/app"; cp -r "$REPO/web/app" "$SITE/app"
 cp "$REPO/web/upazila/index.html" "$SITE/upazila/"; cp "$REPO/web/dhamrai/index.html" "$SITE/dhamrai/"   # old addresses

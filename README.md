@@ -4,14 +4,15 @@ LGED upazila maps of Bangladesh, digitised from the official GeoPDFs into ArcGIS
 (vector lines, polygons and points, **WGS 84 / EPSG:4326**) - 474 upazilas, 8 divisions, no tracing by hand.
 Built so a web map-maker can turn layers on/off and export clean maps.
 
-**Live map:** https://zarifoeishik22.github.io/mapping-bangladesh/ - one map of Bangladesh stitched from all LGED
-upazila maps. Zoom in to any upazila for its full detail; search by upazila, district or division; toggle layers.
+**Live map:** https://zarifoeishik22.github.io/mapping-bangladesh/ - one map of Bangladesh, based on LGED's
+upazila maps and OpenStreetMap. Zoom in for more detail; search by union, upazila, district or division; switch features
+on and off. Where both sources have the same feature only the stronger one is drawn ([`docs/METHOD.md`](docs/METHOD.md), section 7).
 What is missing: [`docs/MISSING.md`](docs/MISSING.md).
 
 **Make a map:** https://zarifoeishik22.github.io/mapping-bangladesh/make/ - cut to any division, district, upazila,
-union or your own shape, with nothing, a faded view or everything around it. Choose layers and base map (LGED,
-OpenStreetMap or none), type a title, add legend, north arrow, scale, graticule and locator map, draw your own points,
-lines, areas and words, and export PNG, JPG or PDF up to A3 at 300 dpi. Sign-in: [`docs/LOGIN.md`](docs/LOGIN.md).
+union or your own shape, with nothing, a faded view or everything around it. Whatever feature is switched on shows, at any
+scale, down to the whole country. Type a title, add legend, north arrow, scale, graticule and locator map, draw your own points,
+lines, areas and words, and download PNG, JPG or PDF (a flat picture, no vectors) up to A3 at 300 dpi. Sign-in: [`docs/LOGIN.md`](docs/LOGIN.md).
 
 ## Get the data
 
@@ -70,8 +71,8 @@ Needs `pymupdf shapely pyproj geopandas pyogrio numpy pandas`.
 
 Source maps are (c) Local Government Engineering Department, Bangladesh. Confirm redistribution terms with LGED
 before making the data public. The open reference used for validation is not included.
-Outlines for upazilas without an LGED map: geoBoundaries, CC BY 4.0. Base map and "More places": (c) OpenStreetMap
-contributors, ODbL 1.0; anyone may ask for that data, and `build_osm.py` plus the Geofabrik extract reproduces it.
+Outlines for upazilas without an LGED map: geoBoundaries, CC BY 4.0. Everything marked `o=1` in the tiles: (c) OpenStreetMap
+contributors, ODbL 1.0; anyone may ask for that data, and `build_fill.py` plus the Geofabrik extract reproduces it.
 No GADM data is used.
 
 ## Web map
@@ -81,7 +82,7 @@ under SIL OFL, no outside servers except Supabase once sign-in is switched on. S
 
 | file | what |
 |---|---|
-| `style.js` | colours, zoom levels, symbols, layers and legend, for both pages and both base maps |
+| `style.js` | colours, zoom levels, symbols, layers and legend, for both pages |
 | `make.js`, `make.css` | the map maker |
 | `clip.js` | joins the chosen areas and makes the mask around them (clipper-lib, Boost licence) |
 | `page.js` | draws the page in millimetres, the same way for the preview and the export; writes PNG and PDF |
@@ -99,11 +100,12 @@ under SIL OFL, no outside servers except Supabase once sign-in is switched on. S
    sheet draws no line between them, and carry both names. 60 municipalities are ringed by a municipal line.
 5. `build_areas.py` - the areas people can cut to. Adds the 62 upazilas and city thanas without an LGED map from
    geoBoundaries, so that districts are whole.
-6. `build_tiles.py` - trim each sheet to its own territory, draw upazila, district and division outlines once, hatch
-   large areas where a sheet draws nothing, and make vector tiles z4-13 with tippecanoe. Zoom levels are applied by a
+   Before this step `align.py` takes the drift out of LGED's georeferencing (`docs/METHOD.md`, section 3).
+6. `build_tiles.py` - trim each sheet to its own territory, draw upazila, district and division outlines once, add what
+   `build_fill.py` takes from OpenStreetMap, and make vector tiles with tippecanoe: `tiles/` (z4-13, features appear step
+   by step) for the viewer, and `far/` (z4-10, every feature at every zoom, one folder per theme) for the map maker. Zoom levels are applied by a
    filter because tippecanoe 2.49 keeps one feature per tile when features carry their own minzoom.
    The international boundary follows the country outline wherever the sheets mark the frontier.
-7. `build_osm.py` - the OpenStreetMap base map (z5-13) from a Geofabrik extract. Buildings are left out for size.
 
 `build_gis.py` writes everything into one ArcGIS geodatabase. It is not part of the site.
 

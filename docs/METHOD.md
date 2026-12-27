@@ -36,6 +36,18 @@ Held for maps labelled WGS84 too. All output is therefore transformed EPSG:4682 
 dX 283.729, dY 735.942, dZ 261.143 m). If you prefer a different Bangladesh transformation, re-run with another pipeline
 in `Georef.to_wgs84()`.
 
+**A smooth drift remains.** Compared with OpenStreetMap's roads (traced from satellite pictures) the sheets sit about 75 m
+too far east in Khulna, 65 m too far north in Dhaka, 185 m too far south in Rangpur and 280 m in Panchagarh. It changes smoothly over the country, as an
+imperfect datum shift does. `align.py` fits one nationwide correction (a fourth-degree polynomial, robust against odd
+sheets) and applies it to everything drawn from LGED on the website, so neighbouring sheets still meet:
+
+| LGED main roads, half of them kept out of the fit | before | after |
+|---|---|---|
+| typical distance to the nearest OpenStreetMap street | 82 m | 52 m |
+| within 40 m | 27 % | 44 % |
+
+What is left is each sheet's own drawing error. `data/shapefiles` is not corrected; the geodatabase from `build_gis.py` is.
+
 ## 4. Classifying features (styles decoded from the maps' own legends)
 
 A survey of 73 maps found only 49 distinct line/fill styles and ~28 symbol glyphs, so classification is rule-based and
@@ -92,3 +104,23 @@ break the shared borders). Coastal/river-char boundaries move with the rivers. T
 4. Boundary type is unresolved for 1,119 arcs (`unknown`) and 5,344 (`upazila_or_higher`) - mostly tiny arcs.
 5. Upazila overview maps only. Mouza-level and the 70 raster district maps are out of scope for this release.
 6. LGED's own positional accuracy (1994-95 base maps, Landsat 1998, field check 2016) bounds everything above.
+
+## 7. LGED and OpenStreetMap in one map
+
+One switch per feature; nothing is drawn twice. The weaker copy of a feature is left out. Measured over the whole country,
+on land LGED covers:
+
+| feature | LGED | OpenStreetMap | drawn |
+|---|---|---|---|
+| Roads | 268,934 km, with class and pucca / katcha | 215,303 km | LGED, plus town streets (47 towns) and 67 km of highway the sheets lack |
+| Railway | 2,431 km | 3,839 km | OpenStreetMap |
+| Settlement | 13,731 sq km | 850 sq km | LGED |
+| Forest | 13,692 sq km | 5,933 sq km | LGED |
+| Rivers and khals | 53,856 km + wide rivers | 54,918 km | LGED |
+| Schools and madrasas | 76,299 | 8,600 | LGED |
+| Clinics, mosques, markets | 9,562 / 14,548 / 15,998 | 900 / 12,000 / 3,700 | LGED |
+| Ponds, parks, metro, hospitals, universities, stations, ferry ghats, temples, churches, banks, road and river names | none | yes | OpenStreetMap |
+
+A town street is kept when less than half of it lies within 45 m of an LGED road. On land no sheet covers (16 upazilas,
+46 city thanas, the southern Sundarbans) OpenStreetMap fills every feature under the same name: trunk = national highway,
+primary = regional highway, secondary = zila road, tertiary = upazila road.
