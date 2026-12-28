@@ -1,12 +1,15 @@
 // Sign-in through Supabase Auth: Google, or an emailed link.  No passwords, and nothing is kept by this site.
 const cfg = window.MAPBD || {};
-export const on = Boolean(cfg.supabaseUrl && cfg.supabaseKey);
+// lock: false = sign-in is being tried out.  Nothing is locked, and visitors see no trace of it; it shows only in a tab opened with ?signin.
+export const lock = cfg.lock !== false;
+const trying = (() => { try { if (new URLSearchParams(location.search).has('signin')) sessionStorage.setItem('signin', '1'); return sessionStorage.getItem('signin') === '1'; } catch { return false; } })();
+export const on = Boolean(cfg.supabaseUrl && cfg.supabaseKey) && (lock || trying);
 let client, user = null;
 const listeners = [];
 const BASE = new URL('../', import.meta.url).href;
 
 export const who = () => user;
-export const allowed = () => !on || Boolean(user);
+export const allowed = () => !on || !lock || Boolean(user);
 export const watch = f => { listeners.push(f); f(user); };
 
 // A reason sign-in cannot work now: the service is asleep or out of reach, or the visitor was sent back with an error.
@@ -29,6 +32,7 @@ export const ready = (async () => {
     const { data, error } = await Promise.race([client.auth.getSession(), new Promise(ok => setTimeout(ok, 8000, { error: Error('timeout') }))]); if (error) trouble = plain(error);     // renewing an old session retries for long
     user = data?.session?.user || null;
   } catch (e) { trouble = plain(e); }
+  if (told && !user) setTimeout(signIn);                    // sent back without success: say why, also where nothing is locked
 })();
 // Google's page would show a bare error if the service sleeps or Google is not set up in it, so ask first.
 async function hindrance() {
@@ -44,7 +48,7 @@ const css = `#signin{border:0;border-radius:18px;padding:24px;width:min(360px,ca
 #signin button{font:inherit;font-weight:600;border-radius:10px;padding:9px 12px;width:100%;cursor:pointer;margin-top:9px;border:1px solid #D9D5CA;background:#fff;color:inherit}
 #signin .go{background:#64427F;border-color:#64427F;color:#fff}#signin .x{border:0;color:#6F7380;font-weight:500}#signin .or{display:block;text-align:center;margin:11px 0 9px;color:#6F7380}#signin output{display:block;margin-top:11px;color:#64427F}`;
 
-export function signIn(why = 'Looking at the map is free for everyone. Making and exporting maps needs an account.') {
+export function signIn(why = lock ? 'Looking at the map is free for everyone. Making and exporting maps needs an account.' : 'Sign-in is being tried out. Making and exporting maps is open to everyone for now.') {
   let d = document.getElementById('signin');
   if (!d) {
     document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
@@ -62,7 +66,7 @@ export function signIn(why = 'Looking at the map is free for everyone. Making an
       const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back() } }); if (error) say(plain(error)); };
     d.querySelector('.x').onclick = () => d.close();
   }
-  d.querySelector('p').textContent = why; d.querySelector('output').textContent = trouble; trouble = '';
+  d.querySelector('p').textContent = why; if (trouble || !d.open) d.querySelector('output').textContent = trouble; trouble = '';
   if (!d.open) d.showModal();
 }
 export const signOut = () => client && client.auth.signOut();

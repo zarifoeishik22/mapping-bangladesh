@@ -1,6 +1,7 @@
 # Switching on sign-in
 
-Until this is done, the map maker is open to everyone and says so. Looking at the map never needs an account.
+Sign-in is connected but not required yet (`lock: false` in `web/config.js`): the map maker is open to everyone, and sign-in shows only at
+`https://zarifoeishik22.github.io/mapping-bangladesh/make/?signin`. Looking at the map never needs an account.
 
 The site is static files, so accounts are kept by [Supabase](https://supabase.com) (the free plan is enough to start). People sign in with
 Google. The site stores no passwords.
@@ -29,7 +30,13 @@ The client secret goes into Supabase only. It never goes into this repository.
 ## 3. This site
 
 Put the project URL and publishable key into `web/config.js` and publish the site again. `scripts/check_key.py` stops the build if a secret key
-was pasted by mistake. To switch sign-in off again, empty the two values.
+was pasted by mistake.
+
+| `web/config.js` | What visitors get |
+|---|---|
+| URL and key empty | No sign-in at all |
+| `lock: false` | Nothing changes for them. Sign-in can be tried at `make/?signin` |
+| `lock: true` | Making and exporting maps needs an account. **Publish the Google app first (2.3)**, or only its test users get in |
 
 ## Good to know about the free plan
 
