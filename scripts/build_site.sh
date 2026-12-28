@@ -17,6 +17,7 @@ python3 "$REPO/scripts/align.py" apply "$WORK/upazila" "$WORK/partition.pkl" "$W
 python3 "$REPO/scripts/build_areas.py" "$A/upazila" "$A/partition.pkl" "$A/unions.gpkg" "$A/adm3.geojson" "$A/adm2.geojson" "$WORK/osm_admin.pkl" "$A" "$SITE"
 python3 "$REPO/scripts/build_tiles.py" "$A/upazila" "$A/partition.pkl" "$A/areas.pkl" "${OSM:?folder of the Geofabrik free shapefile extract}" "$SITE"
 python3 "$REPO/scripts/build_buildings.py" "$OSM" "$WORK/osm_admin.pkl" "$SITE"
+python3 "$REPO/scripts/check_key.py" "$REPO/web/config.js"        # stops here if a secret key was pasted in
 cp "$REPO/web/index.html" "$REPO/web/config.js" "$SITE/"; cp "$REPO/web/make/index.html" "$SITE/make/"
 rm -rf "$SITE/app"; cp -r "$REPO/web/app" "$SITE/app"
 cp "$REPO/web/upazila/index.html" "$SITE/upazila/"; cp "$REPO/web/dhamrai/index.html" "$SITE/dhamrai/"   # old addresses

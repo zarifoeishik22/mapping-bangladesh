@@ -2,17 +2,45 @@
 
 Until this is done, the map maker is open to everyone and says so. Looking at the map never needs an account.
 
-The site is static files, so accounts are kept by [Supabase](https://supabase.com) (free plan is enough to start). People sign in with an emailed link or with Google. The site stores no passwords.
+The site is static files, so accounts are kept by [Supabase](https://supabase.com) (the free plan is enough to start). People sign in with
+Google. The site stores no passwords.
+
+## 1. Supabase: the project
 
 | Step | Where | What |
 |---|---|---|
-| 1 | supabase.com | Create a project. Choose the Singapore or Mumbai region |
-| 2 | Authentication → URL Configuration | Site URL: the address of the map. Redirect URLs: the same address followed by `**` |
-| 3 | Authentication → Providers | Email is on already. For Google, add the client ID and secret from Google Cloud Console; or set `google: false` in `web/config.js` |
-| 4 | Project settings → API | Copy the project URL and the **anon / publishable** key into `web/config.js` |
-| 5 | This repository | Publish the site again |
+| 1 | supabase.com → New project | Any name. Region: Singapore or Mumbai |
+| 2 | Authentication → URL Configuration → Site URL | `https://zarifoeishik22.github.io/mapping-bangladesh/` |
+| 3 | same page → Redirect URLs | `https://zarifoeishik22.github.io/mapping-bangladesh/**` |
+| 4 | Project settings → API keys | Copy the project URL and the **publishable** key (older projects call it `anon`) |
 
-Never put the `service_role` key in `web/config.js`: that file is public.
+## 2. Google: the sign-in button
+
+| Step | Where in console.cloud.google.com | What |
+|---|---|---|
+| 1 | New project | Any name |
+| 2 | Google Auth Platform → Branding, Audience | App name "Mapping Bangladesh", your email. Audience: **External** |
+| 3 | Audience → Publish app | Without this only test users you list by hand can sign in |
+| 4 | Clients → Create client → Web application | JavaScript origin: `https://zarifoeishik22.github.io`. Redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback` |
+| 5 | Supabase → Authentication → Providers → Google | Switch on, paste the client ID and client secret, save |
+
+The client secret goes into Supabase only. It never goes into this repository.
+
+## 3. This site
+
+Put the project URL and publishable key into `web/config.js` and publish the site again. `scripts/check_key.py` stops the build if a secret key
+was pasted by mistake. To switch sign-in off again, empty the two values.
+
+## Good to know about the free plan
+
+- **Emailed links stay off** (`email: false`). Supabase's built-in mail server only writes to members of the project's own team, about 2 emails an
+  hour. To offer them, connect a mail service under Authentication → Emails → SMTP Settings, then set `email: true`.
+- **A project nobody uses for a week is paused** until it is resumed in the Supabase dashboard. The map keeps working; the map maker says that
+  sign-in is not answering.
+- Up to 50,000 people can sign in per month.
+- If the address of the site changes, change it in 1.2, 1.3 and 2.4.
+
+Never put a secret or `service_role` key in `web/config.js`: that file is public.
 
 ## What sign-in does and does not protect
 
