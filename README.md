@@ -71,7 +71,8 @@ Needs `pymupdf shapely pyproj geopandas pyogrio numpy pandas`.
 
 Source maps are (c) Local Government Engineering Department, Bangladesh. Confirm redistribution terms with LGED
 before making the data public. The open reference used for validation is not included.
-Outlines for upazilas without an LGED map: geoBoundaries, CC BY 4.0. Everything marked `o=1` in the tiles: (c) OpenStreetMap
+Borders: LGED's, corrected with OpenStreetMap (`docs/METHOD.md`, section 8); lines between city thanas: geoBoundaries, CC BY 4.0.
+Buildings, and everything marked `o=1` in the tiles: (c) OpenStreetMap
 contributors, ODbL 1.0; anyone may ask for that data, and `build_fill.py` plus the Geofabrik extract reproduces it.
 No GADM data is used.
 
@@ -98,14 +99,18 @@ under SIL OFL, no outside servers except Supabase once sign-in is switched on. S
 4. `build_unions.py` - closed union areas from the union lines on the sheets. Gaps up to 750 m are closed at their
    narrowest point. 3,859 of 4,423 unions stand alone (87 %); the rest share an area with a neighbour, because the
    sheet draws no line between them, and carry both names. 60 municipalities are ringed by a municipal line.
-5. `build_areas.py` - the areas people can cut to. Adds the 62 upazilas and city thanas without an LGED map from
-   geoBoundaries, so that districts are whole.
+5. `fetch_osm_borders.py` - every administrative area OpenStreetMap has, read straight from its planet file.
+   `build_areas.py` - the areas people can cut to. `borders.py` corrects every border with OpenStreetMap as the reference and
+   fits the unions inside, so each border is one line shared by both sides (`docs/METHOD.md`, section 8). The 62 upazilas and
+   city thanas without an LGED map take their outline from OpenStreetMap; geoBoundaries only divides the city thanas.
    Before this step `align.py` takes the drift out of LGED's georeferencing (`docs/METHOD.md`, section 3).
 6. `build_tiles.py` - trim each sheet to its own territory, draw upazila, district and division outlines once, add what
    `build_fill.py` takes from OpenStreetMap, and make vector tiles with tippecanoe: `tiles/` (z4-13, features appear step
    by step) for the viewer, and `far/` (z4-10, every feature at every zoom, one folder per theme) for the map maker. Zoom levels are applied by a
    filter because tippecanoe 2.49 keeps one feature per tile when features carry their own minzoom.
-   The international boundary follows the country outline wherever the sheets mark the frontier.
+   The international boundary is OpenStreetMap's.
+7. `build_buildings.py` - 11 million building footprints from OpenStreetMap: `building/`, every one at z14, and the same
+   built-up area as fewer, larger squares at z4-13 so that buildings can be shown at any scale.
 
 `build_gis.py` writes everything into one ArcGIS geodatabase. It is not part of the site.
 
@@ -113,7 +118,7 @@ under SIL OFL, no outside servers except Supabase once sign-in is switched on. S
 The upazila name in the panel follows the middle of the view. Hatched areas have no LGED map (see `docs/MISSING.md`:
 16 rural upazilas and 46 city thanas) or nothing drawn on the sheet (southern Sundarbans).
 
-Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site (about 340 MB).
+Hosting: GitHub Pages from the `gh-pages` branch, which holds only the built site (about 700 MB; the limit is 1 GB).
 Source PDFs: the `lged-pdfs` branch (1,091 files, 615 MB).
 
 `build_upazila_vector.py` + `build_upazila_page.py` are the earlier route that keeps LGED's own colours and line

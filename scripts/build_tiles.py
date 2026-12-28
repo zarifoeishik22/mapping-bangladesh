@@ -77,14 +77,14 @@ def blank(shapes, clip, step=0.004):
 
 
 def sheet(job):
-    path, clip, border, ground = job
+    path, clip, ground = job
     d = json.loads(gzip.decompress(open(path, 'rb').read()))
     shapely.prepare(clip)
     out, shapes = [], []
     for f in d['data']['features']:
         p, k = f['properties'], f['properties']['k']
         c = p['c']
-        if c in ('inside', 'outside', 'b_upazila'):      # upazila outlines come once, from the partition
+        if c in ('inside', 'outside') or c.startswith('b_'):      # boundaries come once, from build_areas.py
             continue
         g = shape(f['geometry'])
         if k in ('point', 'label'):
@@ -100,10 +100,6 @@ def sheet(job):
             continue
         if not clip.contains(g):
             g = shapely.make_valid(g).intersection(clip)
-        if c == 'b_international':      # some sheets use that line style far inland
-            g = g.intersection(border)
-            shapes += [('intl', shapely.to_wkb(q)) for q in shapely.get_parts(g) if q.geom_type == 'LineString' and not q.is_empty]
-            continue
         want = 'LineString' if k == 'line' else 'Polygon'
         for q in shapely.get_parts(g):
             if q.geom_type != want or q.is_empty:
@@ -114,38 +110,23 @@ def sheet(job):
                 km2 = q.area * 111.32 * 110.6 * math.cos(math.radians(q.centroid.y))
                 z = next(z for over, z in AREA_Z[c] if km2 >= over)
                 out.append(line('area', z, mapping(coords(q)), c=c))
-            if not c.startswith('b_'):
-                shapes.append(q)
-    out += [('intl', s[1]) for s in shapes if type(s) is tuple]
-    out += [line('nodata', 4, mapping(coords(q))) for b in blank([s for s in shapes if type(s) is not tuple], clip)
+            shapes.append(q)
+    out += [line('nodata', 4, mapping(coords(q))) for b in blank(shapes, clip)
             for q in shapely.get_parts(shapely.make_valid(b).intersection(ground)) if q.geom_type == 'Polygon']
     return out
 
 
-def frontier(lines, regions):
-    """One clean international boundary: the country's own outline wherever the sheets mark the frontier next to it.
-    (The line on each sheet is drawn by hand and strays up to a few km from the outline used everywhere else.)"""
-    m = lambda g: gpd.GeoSeries(g, crs=4326).to_crs(32646).values
-    near = shapely.union_all([g.buffer(3000) for g in shapely.simplify(m(lines), 100)])
-    country = shapely.union_all(m(list(regions.geometry))).buffer(60).buffer(-60)
-    edge = max(shapely.get_parts(country), key=lambda p: p.area).exterior
-    on = [(edge.project(shapely.Point(p.coords[0])), edge.project(shapely.Point(p.coords[-1])))
-          for p in shapely.get_parts(shapely.line_merge(edge.intersection(near))) if p.length > 1500]
-    on = sorted((a, b) if a <= b else (a, b + edge.length) for a, b in on)
-    runs = []
-    for a, b in on:                                                    # short gaps between sheets are closed
-        if runs and a - runs[-1][1] < 25000:
-            runs[-1][1] = max(runs[-1][1], b)
-        else:
-            runs.append([a, b])
-    if len(runs) > 1 and runs[0][0] + edge.length - runs[-1][1] < 25000:
-        runs[0][0] = runs.pop()[0] - edge.length
-    twice = shapely.LineString(list(edge.coords)[:-1] + list(edge.coords) )
-    out = []
-    for a, b in runs:
-        a, b = (a + edge.length, b + edge.length) if a < 0 else (a, b)
-        out.append(shapely.ops.substring(twice, a, b))
-    return gpd.GeoSeries(out, crs=32646).to_crs(4326).values, sum(g.length for g in out) / 1000
+def home(d, state):
+    """LGED's sheets cut off at the corrected border with India and Myanmar (symbols and names stay)"""
+    state = shapely.make_valid(state)
+    g = d.geometry.values
+    shapely.prepare(state)
+    out = np.nonzero(~d.layer.isin(['point', 'label']).values & ~shapely.contains_properly(state, g))[0]
+    parts, at = shapely.get_parts(shapely.intersection(shapely.make_valid(g[out]), state), return_index=True)
+    ok = ~shapely.is_empty(parts) & (shapely.get_type_id(parts) == np.where(d.layer.values[out[at]] == 'area', 3, 1))
+    cut = d.iloc[out[at[ok]]].set_geometry(parts[ok], crs=d.crs)
+    print('cut at the border: %d features' % len(out), flush=True)
+    return pd.concat([d.drop(d.index[out]), cut], ignore_index=True)
 
 
 def territories(data, partition):
@@ -187,12 +168,12 @@ def territories(data, partition):
     return clips, gpd.GeoDataFrame(admin, crs=4326), gpd.GeoSeries(nodata, crs=32646).to_crs(4326)
 
 
-def dissolve(admin, col):
+def dissolve(admin, col, seam=30):
     """merge upazila cells into districts / divisions, closing the metre-wide seams between neighbours"""
     u = admin[list(dict.fromkeys([col, 'division', 'geometry']))].to_crs(32646).dissolve(col, aggfunc='first')
     geoms = []
     for g in u.geometry:
-        g = shapely.make_valid(g).buffer(30, quad_segs=2).buffer(-30, quad_segs=2)
+        g = shapely.make_valid(g).buffer(seam, quad_segs=2).buffer(-seam, quad_segs=2)
         polys = [shapely.Polygon(p.exterior, [h for h in p.interiors if shapely.Polygon(h).area > 1e6])
                  for p in shapely.get_parts(g) if p.geom_type == 'Polygon']
         geoms.append(shapely.union_all(polys))
@@ -204,8 +185,6 @@ def collect(job):
     ident, rest = job
     out = []
     for layer, text in sheet(rest):
-        if layer == 'intl':
-            out.append((layer, '', '', '', ident, text)); continue
         f = json.loads(text); p = f['properties']
         out.append((layer, p.get('c', ''), p.get('t', ''), p.get('anchor', ''), ident, shapely.to_wkb(shape(f['geometry']))))
     return out
@@ -287,37 +266,34 @@ def main():
     data, partition, areas, osm, site = sys.argv[1:6]
     clips, admin, nodata = territories(data, partition)
     extra = pickle.load(open(areas, 'rb'))
-    admin = extra['admin']
+    admin, sheets = extra['admin'], extra['sheets']                    # the corrected outlines; the land each sheet draws
     work = tempfile.mkdtemp()
     cache = os.environ.get('CACHE')                                    # keeps the slow first steps between runs
     kept, filled = (os.path.join(cache or work, n + '.pkl') for n in ('sheets', 'fill'))
 
     if not os.path.exists(kept):
-        # the country's outer edge, about 5 km either side
-        land = shapely.union_all(list(admin.geometry) + list(nodata)).buffer(0.003)
-        border = shapely.union_all([p.exterior for p in shapely.get_parts(land)]).simplify(0.005).buffer(0.05)
-        ground = dict(zip(admin.id, admin.geometry))                   # blank land stops at the shore
+        ground = dict(zip(sheets.id, sheets.geometry))                   # blank land stops at the shore
         with mp.Pool() as pool:
-            rows = [r for part in pool.imap_unordered(collect, [(i, (path, clip, border, ground.get(i, clip))) for i, (path, clip) in clips.items()], chunksize=2) for r in part]
+            rows = [r for part in pool.imap_unordered(collect, [(i, (path, clip, ground.get(i, clip))) for i, (path, clip) in clips.items()], chunksize=2) for r in part]
         d = gpd.GeoDataFrame(dict(zip(('layer', 'c', 't', 'anchor', 'id'), list(zip(*rows))[:5])), geometry=shapely.from_wkb([r[5] for r in rows]), crs=4326)
-        intl, blanks = d.geometry[d.layer == 'intl'].values, d.geometry[d.layer == 'nodata'].values
-        d = d[~d.layer.isin(['intl', 'nodata'])].reset_index(drop=True)
-        pickle.dump((d, intl, blanks), open(kept, 'wb'))
-    d, intl, blanks = pickle.load(open(kept, 'rb'))
+        blanks = d.geometry[d.layer == 'nodata'].values
+        d = d[d.layer != 'nodata'].reset_index(drop=True)
+        pickle.dump((home(d, extra['state']), blanks), open(kept, 'wb'))
+    d, blanks = pickle.load(open(kept, 'rb'))
     if not os.path.exists(filled):
         m = lambda g: gpd.GeoSeries(list(g), crs=4326).to_crs(32646).values
         lost = extra['lost'].to_crs(32646)
-        country = shapely.union_all(shapely.make_valid(np.concatenate([m(admin.geometry), lost.geometry.values, m(nodata)])))
-        build_fill.fill(osm, d.to_crs(32646), lost, m(blanks), m(nodata), country).to_crs(4326).to_pickle(filled)
+        country = shapely.union_all(shapely.make_valid(m(extra['regions']['division'].geometry))).difference(extra['sea'])         # OSM's forest is drawn across the channels
+        build_fill.fill(osm, d.to_crs(32646), lost, m(blanks), extra['bare'], country).to_crs(4326).to_pickle(filled)
     more = pd.read_pickle(filled)
     d = d[d.c != 'railway']                                            # OpenStreetMap's is the better one
-    edge, length = frontier(intl, extra['regions']['division'])
-    print('international boundary: %d pieces, %.0f km' % (len(edge), length), flush=True)
+    edge = [coords(g) for g in shapely.get_parts(gpd.GeoSeries([extra['border']], crs=32646).to_crs(4326).values)]
 
     # ---------- one table of everything
     plain = lambda c, layer, geoms, **k: gpd.GeoDataFrame(dict(layer=layer, c=c, **k), geometry=list(geoms), crs=4326, index=range(len(geoms)))
     bridges = [g for lines in extra['bridges'].values() for g in lines]
-    d = pd.concat([d.rename(columns=dict(t='n')).assign(o=0), more.assign(o=1), plain('b_international', 'line', edge), plain('b_union', 'line', bridges)], ignore_index=True)
+    own = {c: [g for lines in extra['lines'].values() for g in lines.get(c, [])] for c in ('b_union', 'b_municipal')}
+    d = pd.concat([d.rename(columns=dict(t='n')).assign(o=0), more.assign(o=1), plain('b_international', 'line', edge), plain('b_union', 'line', bridges + own['b_union']), plain('b_municipal', 'line', own['b_municipal'])], ignore_index=True)
     for k in ('n', 'b', 'anchor', 'id'):
         d[k] = d[k].fillna('')
     for k in ('o', 'r'):
@@ -329,7 +305,9 @@ def main():
 
     # ---------- which features each upazila has; numbers from 100 up: from OpenStreetMap
     classes = sorted(set(d.c)); num = {c: i for i, c in enumerate(classes)}
-    own = d[d.id != ''][['id', 'c', 'o']].drop_duplicates()
+    own = d[d.id != '']
+    i, j = shapely.STRtree(shapely.point_on_surface(own.geometry.values)).query(every.geometry.values, predicate='contains')
+    own = pd.DataFrame(dict(id=every.id.values[i], c=own.c.values[j], o=own.o.values[j])).drop_duplicates()
     rest = d[(d.id == '') & (d.c != 'b_international')]
     i, j = shapely.STRtree(every.geometry.values).query(rest.geometry.values, predicate='intersects')
     rest = pd.DataFrame(dict(id=every.id.values[j], c=rest.c.values[i], o=rest.o.values[i])).drop_duplicates()
@@ -358,8 +336,6 @@ def main():
     for ident, (path, _) in clips.items():
         q = json.loads(gzip.decompress(open(path, 'rb').read()))
         keep = [n for n in q['notes'] if not n.startswith('The boundary on this sheet')]
-        if q['outline'] is None:
-            keep.append('The boundary here is approximate.')
         notes[ident] = keep
     places = []
     for r in every.itertuples():
@@ -376,12 +352,14 @@ def main():
             big = max(shapely.get_parts(r.geometry), key=lambda p: p.area)
             put(*line('admin_label', 4, mapping(big.representative_point()), k=col, name=name))
             places.append(dict(kind=col, name=name, division=r['division'] if col == 'district' else name, bbox=box4(r.geometry)))
+    for g in shapely.get_parts(gpd.GeoSeries([extra['sea']], crs=32646).to_crs(4326).iloc[0]):
+        put(*line('sea', 4, mapping(coords(g))))
     for f in files.values():
         f.close()
 
     common = [TIP, '-q', '-f', '-Z4', '-z13', '-r1', '-pf', '--drop-densest-as-needed', '-M', '900000', '-j', BY_ZOOM]
     named = lambda *names: [a for n in names for a in ('-L', '%s:%s' % (n, os.path.join(work, n + '.geojsonl')))]
-    borders = named('upazila', 'district', 'division', 'union')
+    borders = named('upazila', 'district', 'division', 'union', 'sea')
     rest = named('area', 'line', 'point', 'label', 'rivername', 'roadname', 'admin_label')
     runs = [common + ['--no-tiny-polygon-reduction', '-o', f'{work}/detail.mbtiles'] + rest,
             common + ['--detect-shared-borders', '-o', f'{work}/admin.mbtiles'] + borders] + far

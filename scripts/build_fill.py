@@ -120,15 +120,15 @@ def reach(blanks, lged, country):
 
 
 def fill(src, lged, lost, blanks, holes, country):
-    """lged: features of the sheets (layer, c, t, geometry), lost: upazilas without a sheet, blanks: empty parts of sheets,
-    holes: land between sheets, country: all of it.  All in metres (EPSG 32646).  Returns a table of features to add: layer, c, geometry, n, b, r."""
+    """lged: features of the sheets (layer, c, t, geometry), lost: upazilas without a sheet (for their names), blanks: empty parts of sheets,
+    holes: all land no sheet draws, country: all of it.  All in metres (EPSG 32646).  Returns a table of features to add: layer, c, geometry, n, b, r."""
     with ProcessPoolExecutor(4) as pool:
         O = dict(pool.map(read, [(src, n) for n in ('roads', 'water_a', 'landuse_a', 'waterways', 'railways', 'places', 'pois', 'pois_a', 'transport', 'transport_a', 'pofw', 'pofw_a')]))
     out = []
     shapely.prepare(country)
     for k in O:                                        # the extract reaches into India and Myanmar
         O[k] = O[k][shapely.intersects(country, O[k].geometry.values)]
-    bare = list(lost.geometry) + reach(blanks, lged, country) + list(holes)
+    bare = reach(blanks, lged, country) + list(holes)
     zones = shapely.get_parts(shapely.make_valid(np.asarray(bare)))
     zones = zones[shapely.get_type_id(zones) == 3]
     zt = shapely.STRtree(zones)
@@ -206,7 +206,14 @@ def fill(src, lged, lost, blanks, holes, country):
     # ---------- land
     l = O['landuse_a']
     put('area', l[l.fclass.isin(LAND)].assign(c=lambda d: d.fclass.map(LAND)))
-    put('area', clip(l[l.fclass.isin(BARE_LAND)].assign(c=lambda d: d.fclass.map(BARE_LAND)), zones, (3,)))
+    swamp = shapely.union_all(shapely.make_valid(g[mangrove]), grid_size=.01); shapely.prepare(swamp)
+    reserve = ((l.fclass == 'nature_reserve') & (shapely.area(shapely.intersection(shapely.make_valid(l.geometry.values), swamp)) > .3 * l.area)).values
+    put('area', clip(l[l.fclass.isin(BARE_LAND) & ~reserve].assign(c=lambda d: d.fclass.map(BARE_LAND)), zones, (3,)))
+    # The Sundarbans: OSM's mangrove leaves its tidal rivers open, and has no other shape for them.  What the reserve holds besides mangrove is river.
+    rivers = shapely.union_all(shapely.make_valid(l.geometry.values[reserve]), grid_size=.01).difference(swamp)
+    rivers = gpd.GeoDataFrame(geometry=[q for q in shapely.get_parts(rivers) if q.geom_type == 'Polygon' and q.area > 2000], crs=l.crs)
+    if len(rivers):
+        put('area', clip(rivers, zones, (3,)), 'river_wide')
 
     # ---------- places and services
     p = pd.concat([O[n] for n in ('pois', 'pois_a', 'transport', 'transport_a', 'pofw', 'pofw_a')]).sort_values('name')       # named ones first

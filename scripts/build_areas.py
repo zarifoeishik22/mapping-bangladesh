@@ -1,9 +1,9 @@
 """Areas people can pick and cut to: upazilas, their unions and municipalities, districts, divisions.
 
-    python build_areas.py UPAZILA_DATA PARTITION.pkl UNIONS.gpkg ADM3.geojson ADM2.geojson WORK SITE
+    python build_areas.py UPAZILA_DATA PARTITION.pkl UNIONS.gpkg ADM3.geojson ADM2.geojson OSM_ADMIN.pkl WORK SITE
 
-ADM3 / ADM2 are geoBoundaries (CC BY 4.0).  They only supply the upazilas LGED publishes no map for, so that
-districts are whole.  Writes SITE/areas/<upazila id>.json, SITE/areas/district|division/<name>.json,
+OSM_ADMIN.pkl (fetch_osm_borders.py) is the reference for every border, see borders.py.  ADM3 / ADM2 are geoBoundaries
+(CC BY 4.0): they name the upazilas LGED publishes no map for and divide the city thanas OpenStreetMap lumps together.  Writes SITE/areas/<upazila id>.json, SITE/areas/district|division/<name>.json,
 SITE/areas/index.json (search list of unions) and WORK/areas.pkl, which build_tiles.py uses.
 """
 import sys, os, re, json, gzip, pickle, shutil, warnings
@@ -11,7 +11,7 @@ import multiprocessing as mp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 warnings.filterwarnings('ignore')
 import shapely, pandas as pd, geopandas as gpd
-import build_tiles as T
+import build_tiles as T, borders
 
 slug = lambda t: re.sub(r'[^a-z0-9]+', '-', str(t).lower()).strip('-')
 polys = lambda g: shapely.MultiPolygon([p for p in shapely.get_parts(shapely.make_valid(g)) if p.geom_type == 'Polygon'])
@@ -62,21 +62,27 @@ def shore(job):
 
 
 def bridges(job):
-    """the parts of the union edges that the sheet leaves open"""
+    """union lines of one upazila: the sheet's own, as far as they still run between two unions, and what is missing"""
     ident, path, cell, areas = job
     d = json.loads(gzip.decompress(open(path, 'rb').read()))
-    lines = [shapely.geometry.shape(f['geometry']) for f in d['data']['features'] if f['properties']['c'] in ('b_union', 'b_municipal')]
     m = lambda g: gpd.GeoSeries(g, crs=4326).to_crs(32646).values
-    edge = shapely.union_all(shapely.boundary(m(areas)))
-    edge = edge.difference(m([cell])[0].boundary.buffer(45))
-    if lines:
-        edge = edge.difference(shapely.union_all(m(lines)).buffer(32))
-    out = [q for q in shapely.get_parts(shapely.line_merge(edge)) if q.geom_type == 'LineString' and q.length > 80]
-    return ident, [T.coords(g) for g in gpd.GeoSeries(out, crs=32646).to_crs(4326)] if out else []
+    own = {c: [shapely.geometry.shape(f['geometry']) for f in d['data']['features'] if f['properties']['c'] == c] for c in ('b_union', 'b_municipal')}
+    rim = m([cell])[0].boundary.buffer(45)
+    edge = shapely.union_all(shapely.boundary(m(areas))).difference(rim)
+    keep = {}
+    if own['b_union']:                                                   # what followed the old outline goes
+        keep['b_union'] = shapely.union_all(m(own['b_union'])).intersection(edge.buffer(40))
+    if own['b_municipal']:
+        keep['b_municipal'] = shapely.union_all(m(own['b_municipal'])).intersection(m([cell])[0])
+    if keep:
+        edge = edge.difference(shapely.union_all(list(keep.values())).buffer(32))
+    lines = lambda g, least: [q for q in shapely.get_parts(shapely.line_merge(g)) if q.geom_type == 'LineString' and q.length > least]
+    deg = lambda g: [T.coords(q) for q in gpd.GeoSeries(g, crs=32646).to_crs(4326)] if g else []
+    return ident, {c: deg(lines(g, 60)) for c, g in keep.items()}, deg(lines(edge, 80))
 
 
 def main():
-    data, partition, unions, adm3, adm2, work, site = sys.argv[1:8]
+    data, partition, unions, adm3, adm2, osm, work, site = sys.argv[1:9]
     clips, admin, nodata = T.territories(data, partition)
     admin['nomap'] = ''
     part = pickle.load(open(partition, 'rb'))[0]
@@ -90,16 +96,23 @@ def main():
                 admin.at[i, 'geometry'] = g
     lost = missing(admin, nodata, adm3, adm2)
     lost = lost[~lost.id.isin(admin.id)]
-    everything = pd.concat([admin, lost], ignore_index=True)
     un = gpd.read_file(unions)
-    cells = admin.set_index('id').geometry
-    fix = un.upazila.isin(admin.id[loose])                               # unions follow the trimmed outline
-    un.loc[fix, 'geometry'] = [polys(g.intersection(cells[u])) for g, u in zip(shapely.make_valid(un.geometry[fix].values), un.upazila[fix])]
-    un = un[~un.geometry.is_empty].reset_index(drop=True)
+    off = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'osm_off.json')))
+    sheets = admin.copy()                                                  # the land each sheet draws
+    with mp.Pool() as pool:
+        pickle.dump(dict(admin=admin, lost=lost, unions=un), open(os.path.join(work, 'before.pkl'), 'wb'))      # borders.py judge starts from this
+        osm = pd.read_pickle(osm)
+        admin, lost, border, bare, sea = borders.fit(admin, lost, nodata, osm, off, pool)
+        un = borders.fit_unions(un, admin, pool)
+    everything = pd.concat([admin, lost], ignore_index=True)
+    un = un.sort_values('upazila', kind='stable').reset_index(drop=True)
     un['uid'] = un.upazila + '~' + (un.groupby('upazila').cumcount() + 1).astype(str)
     root = os.path.join(site, 'areas')
     shutil.rmtree(root, ignore_errors=True)
-    geo = lambda g, m=0: shapely.geometry.mapping(T.coords(g.simplify(m / 111320) if m else g))
+    def geo(g, m=0):                                                     # rounded to a metre, and still valid
+        g = polys(shapely.set_precision(g.simplify(m / 111320) if m else g, 1e-5))
+        return shapely.geometry.mapping(shapely.transform(g if len(g.geoms) > 1 else g.geoms[0], lambda a: a.round(5)))
+
 
     def save(name, obj):
         p = os.path.join(root, name + '.json'); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -116,7 +129,7 @@ def main():
     save('index', index)
     regions = {}
     for col, m in (('district', 6), ('division', 20)):
-        regions[col] = T.dissolve(everything, col)
+        regions[col] = T.dissolve(everything, col, 1)
         for name, r in regions[col].iterrows():
             save('%s/%s' % (col, slug(name)), dict(g=geo(polys(r.geometry), m), parts=[]))
     small = regions['district'].geometry.to_crs(32646).simplify(900).to_crs(4326)     # little map of the country
@@ -124,8 +137,10 @@ def main():
          for p in shapely.get_parts(g) if p.geom_type == 'Polygon' and p.area > .0008] for g in small]))
     jobs = [(r.id, clips[r.id][0], r.geometry, list(by[r.id].geometry)) for r in admin.itertuples() if r.id in by]
     with mp.Pool() as pool:
-        fill = dict(pool.map(bridges, jobs, chunksize=4))
-    pickle.dump(dict(admin=admin, lost=lost, unions=un[['uid', 'name', 'kind', 'geometry']], bridges=fill, regions=regions), open(os.path.join(work, 'areas.pkl'), 'wb'))
+        lines, fill = {}, {}
+        for i, keep, out in pool.imap_unordered(bridges, jobs, chunksize=4):
+            lines[i], fill[i] = keep, out
+    pickle.dump(dict(admin=admin, lost=lost, unions=un[['uid', 'name', 'kind', 'geometry']], sheets=sheets, lines=lines, bridges=fill, regions=regions, border=border, bare=bare, sea=sea, state=osm.geometry[osm.level == '2'].iloc[0]), open(os.path.join(work, 'areas.pkl'), 'wb'))
     print('%d upazilas, %d without an LGED map (%d city thanas), %d unions / municipalities, %d gap pieces' % (
         len(everything), len(lost), (lost.nomap == 'thana').sum(), len(un), sum(map(len, fill.values()))))
     print(lost.groupby(['district', 'nomap']).name.apply(', '.join).to_string())

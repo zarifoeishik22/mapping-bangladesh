@@ -112,7 +112,7 @@ on land LGED covers:
 
 | feature | LGED | OpenStreetMap | drawn |
 |---|---|---|---|
-| Roads | 268,934 km, with class and pucca / katcha | 215,303 km | LGED, plus town streets (47 towns) and 67 km of highway the sheets lack |
+| Roads | 268,934 km, with class and pucca / katcha | 215,303 km | LGED, plus town streets (47 towns) and 23 km of highway the sheets lack |
 | Railway | 2,431 km | 3,839 km | OpenStreetMap |
 | Settlement | 13,731 sq km | 850 sq km | LGED |
 | Forest | 13,692 sq km | 5,933 sq km | LGED |
@@ -124,3 +124,40 @@ on land LGED covers:
 A town street is kept when less than half of it lies within 45 m of an LGED road. On land no sheet covers (16 upazilas,
 46 city thanas, the southern Sundarbans) OpenStreetMap fills every feature under the same name: trunk = national highway,
 primary = regional highway, secondary = zila road, tertiary = upazila road.
+In the southern Sundarbans it has no shape for the tidal rivers, only a mangrove shape that leaves them open; those openings
+are drawn as wide rivers.
+
+Buildings come from OpenStreetMap alone (LGED has none). They are as complete as its mappers made them: dense in towns
+and in areas mapped for flood and cyclone work, thinner elsewhere. A typical upazila has 33 per square km; Savar has 919,
+Paikgacha 3.6, and 49 upazilas fewer than one. An empty patch means "not drawn yet", not "no houses". For lived-in land use the
+settlement layer, which comes from LGED.
+
+## 8. Borders
+
+OpenStreetMap is the reference: it supplies the border with India and Myanmar (4,108 km) and the outline of every upazila it
+has. Its country, 8 divisions and 64 districts are complete. Its 475 upazilas are an older set: about 40 newer upazilas and
+the city thanas are lumped into their former parents. LGED's line divides those inside OpenStreetMap's outline, and
+geoBoundaries' line divides the city thanas.
+
+It is not always the better line. Checked against a third source, the UN / BBS boundaries (OCHA common operational dataset),
+used only for checking and not part of the map:
+
+| inner upazila borders | typical distance to UN / BBS | 90 % within |
+|---|---|---|
+| LGED | 131 m | 650 m |
+| OpenStreetMap | 162 m | 780 m |
+| this map | 142 m | 524 m |
+
+Where the two disagree by less than about 200 m, UN / BBS sides with either equally often. Where they disagree by more than
+600 m it sides with LGED about three times in four; in the three Hill Tracts districts OpenStreetMap is 1-2 km off. Following
+it everywhere would move 68 unions out of the upazila LGED puts them in. So LGED's line stays in 404 patches (`scripts/osm_off.json`), where
+UN / BBS agrees with LGED and OpenStreetMap's line is mostly over 1 km away, or mostly over 600 m away and would take a
+quarter or more of a union. Result: 57 % of the inner border length lies on OpenStreetMap's line, 40 % on LGED's, 3 % on
+neither (between city thanas, and halfway across channels). Against UN / BBS the largest errors are smaller than on LGED's maps
+and the typical one is slightly larger.
+
+Unions are cut or stretched to the corrected outline of their upazila. Four moved to the neighbouring upazila. OpenStreetMap's
+areas run 22 km out to sea; here they end at the coast, but take in the channels between the islands (up to 15 km wide), so a
+border runs through a channel once instead of around every sandbar. Coastal upazilas such as Sandwip and Monpura therefore
+cover much more than their land: do not use these outlines to measure land area. To follow OpenStreetMap everywhere, empty `osm_off.json` to `[]`
+and rebuild.
