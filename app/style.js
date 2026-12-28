@@ -5,7 +5,7 @@
 export const C = {
   outside: '#EEEBE4', land: '#FCFBF7', village: '#F3E0D5', water: '#A9D6EA', stream: '#90C7E0',
   bUnion: '#937AAE', intl: '#3B3340', bank: '#B08A66', rail: '#5F5F6B', char: '#F0E5C6', forest: '#D2E5C0', hill: '#E9E0D2', bUpazila: '#64427F', wash: '#9467BD',
-  park: '#DBEACB', works: '#EAE3E9', metro: '#7A5C8E', street: ['#FFFFFF', '#C3BEB3'], path: '#B7AC9B',
+  building: '#D0AF9D', park: '#DBEACB', works: '#EAE3E9', metro: '#7A5C8E', street: ['#FFFFFF', '#C3BEB3'], path: '#B7AC9B',
   national: ['#FFAB3D', '#B9650C'], zila: ['#FFD45C', '#BF8E15'], regional: ['#FFC04A', '#B87A0E'], upz: ['#F79B85', '#C6624C'], un: ['#FFFFFF', '#8793AA'], vill: '#A89E90',
 };
 
@@ -16,7 +16,7 @@ export const FROM = {
   river_small: 11.6, rd_un_p: 11.6, rd_un_k: 11.6, market: 11.8, uhc: 11.8, police: 11.8, college: 11.8, post: 11.8, fwc: 11.8, bus: 11.8, hospital: 11.8, university: 11.8,
   rd_street: 12, lbl_place: 12.3, sight: 12.4, lbl_road: 12.5,
   rd_va_p: 12.6, rd_va_k: 12.6, fire: 12.6, high: 12.8, madrasa: 12.8, mosque: 12.8, clinic: 12.8, ashrayan: 12.8, temple: 12.8, church: 12.8, pagoda: 12.8,
-  pond: 13, rd_path: 13, rd_vb_p: 13.4, rd_vb_k: 13.4, primary: 13.5, school: 13.5, bank: 13.8,
+  pond: 13, rd_path: 13, rd_vb_p: 13.4, rd_vb_k: 13.4, primary: 13.5, school: 13.5, bank: 13.8, building: 14,
 };
 // ---------- the map maker shows whatever is switched on, from any distance.  class -> the zoom from which the ordinary tiles
 // hold every feature of it, and the theme of far/ tiles used below that (the same numbers as in scripts/build_tiles.py)
@@ -153,7 +153,10 @@ export function buildLayers(everywhere = false) {
   const way = (c, id, o) => add(c, { id, type: 'line', 'source-layer': 'line', filter: is(c), ...o });
 
   add(null, { id: 'land', type: 'fill', 'source-layer': 'division', paint: { 'fill-color': C.land } });
+  add('river_wide', { id: 'sea', type: 'fill', 'source-layer': 'sea', paint: { 'fill-color': C.water, 'fill-antialias': false } }, 'sea');     // the sea and the channels between the islands
   area('hill', C.hill); area('forest', C.forest); area('park', C.park); area('works', C.works); area('settlement', C.village); area('char', C.char); area('pond', C.water); area('waterbody', C.water); area('river_wide', C.water);
+  add('building', { id: 'building', type: 'fill', source: 'buildings', 'source-layer': 'building', paint: { 'fill-color': everywhere ? ['interpolate', ['linear'], ['zoom'], 7, '#B07F69', 11, '#BC917D', 14, C.building] : C.building, 'fill-antialias': false } });
+  add('building', { id: 'building-edge', type: 'line', source: 'buildings', 'source-layer': 'building', paint: { 'line-color': '#B28F7D', 'line-width': ['interpolate', ['linear'], ['zoom'], 15, 0, 17, .9] } });
   way('river_small', 'river_small', { layout: round, paint: { 'line-color': C.stream, 'line-width': grow(11, .8, 16, 3) } });
   way('embankment', 'embankment', { layout: butt, paint: { 'line-color': C.bank, 'line-width': grow(11, 1.2, 16, 4) } });
   way('embankment', 'embankment-ticks', { layout: butt, paint: { 'line-color': C.bank, 'line-width': grow(11, 3.5, 16, 10), 'line-dasharray': [.18, 1.1] } });
@@ -213,6 +216,7 @@ export function buildLayers(everywhere = false) {
 
 export const sources = base => ({
   t: { type: 'vector', tiles: [base + 'tiles/{z}/{x}/{y}.pbf'], minzoom: 4, maxzoom: 13, bounds: [87.9, 20.5, 92.8, 26.7] },
+  buildings: { type: 'vector', tiles: [base + 'building/{z}/{x}/{y}.pbf'], minzoom: 4, maxzoom: 14, bounds: [87.9, 20.5, 92.8, 26.7] },     // from afar: fewer, larger squares of the same total area
 });
 export const farSources = base => Object.fromEntries(Object.entries(THEMES).map(([t, z]) => ['far-' + t, { type: 'vector', tiles: [`${base}far/${t}/{z}/{x}/{y}.pbf`], minzoom: 4, maxzoom: z, bounds: [87.9, 20.5, 92.8, 26.7] }]));
 
@@ -252,6 +256,7 @@ export function swatchSVG(c) {
   else if (c === 'river_wide') d.innerHTML = art(`<path d="M4 13C9 4 13 6 16 10s8 5 11-3" fill="none" stroke="${C.water}" stroke-width="5.5" stroke-linecap="round"/>`);
   else if (c === 'river_small') d.innerHTML = art(`<path d="M4 13C9 4 13 6 16 10s8 5 11-3" fill="none" stroke="${C.stream}" stroke-width="1.8" stroke-linecap="round"/>`);
   else if (c === 'settlement') d.innerHTML = art(`<path d="M5 14L8 6l8-2 4 3 6-1 1 8-7 3-9-2z" fill="${C.village}" stroke="#DDBFAE"/>`);
+  else if (c === 'building') d.innerHTML = art(`<path d="M6 5h7v6H6zM16 4h8v4h-3v5h-5zM7 14h6v3H7zM17 15h7v3h-7z" fill="${C.building}" stroke="#B28F7D" stroke-width=".8"/>`);
   else if (c === 'metro') d.innerHTML = art(seg(C.metro, 3.2));
   else if (c === 'park') d.innerHTML = art(`<path d="M5 14L8 6l8-2 4 3 6-1 1 8-7 3-9-2z" fill="${C.park}" stroke="#BCD3A6"/>`);
   else if (c === 'works') d.innerHTML = art(`<path d="M5 15V5h8v3h12v7z" fill="${C.works}" stroke="#CDBFCA"/>`);
@@ -268,7 +273,7 @@ export const LEGEND = [
   ['Headquarters', [['hq_district', 'District HQ'], ['hq_upazila', 'Upazila HQ'], ['hq_union', 'Union HQ']]],
   ['Roads', [['rd_national', 'National highway'], ['rd_regional', 'Regional highway'], ['rd_zila', 'Zila road'], ['rd_upz_p', 'Upazila road, pucca'], ['rd_upz_k', 'Upazila road, katcha'], ['rd_un_p', 'Union road, pucca'], ['rd_un_k', 'Union road, katcha'], ['rd_va_p', 'Village road A, pucca'], ['rd_va_k', 'Village road A, katcha'], ['rd_vb_p', 'Village road B, pucca'], ['rd_vb_k', 'Village road B, katcha'], ['rd_street', 'Town street'], ['rd_path', 'Lane or footpath']]],
   ['Rail & embankment', [['railway', 'Railway'], ['metro', 'Metro rail'], ['embankment', 'Embankment']]],
-  ['Land', [['settlement', 'Settlement'], ['forest', 'Forest'], ['hill', 'Hill'], ['park', 'Park or open green'], ['works', 'Industrial or commercial area'], ['char', 'Char (sandbar)']]],
+  ['Land', [['settlement', 'Settlement'], ['building', 'Building'], ['forest', 'Forest'], ['hill', 'Hill'], ['park', 'Park or open green'], ['works', 'Industrial or commercial area'], ['char', 'Char (sandbar)']]],
   ['Water', [['river_wide', 'Wide river'], ['river_small', 'Small river / khal'], ['waterbody', 'Water body'], ['pond', 'Pond']]],
   ['Schools', [['primary', 'Primary school'], ['high', 'High school'], ['college', 'College'], ['university', 'University'], ['madrasa', 'Madrasa'], ['school', 'School (type not marked)']]],
   ['Health', [['uhc', 'Upazila health complex'], ['hospital', 'Hospital'], ['clinic', 'Community clinic'], ['fwc', 'Family welfare centre']]],

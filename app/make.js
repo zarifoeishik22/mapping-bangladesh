@@ -9,7 +9,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), fileName = t => t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'map';
 const MM = 96 / 25.4;                                      // screen pixels in a millimetre at normal size
 const HOME = [88.0, 20.6, 92.7, 26.65];
-const CREDIT = { lged: 'LGED boundaries and roads', osm: '© OpenStreetMap contributors (ODbL)', geo: 'Some outlines: geoBoundaries (CC BY 4.0).', site: 'Made with Mapping Bangladesh.' };
+const CREDIT = { lged: 'LGED roads and boundaries', osm: '© OpenStreetMap contributors (ODbL)', geo: 'City thana lines: geoBoundaries (CC BY 4.0).', site: 'Made with Mapping Bangladesh.' };
 
 // ---------- everything the map is made of, kept in the browser between visits
 const FRESH = {
@@ -257,7 +257,7 @@ const BOUND = group('Boundaries', 'Headquarters'), AREAS = ['lbl_district', 'lbl
 const only = keys => { S.off = ALL.filter(k => !keys.includes(k)); };
 // A first choice that reads well at the size of the area.  It only sets the switches: whatever is on is drawn, whatever the scale.
 const CROWD = [[900, ['bank']], [7000, ['rd_path', 'pond', 'lbl_road', 'lbl_place', 'primary', 'school', 'clinic', 'mosque', 'madrasa', 'high', 'market', 'post', 'fwc', 'ashrayan', 'temple', 'church', 'pagoda']],
-  [25000, ['rd_vb_p', 'rd_vb_k', 'rd_va_p', 'rd_va_k', 'rd_street', 'sight', 'bus', 'fire', 'lbl_union', 'b_municipal', 'hq_union']],
+  [25000, ['building', 'rd_vb_p', 'rd_vb_k', 'rd_va_p', 'rd_va_k', 'rd_street', 'sight', 'bus', 'fire', 'lbl_union', 'b_municipal', 'hq_union']],
   [60000, ['rd_un_p', 'rd_un_k', 'river_small', 'embankment', 'b_union', 'hq_upazila', 'college', 'police', 'uhc', 'hospital', 'university', 'growth', 'ferry', 'station', 'lbl_upazila', 'lbl_river', 'park', 'works', 'rd_upz_p', 'rd_upz_k']],
   [Infinity, ['b_upazila', 'rd_zila']]];
 const size = () => cut ? areaKm2(cut.geometry) : 150000;
@@ -304,7 +304,7 @@ function scan() {
     if (shape) { for (const p of cut.soft.coordinates) for (const r of p) { r.forEach(([x, y], i) => i ? path.lineTo((x - 88) * 1e4, (y - 20) * 1e4) : path.moveTo((x - 88) * 1e4, (y - 20) * 1e4)); path.closePath(); }
       const [a, b, c, d] = cut.bbox, p = map.project([a, d]), q = map.project([c, b]); box = [[p.x, p.y], [q.x, q.y]]; }
     const inside = c => typeof c[0] === 'number' ? g.isPointInPath(path, (c[0] - 88) * 1e4, (c[1] - 20) * 1e4, 'evenodd') : c.some(inside);
-    for (const f of box ? map.queryRenderedFeatures(box) : map.queryRenderedFeatures()) { const k = keyOf[f.layer.id], o = f.properties.o; if (!k || (found.has(k) && now[o ? 'osm' : 'lged'])) continue; if (!shape || inside(f.geometry.coordinates)) note(k, o); }
+    for (const f of box ? map.queryRenderedFeatures(box) : map.queryRenderedFeatures()) { const k = keyOf[f.layer.id], o = f.properties.o || k === 'building'; if (!k || (found.has(k) && now[o ? 'osm' : 'lged'])) continue; if (!shape || inside(f.geometry.coordinates)) note(k, o); }
   }
   {                                                         // which admin outlines really run through or around what is shown
     const dis = new Set(ups.map(u => u.district)), div = new Set(ups.map(u => u.division)), has = k => S.picked.some(p => p.kind === k);
@@ -361,10 +361,10 @@ const PARTS = [['legend', 'Legend'], ['north', 'North arrow', 'northStyle', { ar
 for (const [k, label, sub, opts] of PARTS) { const d = document.createElement('div'); d.className = 'line'; const on = k === 'grid' ? S.grid !== 'off' : S[k];
   d.innerHTML = `<span class="t">${label}</span>${opts ? `<select aria-label="${label} style">${Object.entries(opts).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>` : ''}<input type="checkbox" class="switch" aria-label="${label}" ${on ? 'checked' : ''}>`;
   const cb = d.lastChild, sel = d.querySelector('select'), go = () => { if (k === 'grid') S.grid = cb.checked ? sel.value : 'off'; else { S[k] = cb.checked; if (sel) S[sub] = sel.value; } fitDesk(); keep(); }; if (sel && opts[S[sub]]) sel.value = S[sub]; cb.onchange = go; if (sel) sel.onchange = () => { if (k === 'grid') cb.checked = true; go(); }; $('parts').append(d); }
-function credit() {
-  if (!S.autoCredit) return; const src = [from.lged || S.picked.length ? CREDIT.lged : '', from.osm ? CREDIT.osm : ''].filter(Boolean).join(' and ');
-  const geo = !cut || S.picked.some(p => { const u = UPAZILA.get(String(p.id).split('~')[0]); return !u || u.nomap || /approximate/.test(u.notes.join()); });   // outlines LGED does not give
-  $('credit').value = S.credit = [src && `Based on ${src}.`, geo && CREDIT.geo, CREDIT.site].filter(Boolean).join(' '); ink();
+function credit() {                                          // every border is corrected with OpenStreetMap, so it is always named
+  if (!S.autoCredit) return; const src = [from.lged || S.picked.length ? CREDIT.lged : '', CREDIT.osm].filter(Boolean).join(' and ');
+  const geo = !cut || S.picked.some(p => p.kind === 'upazila' ? UPAZILA.get(p.id)?.nomap === 'thana' : p.kind !== 'union' && PLACES.some(u => u.nomap === 'thana' && u[p.kind] === p.id));
+  $('credit').value = S.credit = [`Based on ${src}.`, geo && CREDIT.geo, CREDIT.site].filter(Boolean).join(' '); ink();
 }
 function show(t) { tab = t; if (tool) pick(null); map.getSource('hot').setData(none); for (const b of $('tabs').children) { const on = b.dataset.tab === t; b.setAttribute('aria-selected', on); $('t-' + b.dataset.tab).hidden = !on; } mode(); }
 $('tabs').onclick = ev => ev.target.dataset.tab && show(ev.target.dataset.tab);
