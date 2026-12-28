@@ -415,7 +415,7 @@ async function exportMap() {
 $('export').onclick = exportMap;
 
 // ---------- start
-if (account.on) { await account.ready; account.watch(u => { $('account').innerHTML = `<button>${u ? 'Sign out' : 'Sign in'}</button>`; $('account').firstChild.onclick = () => u ? account.signOut() : account.signIn(); $('account').firstChild.title = u?.email || ''; $('side').inert = !u; if (!u) account.signIn(); }); }
+if (account.on) { await account.ready; account.watch(u => { $('account').innerHTML = `<button>${u ? 'Sign out' : 'Sign in'}</button>`; $('account').firstChild.onclick = () => u ? account.signOut() : account.signIn(); $('account').firstChild.title = u?.email || ''; $('side').inert = account.lock && !u; if (u) say('Signed in as ' + u.email + '.'); else if (account.lock) account.signIn(); }); }
 else say('Sign-in is not switched on yet, so export is open to everyone.');
 radios(); layersNow(); mine(); fitDesk(); show('area');
 has = await HAS; await recut(); fitArea(); LOCATOR.then(l => { locator = l; ink(); });
